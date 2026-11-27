@@ -1,0 +1,202 @@
+$(document).ready(function(){
+
+    /* ==========================================================================
+       Logo
+       Hovering the logomark slides the name pill in (.logo.active)
+       ========================================================================== */
+    $(".logomark").hover(function() {
+        $(".logo").addClass("active");
+    });
+    $(".logo").mouseleave(function() {
+        $(".logo").removeClass("active");
+    });
+
+    /* ==========================================================================
+       Menu
+       State hooks: body.menu-open, html.no-scroll, .menu-wrapper.active
+       ========================================================================== */
+    function toggleMenu() {
+        $("body").toggleClass("menu-open");
+        $("html").toggleClass("no-scroll");
+        $(".menu-wrapper").toggleClass("active").removeClass("no-animation");
+        $(".menu-overlay").toggleClass("active");
+    }
+
+    $(".menu, .menu-overlay").click(toggleMenu);
+
+    // A11Y: the menu icon now opens with Enter / Space too
+    $(".menu").on("keydown", function(e) {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleMenu();
+        }
+    });
+
+    // CLEANUP: was a long nth-child(1)…nth-child(5) selector; this catches every menu link
+    $(".menu-wrapper .menu-links a").click(toggleMenu);
+
+    /* ==========================================================================
+       Email copy
+       CLEANUP: three copy-pasted handlers → one function.
+       Uses the modern clipboard API, falls back to the old textarea trick.
+       ========================================================================== */
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text);
+        } else {
+            var tempTextarea = $("<textarea>");
+            $("body").append(tempTextarea);
+            tempTextarea.val(text).select();
+            document.execCommand("copy");
+            tempTextarea.remove();
+        }
+    }
+
+    // Contact button: .email-button.active swaps the label to "Email Copied"
+    $(".email-button").click(function() {
+        copyText($(".email-copy").text());
+        $(this).toggleClass("active");
+    });
+    $(".email-button").mouseleave(function() {
+        $(this).removeClass("active");
+    });
+
+    // Menu + footer envelope icons
+    $(".email-icon").click(function()   { copyText($(".icon-copy").text()); });
+    $(".email-footer").click(function() { copyText($(".footer-copy").text()); });
+
+    /* ==========================================================================
+       Project Transition
+       Hover: .slide-transition.peek.active (the sliver that peeks in)
+       Click: .slide-transition.active (full wipe), then go to the link's href
+
+       FIX: there were two click handlers on .link. The new one targeted
+       .page-transition, which doesn't exist on the page, so the wipe came
+       from the old handler by accident. Merged into one.
+       ========================================================================== */
+    $(".link").hover(function() {
+        $(".slide-transition.peek").addClass("active");
+    });
+    $(".link").mouseleave(function() {
+        $(".slide-transition.peek").removeClass("active");
+    });
+
+    $(".link").click(function(e) {
+        var url = $(this).attr("href");
+
+        // No real href? Do nothing rather than navigate to "undefined"
+        if (!url || url === "#") return;
+
+        // Let cmd/ctrl/shift-click and middle-click open a new tab normally
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.which === 2) return;
+
+        e.preventDefault();
+        var delay = 1000; // match this to the wipe animation length
+
+        $(this).addClass("active");
+        $("body").addClass("no-overflow");
+        $(".slide-transition").addClass("active");
+
+        setTimeout(function() {
+            window.location.href = url;
+        }, delay);
+    });
+
+    // Back button: the browser may restore this page mid-wipe from cache; reset it
+    // FIX: pageshow also fires on every normal load, so without the "persisted"
+    // check it killed the case study's entrance screen (ROLE / Virtual Tabletop)
+    // the moment the page opened. persisted = true only for a Back-button restore.
+    $(window).on("pageshow", function(e) {
+        if (!e.originalEvent.persisted) return;
+        $(".link").removeClass("active");
+        $("body").removeClass("no-overflow");
+        $(".slide-transition").removeClass("active");
+    });
+
+    // Case study pages: clear the entrance wipe after it plays
+    setTimeout(function(){
+        $(".view-project .slide-transition").removeClass("active");
+    }, 2400);
+
+    /* ==========================================================================
+       LEGACY: none of the elements below exist on index.html
+       (.panel, .icon-info shown, .toggle, .about-preview-*, .nav-item, .submenu).
+       Kept in case the case study pages use them. If they don't, delete
+       this whole block.
+
+       WATCH OUT: the panel handlers bind to .icon-arrow.right / .up,
+       and the hero arrow, the Case Study buttons and back-to-top all
+       carry those classes. Harmless while no .panel exists, but it
+       will fire if you ever add one.
+       ========================================================================== */
+
+    // Panels
+    $(".button-round .icon-plus").click(function() {
+        $(".panel-full").addClass("active");
+        $("body").addClass("no-overflow");
+    });
+    $(".icon-close, .close").click(function() {
+        $(".panel").removeClass("active");
+        $("body").removeClass("no-overflow");
+    });
+    $(".icon-arrow.right").click(function() {
+        $(".panel-left").addClass("active");
+        $("body").addClass("no-overflow");
+    });
+    $(".icon-arrow.left").click(function() {
+        $(".panel-right").addClass("active");
+        $("body").addClass("no-overflow");
+    });
+    $(".icon-arrow.down").click(function() {
+        $(".panel-down").addClass("active");
+        $("body").addClass("no-overflow");
+        $("html").toggleClass("is-flickity-fullscreen"); // FIX: was $(".html"), a class that doesn't exist
+    });
+    $(".icon-arrow.up").click(function() {
+        $(".panel-up").addClass("active");
+        $("body").addClass("no-overflow");
+    });
+
+    // Carousel info icon
+    $(".icon-info").hover(function() {
+        $(".device-laptop").toggleClass("active");
+    });
+
+    // Theme toggle (markup removed from index.html)
+    $(".toggle").click(function() {
+        $(".toggle").toggleClass("active");
+        $("body").toggleClass("theme-dark theme-light");
+    });
+
+    // About preview tabs
+    // CLEANUP: six near-identical handlers → one. The map pairs each preview class with its content class.
+    var aboutTabs = { "about-preview-01": "expertise", "about-preview-02": "process", "about-preview-03": "personal" };
+    $(".about-preview-img").hover(function() {
+        $(this).addClass("no-delay");
+    });
+    $(".about-preview-img").click(function() {
+        $(".about-preview-img").removeClass("active");
+        $(this).addClass("active");
+        for (var cls in aboutTabs) {
+            if ($(this).hasClass(cls)) {
+                $(".about-content").removeClass("expertise process personal").addClass(aboutTabs[cls]);
+            }
+        }
+    });
+
+    // Nav submenu
+    $(".nav-item:nth-child(1)").click(function() {
+        $(".nav-item:nth-child(1)").addClass("active");
+        $(".nav-item:nth-child(2), .nav-item:nth-child(3)").removeClass("active");
+        $(".about").addClass("skills-active").removeClass("process-active about-active");
+    });
+    $(".show-submenu .open-submenu").hover(function() {
+        $(".submenu").addClass("active");
+        $(".nav-menu a").addClass("active");
+    });
+    $(".submenu, .show-submenu").on("mouseleave click", function() {
+        $(".submenu").removeClass("active");
+        $(".nav-menu a").removeClass("active");
+    });
+
+});
