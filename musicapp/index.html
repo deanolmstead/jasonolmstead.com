@@ -20,6 +20,8 @@
 </head>
 <body>
   <main class="app no-scrollbar">
+
+    <!-- SPLASH -->
     <img src="img/bg_splash.jpg" class="bg-fixed" alt="">
     <section class="splash" aria-hidden="true">
         <img src="img/01_ring_0_splash.png" class="ring ring-0" alt="">
@@ -28,8 +30,11 @@
         <img src="img/01_ring_3_splash.png" class="ring ring-3" alt="">
     </section>
     
+    <!-- HOME -->
     <section data-screen="home" class="view home intro" hidden>
       <img src="img/bg_default.jpg" class="bg-fixed" alt="">
+
+      <!-- TO DISCOVERY -->
       <div class="slice">
         <img src="img/section_discovery_rings.png" class="section-discovery-rings" alt="">
         <img src="img/section_home_top.png" alt="">
@@ -37,6 +42,8 @@
       </div>
       <!-- CAROUSEL: data-carousel makes this slice swipe left/right. The image must be exported wider than the
            screen (extra cards off to the right). Optional: data-card="N" snaps to every N pt (card width + gap). -->
+      
+      <!-- DEEP CUTS -->
       <div class="slice section-header">
         <div class="section-title">        
           <h3>Connected</h3>
@@ -64,10 +71,10 @@
       </div>        
       <div class="slice">
         <img src="img/section_samelabel.png" alt="">
+        <a class="hot" data-go="mbv" style="top: 0%;width: 100%;height: 100%;left: 0;"></a>
       </div>
-      <!-- <div class="slice" data-carousel>
-        <img src="img/section_mixtapes.png" alt="">
-      </div> -->
+
+      <!-- THREAD -->
       <div class="slice section-header">
         <div class="section-title">        
           <h3>Pulling</h3>
@@ -81,10 +88,12 @@
             <i></i>
           </div>
         </div>
-      </div>        
+      </div>            
       <div class="slice" data-carousel>
         <img src="img/section_thread.png" alt="">
       </div>
+
+      <!-- RECENTLY PLAYED -->       
       <div class="slice section-header">
           <div class="section-title">
             <h3>What You've</h3>
@@ -99,6 +108,7 @@
       </div>
     </section>
 
+    <!-- LIBRARY -->
     <section data-screen="library" class="view library" hidden>
       <img src="img/bg_default.jpg" class="bg-fixed" alt="">
       <div class="slice">
@@ -136,6 +146,7 @@
       </div>      
     </section>
 
+    <!-- DISCOVERY -->
     <section data-screen="discovery" class="view discovery" hidden>
       <img src="img/bg_discovery.jpg" class="bg-fixed" alt="">
       <div class="slice">
@@ -146,7 +157,15 @@
       </div>
     </section>
 
+    <!-- MBV -->
+    <section data-screen="mbv" class="view mbv" hidden>
+      <img src="img/bg_mbv.jpg" class="bg-fixed" alt="">
+      <a class="hot" data-back="home" style="top: 60px;width: 10%;height: 40px;left: 4%;"></a>
+    </section>
+
   </main>
+
+  <!-- NAV -->
   <nav class="nav">
     <div class="nav-pill">
       <a data-tab="home">
@@ -166,14 +185,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </a>
   </nav>
-<!--   <nav class="nav">
-    <div class="slice">
-      <img src="img/nav_mobile.png" class="nav-mobile" alt="">
-      <a class="hot" data-tab="home" style="left: 1%;bottom: 11%;width: 26%;height: 80%;"></a>
-      <a class="hot" data-tab="library" style="left: 27%;bottom: 11%;width: 26%;height: 80%;"></a>
-      <a class="hot" data-tab="discovery" style="left: 54%;bottom: 11%;width: 26%;height: 80%;"></a>      
-    </div>
-  </nav> -->
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/nw-utils.js"></script>
   <script src="js/hot-measure.js"></script>
