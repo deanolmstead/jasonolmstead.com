@@ -127,14 +127,14 @@ article strong {
        This one line drives the logo dot, hamburger, arrow, buttons,
        link underlines, menu hovers, carousel dots and page wipe.
        Secondary + accent below now derive from it, so they follow. */
-    /*--primary: #6e6e6e;*/
-    /*--primary: #da7458;*/
-    --primary: #4f8994;
+    --primary: #468faf; /* OG */
+    --primary: #267679; /* Turq */
+    --primary: #4f8994; /* Blue/Green */
     --primary-darker: color-mix(in srgb, var(--primary), #000 50%);
     --primary-dark: color-mix(in srgb, var(--primary), #000 25%);
     --primary-medium: color-mix(in srgb, var(--primary), #fff 40%);
     --primary-light: color-mix(in srgb, var(--primary), #fff 25%);
-    --primary-lighter: color-mix(in srgb, var(--primary), #fff 35%);
+    --primary-lighter: color-mix(in srgb, var(--primary), #fff 35%)
 
     /* Secondary: UPDATED, was #008dd5. Slightly deeper than primary ("Email Copied" state) */
     --secondary: color-mix(in srgb, var(--primary), #000 15%);
@@ -233,12 +233,15 @@ article strong {
    Typography
    ========================================================================== */
 
+h1, h2, h3 { text-wrap: balance; }      /* even line lengths for headings */
+p { text-wrap: pretty; }                /* no orphans in body copy */
+
 /* CLEANUP: h1/h4/h5 had stacked duplicate values; kept the ones that were winning */
 h1 {
     font-size: 6em;
     line-height: .9;
     font-weight: 900;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;    
     text-transform: lowercase;    
     letter-spacing: -.04em;
@@ -397,7 +400,7 @@ button {
 }
 
 .button:hover {
-    background: var(--primary-lighter);
+    background: var(--primary-light);
 }
 
 .button:focus,
@@ -407,7 +410,7 @@ button {
     transform: translateY(2px);
 }
 
-.button:after {
+/*.button:after {
     content: '';
     width: 100%;
     height: 100%;
@@ -420,7 +423,7 @@ button {
     z-index: -1;
     transition: background .35s .05s var(--bez-curve),
                 transform .35s .05s var(--bez-curve);                   
-}
+}*/
 
 .button:hover:after {
     background: var(--accent);      
@@ -1047,11 +1050,10 @@ header {
    ========================================================================== */
 
 .menu-wrapper {
-    /*background: var(--base-black);*/
 /* Menu panel: frosted glass. Page color shows through, detail doesn't */    
-    background: color-mix(in srgb, var(--base-black), transparent 30%);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);    
+    background: color-mix(in srgb, var(--base-black), transparent 0%);
+/*    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);*/    
     margin: 0 auto;
     width: 25%;
     min-width: 330px;
@@ -1304,7 +1306,14 @@ header {
     top: 0;
     position: absolute;
     z-index: -1; 
-    -webkit-transform: translate3d(0,0,0);     
+    -webkit-transform: translate3d(0,0,0);  
+    -webkit-mask-image: linear-gradient(to bottom, 
+                        rgba(0,0,0,1) 30%,
+                        rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, 
+                        rgba(0,0,0,1) 30%,
+                        rgba(0,0,0,.5) 60%,                        
+                        rgba(0,0,0,0) 100%);       
 }
 
 /* UPDATED: was the blue water image (bg_home_blue.jpg). Now a neutral
@@ -1318,8 +1327,35 @@ header {
     opacity: 1;
     height: 100vh;
     width: 100vw;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%,rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%,rgba(0,0,0,0) 100%);
+}
+
+/* Hero texture: swap the image in index.html to try others */
+.home-texture {
+    object-fit: cover;
+    position: absolute;
+    height: 100vh;
+    width: 100vw;
+    opacity: 1;
+    /* Texture experiments: try one at a time */
+    /* filter: grayscale(1);                  keeps the texture, drops the blue */
+    /* filter: grayscale(1) sepia(.4);        warms it toward the rust */
+    /* mix-blend-mode: soft-light;            blends it into the gradient behind */
+    -webkit-mask-image: linear-gradient(to bottom,
+                        rgba(0,0,0,1) 30%,
+                        rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, 
+                        rgba(0,0,0,1) 30%, 
+                        rgba(0,0,0,0) 100%);
+}
+
+.home-grid-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    mix-blend-mode: color;
+    opacity: .15;
+    pointer-events: none;
 }
 
 .home-previews {
@@ -1558,6 +1594,14 @@ header {
     transform: translateY(0);
 }
 
+.project-wrap.mobile-only .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    position: relative;
+    width: 100%;
+    left: 7.5%;
+    margin-right: 140px;
+    transform: scale(1.5);
+}
+
 .project-wrap .device-controller {
     position: absolute;
     right: 19%;
@@ -1763,6 +1807,10 @@ header {
     padding-right: var(--padding);
     /*overflow: hidden;*/
 }  
+
+.about h1 {
+    line-height: 1;
+}
 
 .about-wrap {
     width: 100vw;
@@ -2447,15 +2495,18 @@ section.in-view .glow-light-wrap {
 
 .glow-light {
     background: radial-gradient(ellipse at center, 
-                rgba(255, 255, 255, 1) 0%,
+                var(--primary) 0%,
                 rgba(0,0,0,0) 50%);                   
+    background: radial-gradient(ellipse at center,
+                var(--primary) 0%,
+                rgba(0, 0, 0, 0) 50%);    
     width: 3000px;
     height: 3000px;
     border-radius: 50%;
     position: fixed;
     top: -50vh;
     right: -100vw;
-    opacity: .1;
+    opacity: .3;
     z-index: -2;    
 }
 
@@ -3037,31 +3088,6 @@ body.theme-dark {
   background-attachment: fixed; /* the gradient stays put while content scrolls over it */
 }
 
-/* Hero texture: swap the image in index.html to try others */
-.home-texture {
-    object-fit: cover;
-    position: absolute;
-    height: 100vh;
-    width: 100vw;
-    opacity: .5;
-    /* Texture experiments: try one at a time */
-    /* filter: grayscale(1);                  keeps the texture, drops the blue */
-    /* filter: grayscale(1) sepia(.4);        warms it toward the rust */
-    /* mix-blend-mode: soft-light;            blends it into the gradient behind */
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
-}
-
-/*.home-grid-wrap::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--primary);
-    mix-blend-mode: color;
-    opacity: .15;
-    pointer-events: none;
-}*/
-
 /* ==========================================================================
    Transitions
    ========================================================================== */
@@ -3557,7 +3583,7 @@ body.theme-dark {
         display: none;
     }
     .project-specs.row {
-        margin-bottom: 2em;
+        margin-bottom: 0;
     }
     .project-specs p {
         font-size: 1.1em;
@@ -3565,8 +3591,8 @@ body.theme-dark {
     .about {
         height: auto;
         margin-bottom: 6em;
-        padding: 2em var(--padding-m);
-        padding-bottom: 6em;
+        padding: 2em var(--padding-m) 0 var(--padding-m);
+        padding-bottom: 0;
     }
     .about-previews {
         height: 240px;
@@ -3599,8 +3625,7 @@ body.theme-dark {
         margin: 0 auto 2em auto;
     }
     .skills {
-        width: 100vw;
-        margin-top: 14em;        
+        width: 100vw;     
         padding: 0 var(--padding-m);
     }
     .skills h1 {
