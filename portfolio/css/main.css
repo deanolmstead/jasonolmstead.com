@@ -1410,6 +1410,10 @@ header {
     animation: fade-in .6s .25s ease-in-out forwards;          
 }
 
+.home-preview-img:nth-child(2) img {
+    box-shadow: none;
+}
+
 .home-preview-img:nth-child(1) img {
     animation-delay: .9s;
 }
