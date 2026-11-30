@@ -3600,12 +3600,33 @@ body.theme-dark {
     .project-wrap .device-image.device-laptop {
         max-width: 98vw;
     }
-    .project-wrap .device-image.device-mobile {
+    .project-wrap.music-app .device-image.device-mobile {
         right: 5%;
         max-width: 16vw;
         width: 18%;
         bottom: 0;
     }
+    .main-wrap .music-app .carousel-cell .row {
+        flex-direction: row;
+    }
+    .project-wrap.music-app .device-image.device-mobile {
+        right: 5%;
+        max-width: 22vw;
+    }    
+    .project-wrap.mobile-only .device-mobile:is(:nth-child(1),
+                                                :nth-child(2),
+                                                :nth-child(3)) {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        left: auto; 
+        right: 0;
+        margin-right: 14px;
+        transform: scale(1);
+    }  
+    .project-wrap.mobile-only .device-mobile:is(:nth-child(3)) {
+        margin-right: 0;
+    }      
     .project-wrap .device-image.device-monitor {
         max-width: 85vw;
     }
