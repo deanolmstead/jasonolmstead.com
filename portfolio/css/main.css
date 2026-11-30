@@ -294,8 +294,7 @@ h5 {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .4em;
-    margin-bottom: 1em;
-    margin-bottom: .7em;
+    margin-bottom: .4em;
 }
 
 p {
@@ -3474,7 +3473,7 @@ body.theme-dark {
     .home {
         width: 100%;
         padding: 0;
-        padding-bottom: 10%;
+        padding-bottom: 5em;
     }
     .home article {
         width: 100%;
@@ -3636,7 +3635,7 @@ body.theme-dark {
         height: auto;
         margin-bottom: 6em;
         padding: 2em var(--padding-m) 0 var(--padding-m);
-        padding-bottom: 0;
+        padding-bottom: 7em;
     }
     .about-previews {
         height: 240px;
