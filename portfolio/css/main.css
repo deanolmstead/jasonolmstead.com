@@ -283,16 +283,17 @@ h4 {
     font-weight: 300;
     line-height: 1.4;
     letter-spacing: .01em;
-    margin-bottom: 1em;    
+    margin-bottom: 1em;
+    text-wrap: pretty;    
 }
 
 h5 {
-    /*color: var(--base);*/
-    color: var(--white-4);
+    color: var(--primary);
+    color: var(--primary-lighter);
     font-size: .8em;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: .2em;
+    letter-spacing: .4em;
     margin-bottom: 1em;
     margin-bottom: .7em;
 }
@@ -698,7 +699,7 @@ button {
 
 header {
     width: 100%;    
-    padding: 2.4em 3em;  
+    padding: 3em 3em;  
     align-items: center;
     justify-content: space-between;
     z-index: 1;
@@ -707,7 +708,7 @@ header {
 }
 
 /* CLEANUP: two .logo blocks merged (the second margin-left was winning) */
-.logo {
+/*.logo {
     background: var(--base-darkest);
     color: var(--white);
     font-size: .8em;
@@ -722,7 +723,7 @@ header {
     transform: translateY(-150%);
     transition: opacity .4s var(--bez-curve),
                 transform .4s var(--bez-curve);
-}
+}*/
 
 .logo-desc {
     color: var(--primary);
@@ -1474,7 +1475,9 @@ header {
    ========================================================================== */
 
 .projects {
-    padding-top: 6em;   
+    padding-top: 10em;  
+    padding-top: 10%; 
+    padding-top: 140px;
 }
 
 .project-wrap {
@@ -3416,9 +3419,10 @@ body.theme-dark {
         visibility: hidden;
     }
     .logomark {
+        width: 160px; 
+        margin-left: 0;
         position: absolute;
     }
-    .logomark { width: 180px; }
     .button.button-large {
         width: 100%;
         padding: 16px 50px;
@@ -3470,7 +3474,7 @@ body.theme-dark {
     .home {
         width: 100%;
         padding: 0;
-        padding-bottom: 7em;
+        padding-bottom: 0;
     }
     .home article {
         width: 100%;
@@ -3521,6 +3525,9 @@ body.theme-dark {
         max-width: none;
         transform: none;
         opacity: 1;
+    }
+    .projects {
+        padding-top: 3em;
     }
     .project-wrap .flickity-slider {
         height: auto;                 /* stop the 30vh clip */
