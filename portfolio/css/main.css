@@ -741,8 +741,12 @@ header {
 .logomark {
     width: 50px;    
     position: fixed;
-    z-index: 1;        
+    z-index: 1;  
+    margin-left: 18px;      
 }
+
+/* Temp: widen the logomark for the wordmark (was 50px for JO) */
+.logomark { width: 180px; }
 
 .logomark:hover {
     cursor: pointer;
@@ -3412,9 +3416,9 @@ body.theme-dark {
         visibility: hidden;
     }
     .logomark {
-        width: 44px;
         position: absolute;
     }
+    .logomark { width: 180px; }
     .button.button-large {
         width: 100%;
         padding: 16px 50px;
@@ -3472,11 +3476,6 @@ body.theme-dark {
         width: 100%;
         padding: 0 var(--padding-m);
     }
-/*    .home h1 {
-        font-size: 2.8em;
-        white-space: normal;        
-        margin-left: 0;
-    }*/
     .home h1 {
         font-size: clamp(2.2em, 10.5vw, 2.6em);  /* was 2.8em */
         white-space: normal;
@@ -3509,6 +3508,23 @@ body.theme-dark {
     .mobile-screen {
         border-radius: 4px;
     }
+    /* New Worlds: three phones side by side on mobile */
+    .main-wrap .phone-row {
+        flex-direction: row;          /* beats the global .row → column rule */
+        justify-content: space-between;
+    }
+    .phone-row .device-image.device-mobile {
+        position: relative;           /* undo the absolute positioning meant for laptop + phone */
+        right: auto;
+        bottom: auto;
+        width: 31%;
+        max-width: none;
+        transform: none;
+        opacity: 1;
+    }
+    .project-wrap .flickity-slider {
+        height: auto;                 /* stop the 30vh clip */
+    }    
     .project-wrap {
         margin-bottom: 0;
     }
