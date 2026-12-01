@@ -4,7 +4,7 @@
 
 body {        
     color: var(--base-darkest);
-    font-family: 'Figtree', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-weight: 300;
     font-size: 1em;
     letter-spacing: .02em;
@@ -81,7 +81,11 @@ hr {
 
 article strong {
     color: var(--white);
-    font-weight: 600;
+    font-weight: 00;
+}
+
+strong {
+    font-weight: 500;
 }
 
 *, *:after, *:before {
@@ -246,11 +250,10 @@ p { text-wrap: pretty; }                /* no orphans in body copy */
 h1 {
     font-size: 6em;
     line-height: .9;
-    font-weight: 900;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;    
     text-transform: lowercase;    
-    letter-spacing: -.04em;
+    letter-spacing: -.02em;
     margin-bottom: .4em;
 }
 
@@ -278,7 +281,7 @@ h3 {
 }
 
 h4 {
-    font-size: 1.6em;
+    font-size: 1.4em;
     font-weight: 300;
     line-height: 1.4;
     letter-spacing: .01em;
@@ -311,7 +314,7 @@ p.subhead {
     font-size: 1.3em;
     line-height: 1.6em;
     line-height: 1.4em;    
-    font-weight: 400;
+    font-weight: 300;
     margin-bottom: 1em; 
     text-wrap: pretty;     
 }
@@ -1389,9 +1392,36 @@ header {
     justify-content: center;
     align-items: center;
     transform: perspective(1000px) rotateX(2deg) rotateY(328deg) rotateZ(6deg) scale(0.9);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 2%, rgba(0, 0, 0, .8) 25%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, .8) 75%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, 
+        rgba(0, 0, 0, 0) 2%, 
+        rgba(0, 0, 0, .8) 25%, 
+        rgba(0, 0, 0, 1) 50%, 
+        rgba(0, 0, 0, .8) 75%, 
+        rgba(0, 0, 0, 0) 100%); 
+    -webkit-mask-image: linear-gradient(to bottom, 
+        rgba(0, 0, 0, 0) 2%, 
+        rgba(0, 0, 0, .8) 25%, 
+        rgba(0, 0, 0, 1) 50%, 
+        rgba(0, 0, 0, .8) 75%, 
+        rgba(0, 0, 0, 0) 100%);    
 }
 
+.home-previews {
+    /* Top fade starts lower so the stack clears the nav at wide sizes.
+       Tune the 12% / 32% stops by eye. */
+    -webkit-mask-image: linear-gradient(to bottom,
+                        rgba(0,0,0,0) 12%,
+                        rgba(0,0,0,.8) 32%,
+                        rgba(0,0,0,1) 50%,
+                        rgba(0,0,0,.8) 75%,
+                        rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom,
+                        rgba(0,0,0,0) 12%,
+                        rgba(0,0,0,.8) 32%,
+                        rgba(0,0,0,1) 50%,
+                        rgba(0,0,0,.8) 75%,
+                        rgba(0,0,0,0) 100%);
+}
 
 .home-preview-img {
     width: 76%;
@@ -2535,7 +2565,7 @@ section.in-view .glow-light-wrap {
     position: fixed;
     top: -50vh;
     right: -100vw;
-    opacity: .2;
+    opacity: .4;
     z-index: -2;    
 }
 
@@ -3506,6 +3536,10 @@ body.theme-dark {
         -webkit-mask-image: linear-gradient(160deg, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 70%);        
     }
     .home-grid-stick {
+        opacity: .6;
+    }
+    .glow-light {
+        right: -540vw;
         opacity: .6;
     }
     .laptop-screen {
