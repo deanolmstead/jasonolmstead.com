@@ -663,15 +663,15 @@
    ========================================================================== */
 
 .theme-dark .header {
-    color: var(--base-dark);
+    color: var(--base-medium);
 }
 
 .theme-dark .section-name {
-    color: var(--base-light);
+    color: var(--white);
 }
 
 .theme-dark .section-name:before {
-    border-top: 5px solid var(--base-dark);
+    border-top: 5px solid var(--base-medium);
 }
 
 /* ==========================================================================
