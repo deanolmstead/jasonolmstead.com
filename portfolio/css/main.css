@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    Body
    ========================================================================== */
@@ -3515,26 +3514,9 @@ body.theme-dark {
     .mobile-screen {
         border-radius: 4px;
     }
-    /* New Worlds: three phones side by side on mobile */
-    .main-wrap .phone-row {
-        flex-direction: row;          /* beats the global .row → column rule */
-        justify-content: space-between;
-    }
-    .phone-row .device-image.device-mobile {
-        position: relative;           /* undo the absolute positioning meant for laptop + phone */
-        right: auto;
-        bottom: auto;
-        width: 31%;
-        max-width: none;
-        transform: none;
-        opacity: 1;
-    }
     .projects {
         padding-top: 3em;
     }
-    .project-wrap .flickity-slider {
-        height: auto;                 /* stop the 30vh clip */
-    }    
     .project-wrap {
         margin-bottom: 0;
     }
@@ -3600,19 +3582,6 @@ body.theme-dark {
     .project-wrap .device-image.device-laptop {
         max-width: 98vw;
     }
-    .project-wrap.music-app .device-image.device-mobile {
-        right: 5%;
-        max-width: 16vw;
-        width: 18%;
-        bottom: 0;
-    }
-    .main-wrap .music-app .carousel-cell .row {
-        flex-direction: row;
-    }
-    .project-wrap.music-app .device-image.device-mobile {
-        right: 5%;
-        max-width: 22vw;
-    }    
     .project-wrap.mobile-only .device-mobile:is(:nth-child(1),
                                                 :nth-child(2),
                                                 :nth-child(3)) {
@@ -3627,6 +3596,34 @@ body.theme-dark {
     .project-wrap.mobile-only .device-mobile:is(:nth-child(3)) {
         margin-right: 0;
     }      
+    /* New Worlds: fanned phones on mobile.
+       Center phone forward at full size, side phones tucked behind it.
+       Must stay below the .mobile-only rules above so it wins.
+       Tune the size with width and the overlap with the negative margin. */
+    .main-wrap .music-app .carousel-cell .row {
+        flex-direction: row;          /* beats the global .row → column rule */
+        justify-content: center;
+        align-items: center;
+        padding: 1.5em 0;
+    }
+    .project-wrap.music-app .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
+        width: 40%;
+        max-width: none;              /* kills the old 22vw cap */
+        height: auto;
+        left: auto;
+        right: auto;
+        margin: 0 -8%;                /* overlap */
+        transform: scale(.85);
+        z-index: 0;
+    }
+    .project-wrap.music-app .device-mobile:nth-child(2) {
+        transform: scale(1);
+        z-index: 1;
+    }
+    /* Optional: tilt the side phones for a true fan. Uncomment to try.
+    .project-wrap.music-app .device-mobile:nth-child(1) { transform: rotate(-6deg) scale(.85); transform-origin: bottom right; }
+    .project-wrap.music-app .device-mobile:nth-child(3) { transform: rotate(6deg) scale(.85); transform-origin: bottom left; }
+    */
     .project-wrap .device-image.device-monitor {
         max-width: 85vw;
     }
@@ -3817,4 +3814,3 @@ body.theme-dark {
         page-break-after: avoid;
     }
 }
-
