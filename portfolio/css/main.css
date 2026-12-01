@@ -290,8 +290,8 @@ h3 {
 
 h4 {
     font-size: 1.4em;
-    font-weight: 300;
-    line-height: 1.4;
+    line-height: 1.2;
+    font-weight: 300;    
     letter-spacing: .01em;
     margin-bottom: 1em;
     text-wrap: pretty;    
@@ -308,10 +308,10 @@ h5 {
 }
 
 p {
-    font-size: 1.25em;
-    line-height: 1.6;
+    font-size: 1.1em;
+    line-height: 1.25;
     margin: 0;
-    margin-bottom: 2em;
+    margin-bottom: 1em;
 }
 
 p.lead {
@@ -320,8 +320,7 @@ p.lead {
 
 p.subhead {
     font-size: 1.3em;
-    line-height: 1.6em;
-    line-height: 1.4em;    
+    line-height: 1.25em;    
     font-weight: 300;
     margin-bottom: 1em; 
     text-wrap: pretty;     
@@ -2132,7 +2131,7 @@ header {
 
 .about-skills h4 {
     font-size: 1.4em;
-    font-weight: 600;
+    font-weight: 500;
     margin-bottom: 5%;
 }
 
