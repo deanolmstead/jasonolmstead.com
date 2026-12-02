@@ -6,6 +6,10 @@
    Projects // Header
    ========================================================================== */
 
+.logomark {
+    margin-top: 36px;
+}
+
 .view-project .link {
     position: absolute;
     right: 3em
