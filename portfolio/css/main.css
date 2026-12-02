@@ -278,12 +278,9 @@ h2 {
 }
 
 h3 {
-    font-size: 2.1em;
-    font-size: 3.5em;
-    line-height: 1.2;
+    font-size: 2em;
     line-height: 1;
-    font-weight: 700;
-    letter-spacing: -.01em;
+    font-weight: 500;
     margin-bottom: 0em;
 }
 
@@ -1522,6 +1519,11 @@ header {
     margin-bottom: .2em;
 }
 
+.project-tagline {
+    margin: .1em 0 0;
+    opacity: .65;    
+}
+
 .project-grid-wrap {
     width: 100vw;
     height: 100vh;
@@ -1545,7 +1547,8 @@ header {
 }
 
 .project-preview {
-    margin-bottom: -4em;   
+    margin-bottom: -4em;  
+    margin: 1em 0 -4em 0; 
 }
 
 .project-details {
@@ -1610,20 +1613,21 @@ header {
     min-height: 500px;  
 }
 
-.project-wrap .flickity-viewport {
-    opacity: 0;
+/*.project-wrap .flickity-viewport {
+    opacity: 1;
     transition: transform .15s .0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
+    animation: fade-out 1s 1s ease-in-out forwards;    
 }
 
 .project-wrap.is-inview .flickity-viewport {
     opacity: 0;
     transition: var(--1s-ease);
-    animation: fade-in .35s 0s ease-in-out forwards;
-}
+    animation: fade-in .35s .5s ease-in-out forwards;
+}*/
 
-.project-wrap .flickity-carousel:hover .flickity-viewport {
+/*.project-wrap .flickity-carousel:hover .flickity-viewport {
     transform: scale(1.06);
-}
+}*/
 
 .project-wrap .flickity-slider {
 }
@@ -1632,7 +1636,7 @@ header {
     position: absolute;
     right: 20%;
     bottom: 1%;
-    opacity: 0;
+    opacity: 1;
     transform: translateY(50%); 
     transition: transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940); 
 }
