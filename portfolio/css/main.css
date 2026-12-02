@@ -1613,6 +1613,8 @@ header {
     min-height: 500px;  
 }
 
+/* Failed fade in/out experiment */
+
 /*.project-wrap .flickity-viewport {
     opacity: 1;
     transition: transform .15s .0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
@@ -3590,6 +3592,9 @@ body.theme-dark {
     .project-preview {
         margin: 0;
         min-height: auto;
+    }
+    .project-tagline {
+        font-size: 1.3em;      
     }
     .project-wrap .device-image-wrap {
         margin: 2em 0;
