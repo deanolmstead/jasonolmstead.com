@@ -153,6 +153,10 @@ strong {
     /* Lighter with a slight shift toward electric/azure blue: more distinctive */
     --primary-glow: oklch(from var(--primary) calc(l + 0.12) calc(c * 1.15) calc(h - 12));
 
+    /* Secondary text: a muted, desaturated version of the brand blue.
+       Quieter than the h5 labels, so the label still reads as the accent. */
+    --primary-muted: oklch(from var(--primary) 0.92 calc(c * 0.3) h);
+
     /* Secondary: UPDATED, was #008dd5. Slightly deeper than primary ("Email Copied" state) */
     --secondary: color-mix(in srgb, var(--primary), #000 15%);
     --secondary-darker: color-mix(in srgb, var(--secondary), #000 50%);
@@ -1520,8 +1524,9 @@ header {
 }
 
 .project-tagline {
+    color: var(--primary-muted);
     margin: .1em 0 0;
-    opacity: .65;    
+    opacity: .75;    
 }
 
 .project-grid-wrap {
