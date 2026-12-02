@@ -3440,7 +3440,8 @@ body.theme-dark {
         margin-bottom: 1em;       
     }
     h5 {
-        margin-bottom: .6em;
+        font-size: .75em;
+        margin-bottom: 1.6em;
     }    
     header {
         height: 90px;
@@ -3591,7 +3592,7 @@ body.theme-dark {
         text-transform: none;
         letter-spacing: .01em;    
         display: flex;
-        margin: 0 var(--padding-m);
+        margin: 10% var(--padding-m) 0 var(--padding-m);
         z-index: 0;
     }    
     .button-mobile:after {
@@ -3693,9 +3694,9 @@ body.theme-dark {
     .project-details .link {
         display: none;
     }
-    .project-specs.row {
+/*    .project-specs.row {
         margin-bottom: 10%;
-    }
+    }*/
     .project-specs p {
         font-size: 1.1em;
     }
