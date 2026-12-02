@@ -298,9 +298,8 @@ h4 {
 }
 
 h5 {
-    color: var(--primary);
     color: var(--primary-lighter);
-    font-size: .8em;
+    font-size: .65em;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .4em;
@@ -1496,9 +1495,7 @@ header {
    ========================================================================== */
 
 .projects {
-    padding-top: 10em;  
-    padding-top: 10%; 
-    padding-top: 140px;
+    padding-top: 160px;
 }
 
 .project-wrap {
@@ -1515,7 +1512,7 @@ header {
 
 .project-title {
     padding: 0 var(--padding);
-    margin-bottom: -10em;
+    margin-bottom: -6.5em;
 }
 
 .project-title h1 {
@@ -1558,6 +1555,10 @@ header {
 .project-details {
     padding: 0 var(--padding) 4em var(--padding);
     justify-content: space-between;
+}
+
+.project-details h5 {
+    margin-bottom: 1em;
 }
 
 .project-details .w-50:first-of-type {
@@ -2102,7 +2103,7 @@ header {
     width: 45%;
     min-width: 230px;
     margin-right: 1em;
-    padding: 2em;    
+    padding: 1.6em;    
     border-radius: 2em;
     transform: translateY(50px) scale(1.1);
     transform-origin: center;
