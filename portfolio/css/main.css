@@ -7,7 +7,6 @@ body {
     font-family: 'Outfit', sans-serif;
     font-weight: 300;
     font-size: 1em;
-    letter-spacing: .02em;
     transition: background var(--2s-ease);       
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
