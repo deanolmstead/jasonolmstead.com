@@ -547,6 +547,7 @@ button {
 
 .button .icon:after {
     font-size: 16px;
+    color: var(--white);
     transition: color var(--1s-ease);        
 }
 
