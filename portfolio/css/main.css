@@ -1550,7 +1550,7 @@ header {
 }
 
 .project-details {
-    padding: 0 var(--padding) 4em var(--padding);
+    padding: 2em var(--padding) 4em var(--padding);
     justify-content: space-between;
 }
 
@@ -1657,6 +1657,44 @@ header {
     left: 9%;
     margin-right: 140px;
     transform: scale(1.4);
+}
+
+/* New Worlds: fanned phones on desktop.
+   Center phone forward, side phones scaled down and tucked behind.
+   Phone width keys off viewport height so the fan fits the 60vh cell.
+   The entrance (slide up + fade) is built into the fan transforms,
+   because a plain transform here would override .is-inview. */
+.music-app .carousel-cell .row {
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    padding-top: 5.5%;
+}
+
+.project-wrap.music-app .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: min(20vw, 26vh);           /* tune: bigger = larger phones */
+    max-width: none;
+    margin: 0 -2.5vw;                 /* tune: overlap between phones */
+    opacity: 0;
+    transform: translateY(20%) scale(.85);
+    transition: transform .6s .05s var(--bez-curve),
+                opacity .6s .05s var(--bez-curve);
+    z-index: 0;
+}
+
+/* In view: side phones settle at 85%, center phone at full size */
+.project-wrap.music-app.is-inview .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    opacity: 1;
+    transform: scale(.85);
+}
+
+.project-wrap.music-app.is-inview .device-mobile:nth-child(2) {
+    transform: scale(1);
+    z-index: 1;
 }
 
 .project-wrap .device-controller {
