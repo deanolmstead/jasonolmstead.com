@@ -259,19 +259,13 @@ p { text-wrap: pretty; }                /* no orphans in body copy */
 
 /* CLEANUP: h1/h4/h5 had stacked duplicate values; kept the ones that were winning */
 h1 {
-    font-size: 5em;
+    font-size: 4.6em;
     line-height: .9;
     font-weight: 500;
     text-transform: uppercase;    
     text-transform: lowercase;    
     letter-spacing: -.02em;
     margin-bottom: .4em;
-}
-
-h1.outline {
-    font-family: 'Poppins';    
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 2px white;
 }
 
 h2 {    
@@ -303,7 +297,7 @@ h5 {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .4em;
-    margin-bottom: 2.4em;
+    margin-bottom: 36px;
 }
 
 p {
@@ -3438,7 +3432,6 @@ body.theme-dark {
     }
     h5 {
         font-size: .75em;
-        margin-bottom: 3em;
     }    
     header {
         height: 90px;
