@@ -3486,6 +3486,7 @@ body.theme-dark {
         width: auto;
         height: calc(100vh - 20%);
         margin-left: -1em;
+        align-items: center;
     }
     .menu-wrapper .menu-links li a {
         color: var(--white);
