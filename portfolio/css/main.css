@@ -79,7 +79,7 @@ textarea {
 }
 
 hr {
-    background: var(--base-light);
+    background: var(--primary-light);
     height: 2px;
     margin: 2em 1.8em;
     border: 0;
@@ -155,7 +155,7 @@ strong {
 
     /* Secondary text: a muted, desaturated version of the brand blue.
        Quieter than the h5 labels, so the label still reads as the accent. */
-    --primary-muted: oklch(from var(--primary) 0.92 calc(c * 0.3) h);
+    --primary-muted: oklch(from var(--primary) 0.9 calc(c * 0.3) h); 
 
     /* Secondary: UPDATED, was #008dd5. Slightly deeper than primary ("Email Copied" state) */
     --secondary: color-mix(in srgb, var(--primary), #000 15%);
@@ -259,7 +259,7 @@ p { text-wrap: pretty; }                /* no orphans in body copy */
 
 /* CLEANUP: h1/h4/h5 had stacked duplicate values; kept the ones that were winning */
 h1 {
-    font-size: 6em;
+    font-size: 5em;
     line-height: .9;
     font-weight: 500;
     text-transform: uppercase;    
@@ -299,11 +299,11 @@ h4 {
 
 h5 {
     color: var(--primary-lighter);
-    font-size: .65em;
+    font-size: .7em;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .4em;
-    margin-bottom: .4em;
+    margin-bottom: 1.6em;
 }
 
 p {
@@ -1513,22 +1513,19 @@ header {
 
 .project-title {
     padding: 0 var(--padding);
-    margin-bottom: -6.5em;
+    margin-bottom: -7.8em;
 }
 
 .project-title h1 {
-    margin-bottom: .2em;
+    margin-bottom: .1em;
 }
 
 .project-first {
     opacity: .55;
 }
 
-
 .project-tagline {
-    color: var(--primary-muted);
-    margin: .1em 0 0;
-    opacity: .75;    
+    margin: .3em 0 0;
 }
 
 .project-grid-wrap {
@@ -1663,9 +1660,9 @@ header {
 .project-wrap.mobile-only .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
     position: relative;
     width: 100%;
-    left: 7.5%;
+    left: 9%;
     margin-right: 140px;
-    transform: scale(1.5);
+    transform: scale(1.4);
 }
 
 .project-wrap .device-controller {
@@ -3608,8 +3605,8 @@ body.theme-dark {
         margin: 0;
         min-height: auto;
     }
-    .project-tagline {
-        font-size: 1.3em;      
+    .project-tagline {     
+        margin: .4em 0 0; 
     }
     .project-wrap .device-image-wrap {
         margin: 2em 0;
