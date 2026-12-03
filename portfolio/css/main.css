@@ -3451,6 +3451,7 @@ body.theme-dark {
     .logomark {
         width: 160px; 
         margin-left: 0;
+        margin-top: -4px;
         position: absolute;
     }
     .button.button-large {
