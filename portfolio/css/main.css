@@ -2241,6 +2241,7 @@ footer .icon:after {
 }
 
 .copyright {
+    color: var(--primary-muted);
     font-size: .6em;
     line-height: 1;
     font-weight: 500;
@@ -2253,15 +2254,15 @@ footer .icon:after {
 
 .copyright span {
     white-space: nowrap;
-    opacity: .5;
+    opacity: .7;
 }
 
 .copyright span.bullet {
-    opacity: 1;
+    opacity: .4;
 }
 
 .bullet {
-    background: var(--white);
+    background: var(--primary-muted);
     width: 3px;
     height: 3px;
     border-radius: 50%;
