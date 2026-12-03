@@ -303,7 +303,7 @@ h5 {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .4em;
-    margin-bottom: 1.6em;
+    margin-bottom: 2.4em;
 }
 
 p {
@@ -1496,7 +1496,7 @@ header {
    ========================================================================== */
 
 .projects {
-    padding-top: 6%;
+    padding-top: 8%;
 }
 
 .project-wrap {
@@ -3438,7 +3438,7 @@ body.theme-dark {
     }
     h5 {
         font-size: .75em;
-        margin-bottom: 1.6em;
+        margin-bottom: 3em;
     }    
     header {
         height: 90px;
@@ -3548,7 +3548,7 @@ body.theme-dark {
         border-radius: 4px;
     }
     .projects {
-        padding-top: 3em;
+        padding-top: 2.4em;
     }
     .project-wrap {
         margin-bottom: 0;
