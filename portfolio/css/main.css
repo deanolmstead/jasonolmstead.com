@@ -3489,6 +3489,9 @@ body.theme-dark {
         padding: 2.2em var(--padding-m);
         position: absolute;
     }
+    .home {
+        min-height: 90svh;
+    }
     .logo {
         visibility: hidden;
     }
@@ -3553,6 +3556,9 @@ body.theme-dark {
         padding: 0;
         padding-bottom: 7em;
         justify-content: flex-start;
+    }
+    .home-wrap {
+        border: solid 1px;
     }
     .home-previews {
         display: none;
