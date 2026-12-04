@@ -1490,6 +1490,11 @@ header {
     opacity: 1;
 }
 
+/* Mobile hero image: hidden on desktop */
+.home-hero-mobile {
+    display: none;
+}
+
 /* ==========================================================================
    Projects
    ========================================================================== */
@@ -3549,6 +3554,11 @@ body.theme-dark {
     .home-previews {
         display: none;
     }
+    .home-hero-mobile {
+        display: block;
+        width: 100%;
+        margin-bottom: -2.2em;      /* tune: lets the fade tuck under the headline */
+    }    
     .home article {
         width: 100%;
         padding: 0 var(--padding-m);
