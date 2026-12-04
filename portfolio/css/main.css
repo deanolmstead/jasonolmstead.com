@@ -201,7 +201,7 @@ strong {
     /* Frameless screens: tight edge + soft contact shadow */
     --shadow-screen: drop-shadow(0 0 5px rgba(0, 0, 0, .2))
                      drop-shadow(0 8px 14px rgba(0, 0, 0, .2));
-    --radius-screen: 14px;
+    --radius-screen: 10px;
 }
 
 .color {
@@ -476,15 +476,15 @@ button {
 }
 
 .button.button-large {
-    font-size: 18px;
-    line-height: 18px;
+    font-size: 16px;
+    line-height: 16px;
     text-transform: none;
     letter-spacing: 0;
-    padding: 20px 60px;
+    padding: 15px 50px;
 }
 
 .button.button-large .icon {
-    transform: translateX(10px);
+    transform: translateX(10px) translateY(1px);
 }
 
 .button.button-large:hover:after {
@@ -2096,7 +2096,7 @@ header {
 }    
 
 .contact .button {
-    width: 340px;
+    width: 280px;
     margin-top: 1.2em;
 }
 
@@ -2200,7 +2200,7 @@ footer .icon-arrow.up:after {
 /* Phone screen */
 .screen-phone {
     height: auto;
-    border-radius: calc(var(--radius-screen) * 1.6);   /* phones read rounder */
+    border-radius: calc(var(--radius-screen) * 1.2);   /* phones read rounder */
 }
 
 /* Phone overlapping the desktop's bottom-right corner */
@@ -2236,7 +2236,7 @@ footer .icon-arrow.up:after {
 
 .screen-fan .screen-phone {
     width: min(18vw, 25vh);
-    margin: 0 -2.5vw;
+    margin: 0 -1.8vw;
     opacity: 0;
     transform: translateY(20%) scale(.85);
     transition: transform .6s .05s var(--bez-curve),
@@ -2252,6 +2252,10 @@ footer .icon-arrow.up:after {
 .project-wrap.is-inview .screen-fan .screen-phone:nth-child(2) {
     transform: scale(1);
     z-index: 1;
+}
+
+.project-wrap .button.button-large {
+    margin-top: .6em;
 }
 
 /* ==========================================================================
