@@ -3548,6 +3548,7 @@ body.theme-dark {
     }
     .home {
         width: 100%;
+        min-height: 100svh; 
         padding: 0;
         padding-bottom: 7em;
         justify-content: flex-start;
