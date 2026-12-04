@@ -197,6 +197,11 @@ strong {
     --animation-fast: all .3s cubic-bezier(.7, 0, .3, 1);
     --animation-smooth: all .7s cubic-bezier(.7, 0, .3, 1);
     --animation-slow: all .9s cubic-bezier(.7, 0, .3, 1);    
+
+    /* Frameless screens: tight edge + soft contact shadow */
+    --shadow-screen: drop-shadow(0 0 5px rgba(0, 0, 0, .2))
+                     drop-shadow(0 8px 14px rgba(0, 0, 0, .2));
+    --radius-screen: 14px;
 }
 
 .color {
@@ -1518,7 +1523,7 @@ header {
 
 .project-title {
     padding: 0 var(--padding);
-    margin-bottom: -7.8em;
+    margin-bottom: -6em;
 }
 
 .project-title h1 {
@@ -1648,84 +1653,8 @@ header {
 .project-wrap .flickity-slider {
 }
 
-.project-wrap .device-mobile {
-    position: absolute;
-    right: 20%;
-    bottom: 1%;
-    opacity: 1;
-    transform: translateY(50%); 
-    transition: transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940); 
-}
-
-.project-wrap.is-inview .device-mobile,
-.project-wrap.is-inview .device-controller {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.project-wrap.mobile-only .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
-    position: relative;
-    width: 100%;
-    left: 9%;
-    margin-right: 140px;
-    transform: scale(1.4);
-}
-
-/* New Worlds: fanned phones on desktop.
-   Center phone forward, side phones scaled down and tucked behind.
-   Phone width keys off viewport height so the fan fits the 60vh cell.
-   The entrance (slide up + fade) is built into the fan transforms,
-   because a plain transform here would override .is-inview. */
-.music-app .carousel-cell .row {
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-    padding-top: 5.5%;
-}
-
-.project-wrap.music-app .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: min(20vw, 26vh);           /* tune: bigger = larger phones */
-    max-width: none;
-    margin: 0 -2.5vw;                 /* tune: overlap between phones */
-    opacity: 0;
-    transform: translateY(20%) scale(.85);
-    transition: transform .6s .05s var(--bez-curve),
-                opacity .6s .05s var(--bez-curve);
-    z-index: 0;
-}
-
-/* In view: side phones settle at 85%, center phone at full size */
-.project-wrap.music-app.is-inview .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
-    opacity: 1;
-    transform: scale(.85);
-}
-
-.project-wrap.music-app.is-inview .device-mobile:nth-child(2) {
-    transform: scale(1);
-    z-index: 1;
-}
-
-.project-wrap .device-controller {
-    position: absolute;
-    right: 19%;
-    bottom: 0%;
-    opacity: 0;    
-    transform: translateY(50%); 
-    transition: transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940); 
-}
-
-.project-wrap.is-inview .device-controller {
-    transform: translateY(0);
-}
-
-.project-wrap .carousel-cell-rev .device-mobile {
-    right: auto;
-    left: 20.5%;
-}
+/* REMOVED: device frame positioning (.device-mobile / .device-controller /
+   music fan). Replaced by "Project Screens" below. */
 
 .project-wrap .flickity-prev-next-button {
     width: 42px;
@@ -1836,69 +1765,7 @@ header {
     transform: scale(1.2);
 }
 
-.icon-info {
-    border: solid 2px var(--primary);
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: border var(--2s-ease);
-    display: none;
-}
-
-.icon-info:before {
-    content: '';
-    position: absolute;
-    background: var(--primary);
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    margin-top: -12px;
-    transition: background var(--2s-ease);
-}
-
-.icon-info:after {
-    content: '';
-    position: absolute;
-    background: var(--primary);
-    width: 3px;
-    height: 9px;
-    border-radius: 3px;
-    margin-top: 4px;
-    transition: background var(--2s-ease);
-}
-
-.icon-info:hover {
-    border-color: var(--white);
-    cursor: pointer;
-}
-
-.icon-info:hover:before,
-.icon-info:hover:after {
-    background: var(--white);
-}
-
-.carousel-cell .icon-info {
-    position: absolute;
-    left: 22%;
-    bottom: 20%;
-    z-index: 1;
-    opacity: 0;
-    transform: translate(100%, 20%);
-    transition: opacity .3s .0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
-                transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940);
-}
-
-.carousel-cell:hover .icon-info {
-    position: absolute;
-    left: 22%;
-    bottom: 20%;
-    z-index: 1;
-    opacity: 1;
-    transform: translate(22%, 20%);
-}
+/* REMOVED: .icon-info (hidden badge in each carousel cell, never shown) */
 
 /* ==========================================================================
    About
@@ -2294,105 +2161,97 @@ footer .icon-arrow.up:after {
 }
 
 /* ==========================================================================
-   Devices
+   Project Screens (frameless)
+   REPLACES the old Devices section (laptop / phone / monitor / controller
+   frames). Screens are plain images with rounded corners + a shadow.
+
+   <div class="screen-set">                        desktop + phone overlap
+       <img class="screen screen-desktop">
+       <img class="screen screen-phone screen-overlap">
+   </div>
+   <div class="screen-set screen-fan">             three phones, fanned
+       <img class="screen screen-phone"> ×3
+   </div>
+   <div class="screen-set">                        desktop on its own
+       <img class="screen screen-desktop">
+   </div>
    ========================================================================== */
 
-.device-image {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;       
+.screen {
+    display: block;
+    max-width: none;
+    border-radius: var(--radius-screen);
+    filter: var(--shadow-screen);
+}
+
+/* Set: sized by its desktop screen, so the overlap phone positions off it */
+.screen-set {
     position: relative;
-    z-index: 0;
+    width: fit-content;
+    margin: 0 auto;
 }
 
-.device-image img,
-.device-image video {
-    width: 100%;
-    object-fit: cover;
-    object-position: top;  
+/* Desktop screen: width fits the 60vh carousel cell (16:9-ish images) */
+.screen-desktop {
+    width: min(56vw, 92vh);
+    height: auto;
 }
 
-.device-screen {
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;      
-    top: 0;          
+/* Phone screen */
+.screen-phone {
+    height: auto;
+    border-radius: calc(var(--radius-screen) * 1.6);   /* phones read rounder */
+}
+
+/* Phone overlapping the desktop's bottom-right corner */
+.screen-overlap {
     position: absolute;
-}
-
-.device-laptop {
-    max-width: 65vw;   
-}
-
-.laptop { 
-    top: 0;     
+    right: -7%;
+    bottom: -12%;
+    width: 22%;
     z-index: 1;
 }
 
-.laptop-screen {       
-    width: 74.25%;
-    border-radius: .8em .8em 0 0;
-    transform: translateY(1.7%);
-    z-index: 0;
-}
-
-.device-mobile {
-    width: 16%;
-    max-width: 10vw;
-    z-index: 1;
-}
-
-.mobile { 
-    top: 0;     
-    z-index: 2;
-}
-
-.mobile-screen {       
-    width: 90%;
-    border-radius: 10px;
-    transform: translateY(2%);
-}
-
-.device-monitor {
-    max-width: 46.5vw;   
-}
-
-.monitor { 
-    top: 0;     
-    z-index: 1;
-}
-
-.monitor-screen {       
-    width: 100%;
-    border-radius: 0;
-    transform: translateY(1.3%);
-    z-index: 0;
-}
-
-.device-controller {
-    width: 20%;
-    max-width: 14vw;
-    z-index: 1;
-}
-
-.device-caption {
-    width: 100%;
-    height: 100%;    
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    transform: translateY(50px);
-    transition: transform var(--bez-curve-dots) .25s,
-                opacity var(--bez-curve-dots) .25s; 
+/* Entrance: overlap phone slides up when the project scrolls into view */
+.project-wrap .screen-overlap {
     opacity: 0;
+    transform: translateY(30%);
+    transition: transform .6s .05s var(--bez-curve),
+                opacity .6s .05s var(--bez-curve);
 }
 
-.device-mobile:hover .device-caption {
-    transform: translateY(40px);
+.project-wrap.is-inview .screen-overlap {
     opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fan: center phone forward, side phones smaller and tucked behind.
+   Width keys off viewport height so the fan fits the cell.
+   Tune: width = phone size, margin = overlap */
+.screen-fan {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen-fan .screen-phone {
+    width: min(18vw, 25vh);
+    margin: 0 -2.5vw;
+    opacity: 0;
+    transform: translateY(20%) scale(.85);
+    transition: transform .6s .05s var(--bez-curve),
+                opacity .6s .05s var(--bez-curve);
+    z-index: 0;
+}
+
+.project-wrap.is-inview .screen-fan .screen-phone {
+    opacity: 1;
+    transform: scale(.85);
+}
+
+.project-wrap.is-inview .screen-fan .screen-phone:nth-child(2) {
+    transform: scale(1);
+    z-index: 1;
 }
 
 /* ==========================================================================
@@ -2783,11 +2642,6 @@ footer.is-inview .button-top {
 
 .carousel-cell.is-selected .carousel-actions {
     opacity: 1;
-}
-
-.device-laptop.active .carousel-caption {
-    transform: translateY(0);
-    opacity: 1;   
 }
 
 .carousel-caption {  
@@ -3403,17 +3257,9 @@ body.theme-dark {
     .project-wrap .carousel-cell {
         padding: 0 28%;
     }    
-    .project-wrap .device-mobile {
-        max-width: 240px;
-        right: 27.2%;
+    .screen-desktop {
+        width: min(44vw, 92vh);   /* keep screens from getting huge on wide monitors */
     }
-    .device-monitor {
-        max-width: 34vw;
-    }
-    .device-image.device-controller {
-        max-width: 8.5vw;
-        right: 28%;
-    }          
 }
 
 /* Desktop - Narrow / Tablet */
@@ -3489,9 +3335,6 @@ body.theme-dark {
         padding: 2.2em var(--padding-m);
         position: absolute;
     }
-    .home {
-        min-height: 90svh;
-    }
     .logo {
         visibility: hidden;
     }
@@ -3550,33 +3393,34 @@ body.theme-dark {
     .w-50 {
         width: 100%;
     }
+    /* Mobile home: bottom-aligned, exactly one screen tall.
+       The hero image flexes to fill whatever space the text leaves,
+       so the text always rests at the bottom and nothing overflows up. */
     .home {
         width: 100%;
-        min-height: 100svh; 
-        padding: 0;
-        padding-bottom: 7em;
-        justify-content: flex-start;
+        height: 100vh;                /* fallback */
+        height: 100svh;               /* visible area (excludes browser bars) */
+        padding: 5.5em 0 2.5em;       /* top: clears the header. bottom: arrow distance from the edge */
+        justify-content: flex-end;
     }
     .home-wrap {
-        border: solid 1px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
     }
     .home-previews {
         display: none;
-    }
-    /*.home-hero-mobile {
-        display: block;
-        width: 100%;
-        margin-bottom: -2.2em;
-    }*/    
+    }   
     /* Mobile hero image: capped height so it clears the header,
        masked top and bottom. Tune the 4 values by eye */
     .home-hero-mobile {
         display: block;
         width: 100%;
-        height: 50vh;
+        flex: 1 1 auto;               /* fills the space above the text */
+        min-height: 0;                /* lets it shrink on short phones */
+        height: auto;
         object-fit: cover;
         object-position: center 30%;
-        margin-bottom: -2.2em;
         margin-top: 18px;
         -webkit-mask-image: linear-gradient(to bottom, 
                                     rgba(0, 0, 0, 0) 10%, 
@@ -3591,13 +3435,17 @@ body.theme-dark {
     } 
     .home article {
         width: 100%;
+        flex: 1 1 auto;               /* fill .home-wrap so the image can flex */
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
         padding: 0 var(--padding-m);
     }
     .home h1 {
         font-size: clamp(2.2em, 10.5vw, 2.6em);  /* was 2.8em */
         white-space: normal;
         margin-left: 0;
-        margin-top: -1.2em;
     }    
     .home h3 {
         margin-bottom: 1em;
@@ -3621,21 +3469,11 @@ body.theme-dark {
         right: -540vw;
         opacity: .6;
     }
-    .laptop-screen {
-        border-radius: 0.2em 0.2em 0 0;
-    }
-    .mobile-screen {
-        border-radius: 4px;
-    }
     .projects {
         padding-top: 2.4em;
     }
     .project-wrap {
         margin-bottom: 0;
-    }
-    .project-wrap .device-mobile {
-        max-width: 16vw;
-        right: 5%;
     }
     .project-grid-wrap {
         opacity: 0;
@@ -3689,9 +3527,9 @@ body.theme-dark {
     .project-tagline {     
         margin: .4em 0 0; 
     }
-    .project-wrap .device-image-wrap {
+    .project-wrap .screen-wrap {
         margin: 2em 0;
-    } 
+    }
     .project-wrap .flickity-carousel:hover .flickity-viewport {
         transform: none;
     }
@@ -3704,63 +3542,24 @@ body.theme-dark {
         padding-bottom: 5%;
         min-height: auto;
     }
-    .project-wrap .device-image.device-laptop {
-        max-width: 98vw;
+    /* Frameless screens on mobile */
+    :root {
+        --radius-screen: 8px;
     }
-    .project-wrap.mobile-only .device-mobile:is(:nth-child(1),
-                                                :nth-child(2),
-                                                :nth-child(3)) {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        left: auto; 
-        right: 0;
-        margin-right: 14px;
-        transform: scale(1);
-    }  
-    .project-wrap.mobile-only .device-mobile:is(:nth-child(3)) {
-        margin-right: 0;
-    }      
-    /* New Worlds: fanned phones on mobile.
-       Center phone forward at full size, side phones tucked behind it.
-       Must stay below the .mobile-only rules above so it wins.
-       Tune the size with width and the overlap with the negative margin. */
-    .main-wrap .music-app .carousel-cell .row {
-        flex-direction: row;          /* beats the global .row → column rule */
-        justify-content: center;
-        align-items: center;
-        padding: 1.5em 0;
+    .screen-desktop {
+        width: 88vw;
     }
-    .project-wrap.music-app .device-mobile:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
-        width: 40%;
-        max-width: none;              /* kills the old 22vw cap */
-        height: auto;
-        left: auto;
-        right: auto;
-        margin: 0 -8%;                /* overlap */
-        transform: scale(.85);
-        z-index: 0;
+    .screen-set:has(.screen-overlap) {
+        margin-bottom: 9vw;          /* room for the phone hanging off the corner */
     }
-    .project-wrap.music-app .device-mobile:nth-child(2) {
-        transform: scale(1);
-        z-index: 1;
-    }
-    /* Optional: tilt the side phones for a true fan. Uncomment to try.
-    .project-wrap.music-app .device-mobile:nth-child(1) { transform: rotate(-6deg) scale(.85); transform-origin: bottom right; }
-    .project-wrap.music-app .device-mobile:nth-child(3) { transform: rotate(6deg) scale(.85); transform-origin: bottom left; }
-    */
-    .project-wrap .device-image.device-monitor {
-        max-width: 85vw;
-    }
-    .project-wrap .device-image.device-controller {
-        right: 5%;
-        max-width: 24vw;
+    .screen-overlap {
+        right: -3%;
         width: 24%;
-        bottom: 0;
-    }    
-    .project-wrap .device-mobile,
-    .project-wrap .device-controller {
-        transform: translateY(0);
+    }
+    /* Fan on mobile: bigger phones, more overlap */
+    .screen-fan .screen-phone {
+        width: 40vw;
+        margin: 0 -6%;
     }
     .project-wrap .flickity-prev-next-button {
         display: none;
