@@ -3550,15 +3550,38 @@ body.theme-dark {
         width: 100%;
         padding: 0;
         padding-bottom: 7em;
+        justify-content: flex-start;
     }
     .home-previews {
         display: none;
     }
+    /*.home-hero-mobile {
+        display: block;
+        width: 100%;
+        margin-bottom: -2.2em;
+    }*/    
+    /* Mobile hero image: capped height so it clears the header,
+       masked top and bottom. Tune the 4 values by eye */
     .home-hero-mobile {
         display: block;
         width: 100%;
-        margin-bottom: -2.2em;      /* tune: lets the fade tuck under the headline */
-    }    
+        height: 50vh;
+        object-fit: cover;
+        object-position: center 30%;
+        margin-bottom: -2.2em;
+        margin-top: 18px;
+        -webkit-mask-image: linear-gradient(to bottom, 
+                                    rgba(0, 0, 0, 0) 10%, 
+                                    rgba(0, 0, 0, 1) 37%, 
+                                    rgba(0, 0, 0, 1) 61%, 
+                                    rgba(0, 0, 0, 0) 88%);        
+        mask-image: linear-gradient(to bottom, 
+                                    rgba(0, 0, 0, 0) 10%, 
+                                    rgba(0, 0, 0, 1) 37%, 
+                                    rgba(0, 0, 0, 1) 61%, 
+                                    rgba(0, 0, 0, 0) 88%);
+    }
+}   
     .home article {
         width: 100%;
         padding: 0 var(--padding-m);
