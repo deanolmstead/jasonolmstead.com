@@ -3425,7 +3425,7 @@ body.theme-dark {
         height: auto;
         object-fit: cover;
         object-position: center 30%;
-        margin-top: 18px;
+        margin-top: -5%;
         padding: 0 12px;        
         -webkit-mask-image: linear-gradient(to bottom, 
                                     rgba(0, 0, 0, 0) 10%, 
