@@ -119,6 +119,35 @@ $(document).ready(function(){
     }, 2400);
 
     /* ==========================================================================
+       Ambient Video
+       Any <video data-inview-video> plays only while on screen, pauses when
+       scrolled away. State hook: video.is-playing (e.g. fade it in with CSS).
+       Skipped for reduced motion; the poster frame shows instead.
+       IntersectionObserver reads Locomotive's transforms, no extra setup.
+       ========================================================================== */
+    var inviewVideos = document.querySelectorAll("[data-inview-video]");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (inviewVideos.length && !reduceMotion && "IntersectionObserver" in window) {
+        var videoObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                var video = entry.target;
+                if (entry.isIntersecting) {
+                    // play() returns a promise; ignore it if autoplay is blocked (Low Power Mode)
+                    var p = video.play();
+                    if (p && p.catch) p.catch(function() {});
+                    $(video).addClass("is-playing");
+                } else {
+                    video.pause();
+                    $(video).removeClass("is-playing");
+                }
+            });
+        }, { threshold: 0.1 }); // starts once 10% of the video is visible
+
+        inviewVideos.forEach(function(v) { videoObserver.observe(v); });
+    }
+
+    /* ==========================================================================
        LEGACY: none of the elements below exist on index.html
        (.panel, .icon-info shown, .toggle, .about-preview-*, .nav-item, .submenu).
        Kept in case the case study pages use them. If they don't, delete

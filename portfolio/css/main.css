@@ -1364,17 +1364,19 @@ header {
     width: 100vw;
 }
 
+.home-bg {
+  mix-blend-mode: soft-light;   /* subtle, keeps the navy, my first pick */
+  opacity: .6;
+}
+
 /* Hero texture: swap the image in index.html to try others */
 .home-texture {
     object-fit: cover;
+    object-position: 0% 50%;
     position: absolute;
     height: 100vh;
     width: 100vw;
     opacity: 1;
-    /* Texture experiments: try one at a time */
-    /* filter: grayscale(1);                  keeps the texture, drops the blue */
-    /* filter: grayscale(1) sepia(.4);        warms it toward the rust */
-    /* mix-blend-mode: soft-light;            blends it into the gradient behind */
     -webkit-mask-image: linear-gradient(to bottom,
                         rgba(0,0,0,1) 30%,
                         rgba(0,0,0,0) 100%);
@@ -3461,16 +3463,28 @@ body.theme-dark {
         margin: 0;
         margin-bottom: 1em;
     }   
+    .home .icon-arrow {
+        margin-left: -16px;
+    }
+    .home .icon-arrow:before {
+        border: none;
+    }
+    .home .icon:hover:after {
+        color: var(--primary-bright);
+    }
     .home-grid {
         object-position: 0;
         -webkit-mask-image: linear-gradient(160deg, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 70%);        
     }
     .home-grid-stick {
-        opacity: .6;
+        opacity: 1;
+    }
+    .home-wrap.is-inview .home-grid-stick {
+        opacity: 1;  
     }
     .glow-light {
         right: -540vw;
-        opacity: .6;
+        opacity: .85;
     }
     .projects {
         padding-top: 2.4em;
