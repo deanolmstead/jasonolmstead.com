@@ -3447,6 +3447,7 @@ body.theme-dark {
         flex-direction: column;
         justify-content: flex-end;
         padding: 0 var(--padding-m);
+        border: solid 1px;
     }
     .home h1 {
         font-size: clamp(2.2em, 10.5vw, 2.6em);  /* was 2.8em */
