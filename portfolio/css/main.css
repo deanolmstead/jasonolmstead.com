@@ -492,7 +492,7 @@ button {
 }
 
 .button.button-large:hover .icon {
-    transform: translateX(16px);
+    transform: translateX(13px) translateY(1px);
 }
 
 .button-small {
@@ -1802,9 +1802,9 @@ header {
 }
 
 .about-previews {
-    height: 100vh;
+/*    height: 100vh;*/
     width: 55vw;
-/*    padding: 0 3em 0 6em;*/
+    padding: 0 3em 0 6em;
     justify-content: center;
     align-items: center;
 /*    transform: perspective(700px) rotateX(30deg) rotateY(370deg) rotateZ(-1deg) scale(1);
@@ -2006,42 +2006,73 @@ header {
     width: 100vw;
     justify-content: space-between;
     align-items: center;
-    padding: var(--padding-h) var(--padding);
+    padding: 1% var(--padding);
+    margin-top: -6%;
     align-items: center;
 }
 
+/* REPLACED: the four rounded cards (.about-skills) with an editorial index.
+   Three columns, no containers: label → one-line description → list.
+   Reuses the case study's numbered-label idea (/01, /02, /03). */
 .skills-lists {
     width: 100%;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4em;
 }
 
-.about-skills {
-    background: rgba(0,0,0,0);
-    width: 45%;
-    min-width: 230px;
-    margin-right: 1em;
-    padding: 1.6em;    
-    border-radius: 2em;
-    transform: translateY(50px) scale(1.1);
-    transform-origin: center;
-    transition: background .35s ease-in-out,
-                transform .5s ease-in-out;
+/* Each group: thin rule on top instead of a card */
+.skill-group {
+    border-top: 2px solid color-mix(in srgb, 
+                var(--primary-light), 
+                transparent 88%);
+    padding-top: 1.6em;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s var(--bez-curve),
+                transform .6s var(--bez-curve);
 }
 
-.about-skills:nth-of-type(1) { transition-delay: .15s; }
-.about-skills:nth-of-type(2) { transition-delay: .3s; }
-.about-skills:nth-of-type(3) { transition-delay: .45s; }
-.about-skills:nth-of-type(4) { transition-delay: .7s; }
-
-.skills-lists.is-inview .about-skills { 
-    background: rgba(0,0,0,.15);
-    transform: translateY(0) scale(1);
+/* Entrance: columns rise in one after another */
+.skills-lists.is-inview .skill-group {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.about-skills h4 {
-    font-size: 1.4em;
+.skill-group:nth-child(2) { transition-delay: .15s; }
+.skill-group:nth-child(3) { transition-delay: .3s; }
+
+/* Label: same h5 style as the rest of the site, number dimmed */
+.skill-label {
+    margin-bottom: 1.2em;
+}
+
+.skill-num {
+    opacity: .55;
+    margin-right: .8em;
+}
+
+.skill-desc {
+    color: var(--white);
+    font-size: 1.2em;
     font-weight: 500;
-    margin-bottom: 5%;
+    line-height: 1.3;
+    margin-bottom: 1.6em;
+    max-width: 22em;
+}
+
+/* List: quiet, one item per line, hairline between */
+.skill-list li {
+    color: var(--primary-muted);
+    font-size: .9em;
+    padding: .65em 0;
+    border-bottom: 1px solid color-mix(in srgb, 
+                    var(--primary-light), 
+                    transparent 84%);
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
 }
 
 .skills hr {
@@ -3019,8 +3050,11 @@ footer.is-inview .button-top {
     color: var(--white);
 }
 
-.theme-dark .project-specs p {
+.project-specs p {
     color: var(--white);
+    font-size: 1em;
+    line-height: 1.1;
+    margin-bottom: .6em;    
 }
 
 .theme-dark .skills-lists p {
@@ -3271,12 +3305,9 @@ body.theme-dark {
 
 /* Desktop - Narrow / Tablet */
 @media only screen and (max-width: 1024px) {
+    /* Skills: tighter gap so three columns still fit */
     .skills-lists {
-        flex-wrap: wrap;
-    }
-    .about-skills {
-        width: 47%;
-        margin-bottom: 1em;
+        gap: 2em;
     }
     /* NEW: hero. There's no room for text and mockups side by side here,
        so the mockups drop behind and dim, and the text sits on top. */
@@ -3636,14 +3667,44 @@ body.theme-dark {
     .skills {
         width: 100vw;     
         padding: 0 var(--padding-m);
+        margin-top: 0;
     }
     .skills h1 {
         font-size: 3.4em;
-    }    
-    .about-skills {
-        width: 100%;
-        margin-bottom: 1em;
-    }    
+    }
+    /* Skills on mobile: stacked groups, list wraps inline with dots
+       so the whole section fits in about one screen */
+    .skills-lists {
+        grid-template-columns: 1fr;
+        gap: 2.4em;
+    }
+    .skill-group {
+        padding-top: 1.2em;
+    }
+    .skill-label {
+        margin-bottom: .8em;
+    }
+    .skill-desc {
+        font-size: 1.08em;
+        margin-bottom: .8em;
+    }
+    .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .skill-list li {
+        padding: 0;
+        border: none;
+        white-space: nowrap;
+    }
+    .skill-list li:not(:last-child)::after {
+        content: '\00B7';             /* middle dot, escaped so encoding can't break it */
+        margin: 0 .5em;
+        opacity: .5;
+    }
+    .skills hr {
+        display: none;
+    }
     .contact {
         height: auto;
         padding: 0 var(--padding-m);
