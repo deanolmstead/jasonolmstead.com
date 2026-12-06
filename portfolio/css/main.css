@@ -2055,7 +2055,7 @@ header {
 .skill-desc {
     color: var(--white);
     font-size: 1.2em;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.3;
     margin-bottom: 1.6em;
     max-width: 22em;
@@ -3350,7 +3350,7 @@ body.theme-dark {
     }
     h1 {
         font-size: 2.8em;
-        line-height: .9;
+        line-height: .95;
     }
     h2 {
         font-size: 2em;
@@ -3392,7 +3392,7 @@ body.theme-dark {
     }
     p.subhead {
         font-size: 1.2em;
-        line-height: 1.25;
+        line-height: 1.35;
     }
     .nav-menu {
         display: none;
@@ -3590,6 +3590,10 @@ body.theme-dark {
         padding-bottom: 5%;
         min-height: auto;
     }
+    .project-wrap .screen-overlap {
+        transform: translateY(0%);
+        opacity: 1;
+    }
     /* Frameless screens on mobile */
     :root {
         --radius-screen: 8px;
@@ -3603,11 +3607,15 @@ body.theme-dark {
     .screen-overlap {
         right: -3%;
         width: 24%;
+        bottom: -12%;
     }
     /* Fan on mobile: bigger phones, more overlap */
     .screen-fan .screen-phone {
         width: 40vw;
         margin: 0 -6%;
+        transform: translateY(0);
+        opacity: 1;
+        transition: none;        
     }
     .project-wrap .flickity-prev-next-button {
         display: none;
@@ -3683,12 +3691,14 @@ body.theme-dark {
     }
     .skill-group:first-of-type {
         border: 0;
+        padding-top: 2em;
     }    
     .skill-label {
         margin-bottom: .8em;
     }
     .skill-desc {
         font-size: 1.3em;
+        font-weight: 400;
         line-height: 1.1;
         margin-bottom: .8em;
     }
