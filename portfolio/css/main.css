@@ -1516,6 +1516,11 @@ header {
     margin-bottom: 6em;
 }
 
+.project-wrap .screen-fan .screen-phone {
+    opacity: 1;
+    transform: scale(.85);
+}
+
 .project-wrap h1 {
     margin: 0;
 }
