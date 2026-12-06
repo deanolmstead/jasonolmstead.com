@@ -2064,7 +2064,7 @@ header {
 /* List: quiet, one item per line, hairline between */
 .skill-list li {
     color: var(--primary-muted);
-    font-size: .9em;
+    font-size: 1em;
     padding: .65em 0;
     border-bottom: 1px solid color-mix(in srgb, 
                     var(--primary-light), 
@@ -3685,7 +3685,8 @@ body.theme-dark {
         margin-bottom: .8em;
     }
     .skill-desc {
-        font-size: 1.08em;
+        font-size: 1.3em;
+        line-height: 1.1;
         margin-bottom: .8em;
     }
     .skill-list {
