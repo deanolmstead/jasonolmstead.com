@@ -3676,7 +3676,6 @@ body.theme-dark {
         width: 100vw;     
         padding: 2em var(--padding-m);
         margin-top: 0;
-        border: solid 1px;
     }
     .skills h1 {
         font-size: 3.4em;
