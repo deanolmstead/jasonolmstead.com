@@ -24,6 +24,11 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
+html.has-scroll-smooth .no-scroll,
+html.no-scroll {
+    overflow: hidden;
+}
+
 canvas, 
 img, 
 video {
