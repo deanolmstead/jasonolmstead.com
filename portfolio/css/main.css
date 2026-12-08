@@ -1426,7 +1426,6 @@ header {
 
 .home-preview-img {
     width: 76%;
-    height: 50%;
     max-width: 1136px;
     border-radius: 18px;
     padding: 0;
@@ -1434,7 +1433,7 @@ header {
     opacity: 0;
     transform: scale(1);
     transition: 0.6s ease all;
-    margin-bottom: 1.4em;
+    margin-bottom: 1.6em;
     animation: fade-in-scale .4s .3s ease-in-out forwards;
 }
 @keyframes fade-in-scale {
