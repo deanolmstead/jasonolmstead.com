@@ -2280,7 +2280,7 @@ footer .icon-arrow.up:after {
 
 .screen-fan .screen-phone {
     width: min(18vw, 25vh);
-    margin: 0 -1.6vw;
+    margin: 0 -2vw;
     opacity: 0;
     transform: translateY(20%) scale(.85);
     transition: transform .6s .05s var(--bez-curve),
