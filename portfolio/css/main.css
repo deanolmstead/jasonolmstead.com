@@ -3685,7 +3685,7 @@ body.theme-dark {
     }
     .skills {
         width: 100vw;     
-        padding: 2em var(--padding-m);
+        padding: 4em var(--padding-m) 2em var(--padding-m);
         margin-top: 0;
     }
     .skills h1 {
