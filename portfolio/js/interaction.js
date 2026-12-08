@@ -148,6 +148,53 @@ $(document).ready(function(){
     }
 
     /* ==========================================================================
+       Carousel Fullscreen
+       Plugin: flickity_fullscreen (css + js), turned on with "fullscreen": true
+       in each carousel's data-flickity options.
+       Pauses Locomotive while a carousel is open so the page can't scroll
+       behind it. The CSS that lets fullscreen escape Locomotive's transforms
+       lives in main.css ("Carousel Fullscreen").
+       State hook: html.is-flickity-fullscreen (added by the plugin)
+       ========================================================================== */
+    function getLoco() {
+        // loco.js creates the LocomotiveScroll instance; this finds it by its usual names
+        if (typeof locoScroll !== "undefined") return locoScroll;
+        if (typeof scroll !== "undefined" && scroll && typeof scroll.stop === "function") return scroll;
+        return null;
+    }
+
+    // Wait for load so every data-flickity carousel is already built
+    $(window).on("load", function() {
+        $(".flickity-enabled").each(function() {
+            var carousel = Flickity.data(this);
+            if (!carousel) return;
+
+            carousel.on("fullscreenChange", function(isFullscreen) {
+                // FIX: opening fullscreen focuses the carousel, and the browser
+                // natively scrolls the page to it. With Locomotive (smooth mode),
+                // that hidden native scroll stacks on top of Locomotive's own,
+                // so the page came back shifted up after closing.
+                // Reset it both ways. Smooth mode only: on phones the native
+                // scroll is the real one and must be left alone.
+                var smooth = $("html").hasClass("has-scroll-smooth");
+                if (smooth) {
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                }
+
+                var loco = getLoco();
+                if (!loco) return;
+                if (isFullscreen) {
+                    loco.stop();
+                } else {
+                    loco.start();
+                    loco.update(); // re-measure once the layout snaps back
+                }
+            });
+        });
+    });
+
+    /* ==========================================================================
        LEGACY: none of the elements below exist on index.html
        (.panel, .icon-info shown, .toggle, .about-preview-*, .nav-item, .submenu).
        Kept in case the case study pages use them. If they don't, delete
@@ -179,7 +226,8 @@ $(document).ready(function(){
     $(".icon-arrow.down").click(function() {
         $(".panel-down").addClass("active");
         $("body").addClass("no-overflow");
-        $("html").toggleClass("is-flickity-fullscreen"); // FIX: was $(".html"), a class that doesn't exist
+        // REMOVED: toggled html.is-flickity-fullscreen, which the fullscreen
+        // carousels now use; it would have switched off Locomotive's transforms
     });
     $(".icon-arrow.up").click(function() {
         $(".panel-up").addClass("active");

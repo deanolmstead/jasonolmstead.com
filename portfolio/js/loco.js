@@ -1454,6 +1454,9 @@
             var e = new ht(t),
                 i = [],
                 s = [];
+            // ADDED: share the instance so interaction.js can pause it
+            // while a carousel is fullscreen (see "Carousel Fullscreen")
+            window.locoScroll = e;
             /*e.on("scroll", (function(t) {
                 var n = 360 * t.scroll.y / t.limit.y;
                 e.el.style.backgroundColor = "hsl(".concat(n, ", 11%, 81%)"), i.forEach((function(t) {
