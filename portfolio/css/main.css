@@ -3224,6 +3224,19 @@ html.is-veil-on .fullscreen-veil {
     padding: 12px;
 }
 
+/* Expand button as its own circle, just right of the dots pill */
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
+    background: color-mix(in srgb, var(--base-black), transparent 80%);
+    position: absolute;
+    left: calc(100% + .6em);          /* gap between the pill and the circle */
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
 /* ==========================================================================
    Themes / Dark + Light
    ========================================================================== */
