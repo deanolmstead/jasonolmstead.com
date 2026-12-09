@@ -3900,7 +3900,8 @@ body.theme-dark {
     }
     .project-wrap .flickity-page-dots {
         bottom: auto; 
-        margin: -12px auto 0 auto;
+        margin: -8px auto 0 auto;
+        background: none;
     }
     .project-details .subhead {
         margin-bottom: 2em;
