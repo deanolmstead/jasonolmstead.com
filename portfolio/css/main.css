@@ -1724,18 +1724,18 @@ header {
 }
 
 .project-wrap .dot:after {
-    background: var(--white-4);
-    opacity: .6;   
+    background: var(--primary-bright);
+    opacity: .5;  
 }
 
 .project-wrap .dot:hover:after {
-    background: var(--primary);
+    background: var(--primary-bright);
     opacity: 1;
 }
 
 .dot.is-selected:after {
-    background: var(--primary);
-    opacity: 1;    
+    background: var(--primary-bright);
+    opacity: 1;   
 }
 
 .project-wrap .flickity-page-dots {
@@ -3004,7 +3004,7 @@ html.is-flickity-fullscreen .bg-noise {
 /* Fade in / out (JS: interaction.js "Carousel Fullscreen").
    Keep --fullscreen-fade in sync with fullscreenFade in the JS. */
 :root {
-    --fullscreen-fade: .22s;
+    --fullscreen-fade: .3s;
 }
 
 /* Veil: page-colored layer that covers the page while it swaps behind
@@ -3087,7 +3087,7 @@ html.is-veil-on .fullscreen-veil {
 }
 
 .project-wrap .flickity-fullscreen-button .flickity-button-icon {
-    fill: var(--primary);
+    fill: var(--primary-bright);
     width: 20px;
     height: 20px;
     left: auto;

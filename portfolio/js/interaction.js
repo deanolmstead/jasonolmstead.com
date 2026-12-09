@@ -116,7 +116,7 @@ $(document).ready(function(){
     // Case study pages: clear the entrance wipe after it plays
     setTimeout(function(){
         $(".view-project .slide-transition").removeClass("active");
-    }, 2400);
+    }, 3000);
 
     /* ==========================================================================
        Ambient Video
