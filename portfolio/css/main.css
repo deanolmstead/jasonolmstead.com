@@ -2009,6 +2009,38 @@ header {
     border-radius: 50%;
 }
 
+/* About entrance: photo fades in first, then the headline and paragraphs
+   one after another. State hook: .is-inview (Locomotive, via data-scroll) */
+.about .j-mobile[data-scroll],
+.about-content article [data-scroll] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s var(--bez-curve),
+                transform .6s var(--bez-curve);
+}
+
+.about .j-mobile[data-scroll].is-inview,
+.about-content article [data-scroll].is-inview {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Order: photo (0s), then text blocks a beat apart */
+.about-content article [data-scroll]:nth-child(1) { transition-delay: .25s; }
+.about-content article [data-scroll]:nth-child(2) { transition-delay: .37s; }
+.about-content article [data-scroll]:nth-child(3) { transition-delay: .49s; }
+.about-content article [data-scroll]:nth-child(4) { transition-delay: .61s; }
+
+/* Respect reduced motion: show everything, no movement */
+@media (prefers-reduced-motion: reduce) {
+    .about .j-mobile[data-scroll],
+    .about-content article [data-scroll] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 /* ==========================================================================
    Skills
    ========================================================================== */
@@ -2092,6 +2124,20 @@ header {
 
 .skills-scroll {
     margin-top: 2em;
+}
+
+.skills-lists {
+    width: 100%;
+    display: grid;
+    /* minmax(0, 1fr): columns share the width evenly and can shrink below
+       their longest line (plain 1fr refuses to) */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4em;
+}
+
+.skill-desc {
+    /* ...keep your other properties... */
+    text-wrap: balance;   /* was nowrap: wraps on narrower screens, balanced lines */
 }
 
 /* ==========================================================================
