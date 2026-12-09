@@ -1735,6 +1735,7 @@ header {
 
 .dot.is-selected:after {
     background: var(--primary-bright);
+    width: 22px;
     opacity: 1;   
 }
 
@@ -3199,8 +3200,14 @@ html.is-veil-on .fullscreen-veil {
 }
 
 /* Expand button hover (inline with the dots) */
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
+    transition: transform var(--2s-ease);
+}
+
+/* Expand button hover (inline with the dots) */
 .carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover {
     color: var(--white);
+    /*transform: scale(1.1) translateY(-45%);*/
 }
 
 .carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover .flickity-button-icon {
