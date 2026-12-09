@@ -151,10 +151,13 @@ $(document).ready(function(){
        Carousel Fullscreen
        Plugin: flickity_fullscreen (css + js), turned on with "fullscreen": true
        in each carousel's data-flickity options.
-       Pauses Locomotive while a carousel is open so the page can't scroll
-       behind it. The CSS that lets fullscreen escape Locomotive's transforms
-       lives in main.css ("Carousel Fullscreen").
-       State hook: html.is-flickity-fullscreen (added by the plugin)
+       While open, the carousel is moved out to the end of <body> (into a
+       .fullscreen-holder that copies its project's classes, so the CSS still
+       applies), and a same-height placeholder keeps its spot in the page.
+       That way Locomotive's transforms never have to be switched off and
+       the page behind never moves or needs re-measuring.
+       Locomotive is paused while open so the page can't scroll behind it.
+       State hooks: html.is-flickity-fullscreen (plugin), html.is-veil-on
        ========================================================================== */
     function getLoco() {
         // loco.js creates the LocomotiveScroll instance; this finds it by its usual names
@@ -163,11 +166,113 @@ $(document).ready(function(){
         return null;
     }
 
-    // Wait for load so every data-flickity carousel is already built
-    $(window).on("load", function() {
+    // Fade timing: keep in sync with --fullscreen-fade in main.css
+    var fullscreenFade = 220;
+
+    // Veil: a page-colored layer that fades in over the page before the
+    // gallery opens, and fades out after it closes, so the carousel moving
+    // out of and back into the page is never seen.
+    // State hook: html.is-veil-on
+    var $veil = $('<div class="fullscreen-veil" aria-hidden="true"></div>').appendTo("body");
+
+    // The browser sometimes scrolls the page natively (focus, layout changes).
+    // With Locomotive in smooth mode that hidden scroll stacks on top of its
+    // own and shifts everything up, so it's zeroed at each step of open/close.
+    // Smooth mode only: on phones the native scroll is the real one.
+    function resetNativeScroll() {
+        if (!$("html").hasClass("has-scroll-smooth")) return;
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    }
+
+    // Runs once every data-flickity carousel is built (after page load).
+    // FIX: jQuery's ready runs slightly late, so on a fast or cached load the
+    // window "load" event could fire first and this would never run, leaving
+    // the fullscreen without its fade, pause and fixes. Now it checks first.
+    function initCarouselFullscreen() {
         $(".flickity-enabled").each(function() {
             var carousel = Flickity.data(this);
             if (!carousel) return;
+
+            var $carousel = $(this);
+            var $project = $carousel.closest(".project-wrap");
+            var $placeholder = null;
+            var $holder = null;
+            var isFading = false;
+
+            // FIX (the "collapsed carousel" bug): Flickity skips resize() while
+            // a slide is still animating. Opening or closing fullscreen mid-slide
+            // left the viewport with no height, so the screens vanished and the
+            // project details slid up under the title. Stop the slide animation
+            // first so the resize always runs; it snaps to the current slide.
+            function forceResize() {
+                carousel.isAnimating = false;
+                carousel.isDragging = false;
+                carousel.resize();
+            }
+
+            // Expand button sits inline after the pagination dots,
+            // so it lines up on every carousel regardless of dot count
+            if (carousel.viewFullscreenButton) {
+                $carousel.find(".flickity-page-dots").append(carousel.viewFullscreenButton.element);
+            }
+
+            // Wrap the plugin's open/close so they fade.
+            // The expand/close buttons and the Esc key all call these.
+            var openFullscreen = carousel.viewFullscreen;
+            var closeFullscreen = carousel.exitFullscreen;
+
+            // Open: veil fades in, then the gallery appears and fades its content in
+            carousel.viewFullscreen = function() {
+                if (isFading || carousel.isFullscreen) return;
+                isFading = true;
+                $("html").addClass("is-veil-on");
+                setTimeout(function() {
+                    // Hold the carousel's spot so the page layout doesn't change
+                    $placeholder = $('<div class="carousel-placeholder"></div>')
+                        .css("height", $carousel.outerHeight())
+                        .insertBefore($carousel);
+                    // Move it outside Locomotive's transformed sections
+                    $holder = $("<div></div>")
+                        .addClass($project.attr("class"))
+                        .addClass("is-inview fullscreen-holder")
+                        .appendTo("body")
+                        .append($carousel);
+                    openFullscreen.call(carousel);
+                    forceResize();
+                    // FIX: the plugin focuses the gallery after opening, which can
+                    // scroll the page behind it. Zero it once that's happened.
+                    resetNativeScroll();
+                    isFading = false;
+                }, fullscreenFade);
+            };
+
+            // Close: gallery fades out (.is-closing), closes, moves back into
+            // its spot in the page, then the veil fades away
+            carousel.exitFullscreen = function() {
+                if (isFading || !carousel.isFullscreen) return;
+                isFading = true;
+                $carousel.addClass("is-closing");
+                setTimeout(function() {
+                    closeFullscreen.call(carousel);
+                    $carousel.removeClass("is-closing");
+                    // Back where it came from
+                    if ($placeholder) {
+                        $placeholder.replaceWith($carousel);
+                        $placeholder = null;
+                    }
+                    if ($holder) {
+                        $holder.remove();
+                        $holder = null;
+                    }
+                    forceResize();
+                    resetNativeScroll();
+                    requestAnimationFrame(function() {
+                        $("html").removeClass("is-veil-on");
+                        isFading = false;
+                    });
+                }, fullscreenFade);
+            };
 
             carousel.on("fullscreenChange", function(isFullscreen) {
                 // FIX: opening fullscreen focuses the carousel, and the browser
@@ -176,11 +281,7 @@ $(document).ready(function(){
                 // so the page came back shifted up after closing.
                 // Reset it both ways. Smooth mode only: on phones the native
                 // scroll is the real one and must be left alone.
-                var smooth = $("html").hasClass("has-scroll-smooth");
-                if (smooth) {
-                    document.documentElement.scrollTop = 0;
-                    document.body.scrollTop = 0;
-                }
+                resetNativeScroll();
 
                 var loco = getLoco();
                 if (!loco) return;
@@ -188,11 +289,16 @@ $(document).ready(function(){
                     loco.stop();
                 } else {
                     loco.start();
-                    loco.update(); // re-measure once the layout snaps back
                 }
             });
         });
-    });
+    }
+
+    if (document.readyState === "complete") {
+        initCarouselFullscreen();
+    } else {
+        $(window).on("load", initCarouselFullscreen);
+    }
 
     /* ==========================================================================
        LEGACY: none of the elements below exist on index.html

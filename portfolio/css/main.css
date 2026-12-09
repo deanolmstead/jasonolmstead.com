@@ -1513,7 +1513,7 @@ header {
    ========================================================================== */
 
 .projects {
-    padding-top: 8%;
+    padding-top: 90px;
 }
 
 .project-wrap {
@@ -2967,13 +2967,9 @@ footer.is-inview .button-top {
    JS: interaction.js "Carousel Fullscreen" pauses Locomotive while open.
    ========================================================================== */
 
-/* Locomotive moves the page with inline transforms, which trap
-   position: fixed inside the project block. Switched off while open.
-   !important is needed to beat Locomotive's inline styles. */
-html.is-flickity-fullscreen [data-scroll-section],
-html.is-flickity-fullscreen [data-scroll] {
-    transform: none !important;
-    will-change: auto !important;
+/* Holder the carousel moves into while fullscreen (see interaction.js) */
+.fullscreen-holder {
+    margin: 0;
 }
 
 /* The fullscreen layer: site's darkest base instead of the plugin's black,
@@ -2984,10 +2980,59 @@ html.is-flickity-fullscreen [data-scroll] {
     z-index: 1000;
 }
 
+/* Logomark in the fullscreen gallery: top left, mirroring the close button */
+.flickity-enabled.is-fullscreen::after {
+    content: '';
+    position: absolute;
+    top: 2.4em;
+    left: 3em;
+    width: 160px;                     /* same as the header logomark */
+    height: 24px;
+    margin: 18px 0 0 18px;
+    background: url(../img/olmstead_wordmark.png) left center / contain no-repeat;
+    opacity: 1;                      /* quieter than the work */
+    pointer-events: none;             /* clicks pass through */
+    z-index: 10;
+}
+
 /* Page noise off while fullscreen: it's hidden anyway, and its blend
    mode costs performance behind the gallery */
 html.is-flickity-fullscreen .bg-noise {
     display: none;
+}
+
+/* Fade in / out (JS: interaction.js "Carousel Fullscreen").
+   Keep --fullscreen-fade in sync with fullscreenFade in the JS. */
+:root {
+    --fullscreen-fade: .22s;
+}
+
+/* Veil: page-colored layer that covers the page while it swaps behind
+   the gallery. Sits just under the gallery (1000), above everything else */
+.fullscreen-veil {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg,
+                #161920 0%,
+                #1b1a20 45%,
+                #1b1b1b 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    transition: opacity var(--fullscreen-fade) ease-in-out;
+}
+
+html.is-veil-on .fullscreen-veil {
+    opacity: 1;
+}
+
+/* Gallery content fades in on open, out on close */
+.flickity-enabled.is-fullscreen {
+    animation: fade-in var(--fullscreen-fade) ease-out both;
+}
+
+.flickity-enabled.is-fullscreen.is-closing {
+    animation: fade-out var(--fullscreen-fade) ease-in both;
 }
 
 /* Fullscreen texture: sits over the gradient, under the screens */
@@ -3042,27 +3087,73 @@ html.is-flickity-fullscreen .bg-noise {
 }
 
 .project-wrap .flickity-fullscreen-button .flickity-button-icon {
-    fill: currentColor;
+    fill: var(--primary);
     width: 20px;
     height: 20px;
-    left: 11px;
-    top: 11px;
+    left: auto;
+    top: auto;
+    transition: color var(--2s-ease), fill var(--2s-ease); 
+}
+
+.project-wrap .flickity-fullscreen-button:hover .flickity-button-icon {
+    fill: white;
+}
+
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
+    position: static;
+    margin-left: 1.2em;
+    width: 24px;
+    height: 24px;
+    color: var(--white-4);           /* dim at rest, like the dots */
+    transition: color var(--2s-ease), fill var(--2s-ease);
+}
+
+.carousel .flickity-page-dots .flickity-fullscreen-button-view:hover {
+    color: var(--primary-bright);
+}
+
+.carousel .flickity-page-dots .flickity-fullscreen-button-view .flickity-button-icon {
+    width: 16px;
+    height: 16px;
+    top: 23px;
+    right: 30px;
+    transition: color var(--2s-ease), fill var(--2s-ease);    
+}
+
+/* Shared: both buttons need positioning (flickity.css only positions the arrows) */
+.carousel .flickity-button.flickity-fullscreen-button {
+    position: absolute;
+    left: auto;
+    z-index: 10;
+}
+
+/* Expand button: inline carousel only */
+.carousel .flickity-fullscreen-button-view {
+    top: 0;
+    right: 3em;
+}
+
+/* Close button: fullscreen gallery only */
+.carousel .flickity-fullscreen-button-exit {
+    top: 2em;
+    right: 2em;
 }
 
 /* Dots: keep the site's pill dots instead of the plugin's white squares */
 .project-wrap .carousel.is-fullscreen .flickity-page-dots {
-    bottom: 2em;
+    bottom: -4px;
 }
 
 .flickity-enabled.is-fullscreen .flickity-page-dots .dot {
     background: transparent;
 }
 
-/* Pinch-zoom inside carousels on touch devices
-   (Flickity blocks it by default to keep swiping smooth) */
+/* Pinch-zoom inside carousels on touch devices.
+   Flickity sets touch-action: pan-y as an inline style, which blocks
+   pinch; !important is needed to beat inline styles. */
 .flickity-enabled.is-draggable,
 .flickity-enabled.is-draggable .flickity-viewport {
-    touch-action: pan-y pinch-zoom;
+    touch-action: pan-y pinch-zoom !important;
 }
 
 /* Expand button: top right of the carousel.
@@ -3078,13 +3169,45 @@ html.is-flickity-fullscreen .bg-noise {
 
 /* Close button: top right of the screen */
 .carousel.is-fullscreen .flickity-button.flickity-fullscreen-button {
-    top: 2em;
-    right: 2em;
+    top: 1.6em;
+    right: 2.4em;
+    margin: 12px 6px 0 0;
+}
+
+/* Expand button: hugs the desktop screen's top-right corner.
+   50% = carousel center; the min() is half the screen width
+   (screens are min(56vw, 92vh) wide). Tune the em gap by eye. */
+.carousel .flickity-fullscreen-button-view {
+    right: calc(50% - min(28vw, 46vh) - 3em);
+}
+
+/* Music: three phones are narrower than a desktop screen, so pull it in.
+   Start here and nudge the vw value until it sits just off the right phone */
+.project-music .carousel .flickity-fullscreen-button-view {
+    /*right: calc(50% - min(22vw, 30vh) - 1em);*/
+    right: calc(44% - min(22vw, 30vh) - 1em);
+    top: 6em;    
+}
+
+/* Expand button hover (inline with the dots) */
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover {
+    color: var(--white);
+}
+
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover .flickity-button-icon {
+    fill: var(--white);
 }
 
 /* Arrows: back out to the screen edges in fullscreen */
-.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.previous { left: 2em; }
-.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.next { right: 2em; }
+.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.previous {
+    left: 2em;
+    transition: none;
+}
+
+.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.next { 
+    right: 2em;
+    transition: none;
+}
 
 /* ==========================================================================
    Themes / Dark + Light
@@ -3925,11 +4048,13 @@ body.theme-dark {
         width: 34vw;
     }
     .project-wrap .carousel.is-fullscreen .flickity-fullscreen-button {
-        top: 1em;
-        right: 1em;
+        display: none;
     }
     /* Fullscreen button hidden on phones: pinch-zoom covers it */
     .carousel .flickity-button.flickity-fullscreen-button {
+        display: none;
+    }
+    .carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
         display: none;
     }
 }
