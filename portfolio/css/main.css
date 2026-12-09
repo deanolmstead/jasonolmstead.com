@@ -2306,6 +2306,15 @@ footer .icon-arrow.up:after {
     margin-top: .6em;
 }
 
+/* Gallery: phones side by side at full size instead of the tucked fan,
+   so every screen is fully visible. Inline carousel keeps the fan.
+   (.project-wrap.is-inview is there to outrank the fan's entrance rules) */
+.project-wrap.is-inview .carousel.is-fullscreen .screen-fan .screen-phone,
+.project-wrap.is-inview .carousel.is-fullscreen .screen-fan .screen-phone:nth-child(2) {
+    margin: 0 1.2vw;
+    transform: none;
+}
+
 /* ==========================================================================
    Tabs
    ========================================================================== */
@@ -3101,9 +3110,12 @@ html.is-veil-on .fullscreen-veil {
 
 .carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
     position: static;
-    margin-left: 1.2em;
+    margin-left: .4em;
     width: 24px;
     height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     color: var(--white-4);           /* dim at rest, like the dots */
     transition: color var(--2s-ease), fill var(--2s-ease);
 }
@@ -3115,8 +3127,6 @@ html.is-veil-on .fullscreen-veil {
 .carousel .flickity-page-dots .flickity-fullscreen-button-view .flickity-button-icon {
     width: 16px;
     height: 16px;
-    top: 23px;
-    right: 30px;
     transition: color var(--2s-ease), fill var(--2s-ease);    
 }
 
@@ -3137,11 +3147,6 @@ html.is-veil-on .fullscreen-veil {
 .carousel .flickity-fullscreen-button-exit {
     top: 2em;
     right: 2em;
-}
-
-/* Dots: keep the site's pill dots instead of the plugin's white squares */
-.project-wrap .carousel.is-fullscreen .flickity-page-dots {
-    bottom: -4px;
 }
 
 .flickity-enabled.is-fullscreen .flickity-page-dots .dot {
@@ -3172,6 +3177,10 @@ html.is-veil-on .fullscreen-veil {
     top: 1.6em;
     right: 2.4em;
     margin: 12px 6px 0 0;
+}
+
+.carousel.is-fullscreen .flickity-page-dots .flickity-button.flickity-fullscreen-button {
+    display: none;
 }
 
 /* Expand button: hugs the desktop screen's top-right corner.
@@ -3207,6 +3216,12 @@ html.is-veil-on .fullscreen-veil {
 .project-wrap .carousel.is-fullscreen .flickity-prev-next-button.next { 
     right: 2em;
     transition: none;
+}
+
+.flickity-page-dots {
+    background: color-mix(in srgb, var(--base-black), transparent 80%);
+    height: 40px;
+    padding: 12px;
 }
 
 /* ==========================================================================
