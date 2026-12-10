@@ -3,16 +3,21 @@
     <head>
         <meta charset="utf-8">
         <title>Virtual Tabletop · Role, Inc. · Jason Olmstead</title>
-        <!-- UPDATED: description is about this case study, not the whole site -->
         <meta name="description" content="Case study: designing Role's virtual tabletop, a game room for tabletop RPGs with built-in video, character sheets, dice and partner themes.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#161920">
-        <meta property="og:title" content="Virtual Tabletop · Jason Olmstead" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="http://jasonolmstead.com/img/jo_opengraph.jpg" />
-        <meta property="og:url" content="http://jasonolmstead.com/role/" />
-        <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-        <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+        <meta property="og:url" content="https://jasonolmstead.com/">
+        <meta property="og:title" content="Virtual Tabletop &middot; Jason Olmstead">
+        <meta property="og:description" content="Case study: designing Role's virtual tabletop, a game room for tabletop RPGs with built-in video, character sheets, dice and partner themes.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://jasonolmstead.com/role/">
+        <meta property="og:image" content="https://jasonolmstead.com/img/og.jpg?v=3">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="https://jasonolmstead.com/favicon.ico" sizes="32x32">
+        <link rel="icon" href="https://jasonolmstead.com/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="https://jasonolmstead.com/img/icons/apple-touch-icon.png">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -20,12 +25,12 @@
         <link rel="stylesheet" href="../css/normalize.css">
         <link rel="stylesheet" href="../css/flickity.css">
         <link rel="stylesheet" href="../css/flickity_fullscreen.css">
-        <link rel="stylesheet" href="../css/main.css">
-        <link rel="stylesheet" href="../css/project.css">
+        <link rel="stylesheet" href="../css/main.css?v=3">
+        <link rel="stylesheet" href="../css/project.css?v=2">
         <link rel="stylesheet" href="../css/loco.css">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
         <script src="../js/flickity.pkgd.min.js"></script>
-        <script src="../js/interaction.js"></script>
+        <script src="../js/interaction.js?v=2"></script>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRQBL96Y8D"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
@@ -66,7 +71,6 @@
 
             <section id="top" data-scroll-section></section>
             <header class="row">
-                <!-- UPDATED: on case studies the wordmark links home (on the homepage it's just the mark) -->
                 <a href="../" class="logomark" aria-label="Jason Olmstead, home" data-scroll-section>
                     <img src="../img/olmstead_wordmark.png" alt="Olmstead">
                 </a>
@@ -74,8 +78,7 @@
                     <li></li>
                     <li></li>
                 </ul>
-                <!-- Case study section jump menu (hidden via .show-submenu in project.css).
-                     UPDATED: anchors point at the new section ids -->
+                <!-- Section jump menu (hidden in project.css) -->
                 <nav class="nav-menu show-submenu row">
                     <ul>
                         <li>
@@ -130,18 +133,12 @@
             <!-- CASE STUDY | Virtual Tabletop -->
             <main class="main-wrap project-view" id="project" data-scroll-section>
 
-                <!-- ==================================================
-                     OPENER (dark): header, scrolling previews, hook
-                     ================================================== -->
+                <!-- OPENER -->
                 <div class="theme-dark">
 
-                    <!-- CASE STUDY HEADER: same system as the homepage project headers
-                         (meta label · context, title, tagline) -->
                     <section class="home col" id="home" data-scroll-section data-scroll-repeat>
                         <div class="home-wrap" data-scroll data-scroll-class>
                             <article>
-                                <!-- If the homepage meta label uses a different class, swap it in here
-                                     so both pages share one style -->
                                 <h5 class="project-meta"><span class="project-meta-dim">Case Study ·</span> Role, Inc.</h5>
                                 <h1>virtual tabletop</h1>
                                 <h3 class="project-tagline">the game table, rebuilt for online play</h3>
@@ -160,56 +157,33 @@
 
                 </div>
 
-                <!-- ==================================================
-                     STORY (light): numbered sections
-
-                     SECTION TEMPLATE, copy this for any case study:
-                     <section class="cs-section row" id="…" data-scroll>
-                         <div class="cs-aside">
-                             <h5 class="cs-label"><span class="cs-num">/01</span>label</h5>
-                         </div>
-                         <div class="cs-content">
-                             <h3>the insight, lowercase</h3>
-                             <p>2–4 sentences, ~50–90 words.</p>
-                         </div>
-                     </section>
-
-                     Add .cs-cont to continue a section, with a sub-label:
-                       <h5 class="cs-label cs-sublabel"><span class="cs-num">/01</span>sub-label</h5>
-                     (the number is hidden but keeps its space, so the text lines up).
-                     Media after a section:
-                       <figure class="cs-media">…</figure>        contained
-                       <figure class="cs-media split">…</figure>  two side by side
-                     ================================================== -->
+                <!-- STORY: section template is documented in project.css -->
                 <div class="theme-light">
 
-                    <!-- /01 CONTEXT (was 02 Overview; moved first so the story opens with your role) -->
+                    <!-- /01 CONTEXT -->
                     <section class="cs-section row" id="context" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/01</span>context</h5>
                         </div>
                         <div class="cs-content">
-                            <!-- DRAFT headline: new, riff on it -->
                             <h3>shaping the product and the look alongside the founders</h3>
                             <p>As Director of Design at Role, I worked closely with the startup's co-founders to develop the virtual tabletop's product strategy and design aesthetic. Designed for flexibility and customization, the tabletop gives players robust tools to configure game rooms to any style of play.</p>
                             <p>After the tabletop launched, I led a unified design system for the dashboard, marketplace, and mobile web app. I'm the sole designer on the work shown except where noted.</p>
 
-                            <!-- Specs: same fields as the homepage project row -->
                             <div class="project-specs row">
                                 <div class="cs-spec">
                                     <h5>What I Did</h5>
                                     <ul>
                                         <li><p>Product Strategy</p></li>
-                                        <li><p>UX/UI Design</p></li> <!-- UPDATED: was UI/UX, now matches the homepage -->
+                                        <li><p>UX/UI Design</p></li>
                                         <li><p>Prototyping</p></li>
                                         <li><p>Design System</p></li>
                                     </ul>
                                 </div>
                                 <div class="cs-spec">
-                                    <h5>Year</h5>
+                                    <h5>Role</h5>
                                     <ul>
-                                        <!-- TODO: the homepage shows 2020–2021 for this project; make both match -->
-                                        <li><p>2021&ndash;2022</p></li>
+                                        <li><p>Director of Design</p></li>
                                     </ul>
                                 </div>
                                 <div class="cs-spec">
@@ -225,7 +199,7 @@
                         </div>
                     </section>
 
-                    <!-- /02 COMPETITIVE LANDSCAPE (was 03) -->
+                    <!-- /02 COMPETITIVE LANDSCAPE -->
                     <section class="cs-section row" id="landscape" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/02</span>competitive landscape</h5>
@@ -239,7 +213,7 @@
                         <img alt="Competitive analysis of virtual tabletop platforms" src="../img/role/role_comp_analysis.png">
                     </figure>
 
-                    <!-- /03 INFORMATION ARCHITECTURE (was 04) -->
+                    <!-- /03 INFORMATION ARCHITECTURE -->
                     <section class="cs-section row" id="ia" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/03</span>information architecture</h5>
@@ -253,10 +227,7 @@
                         <img alt="Information architecture map of the Role game room" src="../img/role/role_IA.png">
                     </figure>
 
-                    <!-- REMOVED: 05 Wireframes. Its copy duplicated Mobile and it had no images.
-                         Add it back as a section here if you have wireframes to show. -->
-
-                    <!-- /04 GAME ROOMS (was 01; now shown after the thinking that led to it) -->
+                    <!-- /04 GAME ROOMS -->
                     <section class="cs-section row" id="rooms" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/04</span>game rooms</h5>
@@ -267,7 +238,7 @@
                         </div>
                     </section>
 
-                    <!-- Callout carousel: hover-driven, so desktop only. Mobile sees the preview carousel up top -->
+                    <!-- Callout carousel: hover-driven, desktop only -->
                     <article class="room-views project-overview full-width project-wrap col mobile-hide" data-scroll data-scroll-repeat>
                         <div class="carousel carousel-main" data-flickity='{"wrapAround": true, "cellAlign": "center", "imagesLoaded": true, "fullscreen": true, "pageDots": false }'>
                             <div class="carousel-cell">
@@ -320,7 +291,7 @@
                         </div>
                     </article>
 
-                    <!-- /05 MOBILE (was 06) -->
+                    <!-- /05 MOBILE -->
                     <section class="cs-section row" id="mobile" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/05</span>mobile</h5>
@@ -331,28 +302,12 @@
                         </div>
                     </section>
                     <div class="row device-row">
-                        <div class="device-image device-mobile mobile" data-scroll data-scroll-delay="2" data-scroll-speed="0" data-scroll-repeat>
-                            <img alt="" src="../img/mobile.png" class="mobile">
-                            <div class="device-screen mobile-screen">
-                                <img alt="Role mobile: character sheet" src="../img/role/role_mobile_room_sheet.jpg">
-                            </div>
-                        </div>
-                        <div class="device-image device-mobile mobile" data-scroll data-scroll-delay="3" data-scroll-speed="1" data-scroll-repeat>
-                            <img alt="" src="../img/mobile.png" class="mobile">
-                            <div class="device-screen mobile-screen">
-                                <img alt="Role mobile: asset library" src="../img/role/role_mobile_room_library.jpg">
-                            </div>
-                        </div>
-                        <div class="device-image device-mobile mobile" data-scroll data-scroll-delay="4" data-scroll-speed="2" data-scroll-repeat>
-                            <img alt="" src="../img/mobile.png" class="mobile">
-                            <div class="device-screen mobile-screen">
-                                <img alt="Role mobile: audio player" src="../img/role/role_mobile_room_audio.jpg">
-                            </div>
-                        </div>
+                        <img class="screen screen-phone" alt="Role mobile: character sheet" src="../img/role/role_mobile_room_sheet.jpg" data-scroll data-scroll-delay="2" data-scroll-speed="0" data-scroll-repeat>
+                        <img class="screen screen-phone" alt="Role mobile: asset library" src="../img/role/role_mobile_room_library.jpg" data-scroll data-scroll-delay="3" data-scroll-speed="1" data-scroll-repeat>
+                        <img class="screen screen-phone" alt="Role mobile: audio player" src="../img/role/role_mobile_room_audio.jpg" data-scroll data-scroll-delay="4" data-scroll-speed="2" data-scroll-repeat>
                     </div>
 
-                    <!-- /06 VISUAL SYSTEM (was four sections: 07 Color, 08 Themes, 09 Type, 10 Icons).
-                         One numbered label, then three .cs-cont blocks with sub-labels -->
+                    <!-- /06 VISUAL SYSTEM: main section + three .cs-cont blocks -->
                     <section class="cs-section row" id="visual" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/06</span>visual system</h5>
@@ -414,30 +369,27 @@
                         </div>
                         <div class="cs-content">
                             <h3>simple, recognizable and consistent</h3>
-                            <p>To keep the platform consistent, I made over 50 icons focused on simplicity and recognizable visuals.</p>
+                            <p>Over 50 icons built for simplicity and instant recognition keep the platform consistent.</p>
                         </div>
                     </section>
                     <figure class="cs-media cs-icons" data-scroll data-scroll-speed="1">
                         <img alt="Set of Role interface icons" src="../img/role/role_icons.png">
                     </figure>
 
-                    <!-- /07 COMMUNITY: label section, then the quote band -->
-                    <section class="cs-section row cs-last mobile-hide" id="community" data-scroll> <!-- quotes are hidden on mobile, so this label is too -->
+                    <!-- /07 COMMUNITY (hidden on mobile with the quotes) -->
+                    <section class="cs-section row cs-last mobile-hide" id="community" data-scroll>
                         <div class="cs-aside">
                             <h5 class="cs-label"><span class="cs-num">/07</span>community</h5>
                         </div>
                         <div class="cs-content">
-                            <!-- DRAFT headline -->
                             <h3>what players were saying</h3>
                         </div>
                     </section>
 
-
-                    <!-- MOVED: preview strips used to sit right under the header; now they're the
-                         payoff before the quotes. Mobile carousel moved with them. -->
+                    <!-- PREVIEWS -->
                     <div id="project-preview">
 
-                        <!-- PREVIEW (desktop): two rows of screens scrolling in opposite directions -->
+                        <!-- Desktop: two rows scrolling in opposite directions -->
                         <section class="project-scroll mobile-hide col" data-scroll>
                             <div data-scroll>
                                 <div class="scroll-h row" data-scroll data-scroll-direction="horizontal" data-scroll-speed="-7" data-scroll-repeat>
@@ -455,7 +407,7 @@
                             </div>
                         </section>
 
-                        <!-- PREVIEW (mobile): swipeable carousel -->
+                        <!-- Mobile: swipeable carousel -->
                         <article class="mobile-carousel project-overview full-width project-wrap col desktop-hide" data-scroll data-scroll-repeat>
                             <div class="carousel" data-flickity='{"wrapAround": true, "cellAlign": "center", "imagesLoaded": true }'>
                                 <div class="carousel-cell"><img alt="Role game room: character sheet and video grid" src="../img/role/role_room_sheet.jpg"></div>
@@ -472,7 +424,7 @@
 
                 </div>
 
-                <!-- USER FEEDBACK (quote band, brand color) -->
+                <!-- USER FEEDBACK -->
                 <article class="project-full theme-dark" data-scroll data-scroll-repeat>
                     <div class="flickity-carousel carousel-quotes">
                         <div class="carousel" data-flickity='{ "wrapAround": true, "cellAlign": "left", "imagesLoaded": true }'>
@@ -507,9 +459,7 @@
                     </div>
                 </article>
 
-                <!-- NEXT CASE STUDY: keeps reviewers moving instead of dead-ending.
-                     Points at the homepage projects for now; when the music discovery case study
-                     exists, change the href to its folder (e.g. ../music/) -->
+                <!-- NEXT CASE STUDY: points at the homepage projects for now -->
                 <section class="cs-next col theme-dark" data-scroll>
                     <h5 class="project-meta"><span class="project-meta-dim">Up Next</span> · Personal</h5>
                     <a href="../#projects" class="cs-next-link">
@@ -529,7 +479,6 @@
                             <div class="button-text">Email Copied</div>
                         </a>
                     </article>
-                    <!-- TODO: swap for the new footer (wordmark | descriptor, no copyright) once it's built on the homepage -->
                     <footer class="row" data-scroll data-scroll-class>
                         <div class="copyright"><span>© 2026 Jason Olmstead</span><span class="bullet"></span><span class="copyright-title">Experience Designer & Creative Strategist</span></div>
                         <div class="social-links row">
