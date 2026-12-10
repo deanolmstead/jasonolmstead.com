@@ -1,28 +1,36 @@
+
 /* ==========================================================================
    project.css: case study pages (loaded after main.css)
 
-   Section template:
-   <section class="cs-section row" id="…" data-scroll>
-       <div class="cs-aside">
-           <h5 class="cs-label"><span class="cs-num">/01</span>label</h5>
-       </div>
-       <div class="cs-content">
-           <h3>the insight, lowercase</h3>
-           <p>2–4 sentences</p>
-       </div>
-   </section>
-
-   Continue a section: add .cs-cont, and .cs-sublabel on the label (/01a)
-   Media after a section: <figure class="cs-media"> or "cs-media split"
+   REBUILD (Dec 2026): sections now use the reusable .cs-* template
+   (numbered label on the left, insight + copy on the right).
+   REMOVED: the old .header / .section-info / .section-number / .section-name
+   headers and .project-headline / .project-intro, all replaced by .cs-*.
    ========================================================================== */
+
 /* ==========================================================================
    Projects // Header
    ========================================================================== */
+
 .logomark {
     margin-top: 36px;
 }
 
-/* Section jump menu: hidden; display: flex brings it back */
+.view-project .link {
+    position: absolute;
+    right: 3em;
+}
+
+.view-project .link .icon {
+    margin-left: 0;
+    margin-right: 8px;
+}
+
+.bg-noise {
+    z-index: 0;
+}
+
+/* Section jump menu: hidden for now; flip to display: flex to bring it back */
 .show-submenu {
     display: none;
 }
@@ -30,6 +38,7 @@
 /* ==========================================================================
    Projects // Entrance + case study header
    ========================================================================== */
+
 .slide-transition-entrance h1 {
     margin-bottom: 0.2em;
 }
@@ -51,19 +60,27 @@
     margin-bottom: .1em;
 }
 
-/* Meta label: "Case Study · Role, Inc." */
+/* Meta label: "Project · Role, Inc." Dim category, bright context.
+   If the homepage already styles this under another class, delete this
+   block and use that class in the HTML so both pages share one rule. */
 .project-meta {
     color: var(--primary-lighter);
     margin-bottom: 2.4em;
 }
 
 .project-meta-dim {
-    opacity: .55;
+        opacity: .55;
 }
 
 /* ==========================================================================
-   Case Study // Sections
+   Case Study // Sections (reusable template)
+
+   <section class="cs-section row">
+       <div class="cs-aside"><h5 class="cs-label"><span class="cs-num">/01</span>label</h5></div>
+       <div class="cs-content"><h3>insight</h3><p>copy</p></div>
+   </section>
    ========================================================================== */
+
 .cs-section {
     width: 80%;
     max-width: 1530px;
@@ -72,12 +89,12 @@
     align-items: flex-start;
 }
 
-/* Continuation block: same section, tighter spacing */
+/* Continuation block: same section, no new label, tighter spacing */
 .cs-section.cs-cont {
     padding-top: 6em;
 }
 
-/* Left column: the label */
+/* Left column: holds the label (empty on .cs-cont, keeps the alignment) */
 .cs-aside {
     flex: 0 0 45%;
 }
@@ -89,7 +106,7 @@
     font-weight: 500;
     letter-spacing: .3em;
     margin: 0;
-    padding-top: 1.1em;               /* lines up with the h3 */
+    padding-top: 1.1em;               /* lines the label up with the h3's first line */
     display: flex;
     align-items: baseline;
 }
@@ -101,17 +118,19 @@
     margin-right: 3em;
 }
 
-/* Sub-label (.cs-cont): quieter than the section label */
+/* Sub-label for .cs-cont blocks: quieter than the section label.
+   The number stays in the markup but is hidden, so the text lines up
+   under the parent label */
 .cs-sublabel {
     color: var(--base-light);
 }
 
 .cs-sublabel .cs-num {
-    visibility: visible;
-    color: var(--primary-lighter);
+    visibility: visible;              /* was hidden; now shows /06a etc. */
+    color: var(--primary-lighter);    /* softer than the main section number */
 }
 
-/* Right column: insight and copy */
+/* Right column: the insight and the copy */
 .cs-content {
     flex: 1 1 auto;
     max-width: 720px;
@@ -135,7 +154,7 @@
     margin-bottom: 0;
 }
 
-/* Specs row in /01 context */
+/* Specs row inside /01 context (What I did · Year · Visit) */
 .cs-content .project-specs {
     width: 100%;
     margin-top: 3.5em;
@@ -148,7 +167,7 @@
 }
 
 .theme-light .cs-content h5 {
-    color: var(--primary);
+    color: var(--primary);            /* primary-lighter is too pale on the light background */
     margin-bottom: 1em;
 }
 
@@ -156,19 +175,14 @@
     color: var(--base-darkest);
 }
 
-/* Last section before the quote band */
+/* Last numbered section before the quote band */
 .cs-section.cs-last {
-    padding-bottom: 0;
+    padding-bottom: 0;                /* preview strips follow directly */
 }
 
-/* Dark-theme versions */
-.theme-dark .cs-label {
-    color: var(--white-4);
-}
-
-.theme-dark .cs-content h3 {
-    color: var(--white);
-}
+/* Dark-theme versions, in case a section sits on the dark background */
+.theme-dark .cs-label { color: var(--white-4); }
+.theme-dark .cs-content h3 { color: var(--white); }
 
 .project-wrap .carousel-cell {
     width: 70vw;
@@ -181,6 +195,7 @@
 /* ==========================================================================
    Case Study // Media blocks
    ========================================================================== */
+
 /* Contained image under a section */
 .cs-media {
     width: 80%;
@@ -203,7 +218,7 @@
     width: 48%;
 }
 
-/* Caption above a media group (theme names) */
+/* Small caption above a media group (e.g. theme names) */
 .cs-caption {
     font-weight: 600;
     margin: 2.5em 0 1em;
@@ -220,6 +235,7 @@
 /* ==========================================================================
    Case Study // Next case study
    ========================================================================== */
+
 .cs-next {
     padding: 10em var(--padding);
     align-items: flex-start;
@@ -263,6 +279,7 @@
 /* ==========================================================================
    Projects // Shared blocks (kept from the original page)
    ========================================================================== */
+
 .project-overview {
     width: 70%;
     max-width: 1530px;
@@ -276,6 +293,8 @@
     padding: var(--padding-h);
 }
 
+/* REMOVED: full-bleed D&D hook (.project-wide-*), cut from the page */
+
 .project-specs {
     width: 20%;
     margin-top: 12px;
@@ -285,24 +304,25 @@
     margin-bottom: 3em;
 }
 
-/* Row of three phones (Mobile section): frameless, like the homepage */
+/* Row of three phones (Mobile section) */
 .device-row {
     width: 80%;
     margin: 4em auto 0;
     justify-content: center;
 }
 
-.device-row .screen-phone {
+.device-row .device-image {
     width: 22%;
+    max-width: none;
     margin-right: 100px;
     transition: transform .45s 0s var(--bez-curve);
 }
 
-.device-row .screen-phone:last-of-type {
+.device-row .device-image:last-of-type {
     margin-right: 0;
 }
 
-/* Partner theme rows: palette + themed room */
+/* Partner theme rows: palette swatch + themed room */
 .color-themes {
     margin-bottom: 0;
 }
@@ -316,30 +336,57 @@
     overflow: hidden;
 }
 
-/* Callout overlay: sits on top of each Game Rooms screenshot */
-.device-screen {
+/* ==========================================================================
+   Projects // Anatomy Tabs
+   ========================================================================== */
+
+.project-overview .tab-content {
     overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    max-width: 1530px;
+}
+
+.anatomy-dim {
+    width: 100%;
     position: absolute;
-    top: 0;
+    left: 0;
+    max-width: 1530px;
+    max-height: 860px;
+    opacity: .7;
+    transition: opacity .5s ease-in-out;
+}
+
+.room-views .tab-content {
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.room-views .tabs-wrapper {
+    flex-direction: column-reverse;
+}
+
+.room-desc {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 64px;
 }
 
 /* ==========================================================================
    Carousel // Call Outs (Game Rooms)
    ========================================================================== */
+
 .room-views.full-width {
     width: 100%;
-    padding: 4em 0 0;
+    padding: 4em 0 0;                 /* UPDATED: sits under the /04 copy now */
 }
 
 .room-views .carousel-main .carousel-cell {
     width: 75vw;
     max-width: 1530px;
     height: auto;
-    min-height: 0;                    /* cell hugs its screenshot so the overlay matches */
-    display: block;
     margin: 0 auto;
     opacity: 0;
     transition: opacity .25s .15s ease-out;
@@ -356,11 +403,6 @@
     height: 100%;
     left: 0;
     transform: none;
-}
-
-.room-views .carousel-main .carousel-cell > img:not(.room-layer) {
-    display: block;
-    width: 100%;
 }
 
 .room-layer {
@@ -382,7 +424,6 @@
     width: 100%;
     height: 100%;
     padding: 0;
-    margin-top: 2px;
     text-align: center;
     justify-content: center;
     align-items: center;
@@ -411,12 +452,24 @@
     left: 0;
 }
 
+.room-views .carousel-caption.caption-map {
+    background: none;
+    padding: 0;
+    width: 23.5%;
+    right: 0;
+}
+
+.carousel-caption.caption-map .icon-chevron {
+    margin-left: 0;
+    margin-right: 0.4em;
+}
+
 .room-views .carousel-caption:after {
     content: none;
 }
 
 .carousel-caption h1 {
-    color: var(--white);
+    color: var(--base-lighter);
     font-size: 3em;
     line-height: .9;
     margin-bottom: 0.4em;
@@ -426,6 +479,12 @@
 .carousel-caption h5 {
     color: var(--base);
     margin-left: 42px;
+}
+
+.carousel-caption p {
+    color: var(--white);
+    font-size: 1em;
+    margin-bottom: 0;
 }
 
 .carousel-caption .icon:after {
@@ -497,17 +556,10 @@
     color: var(--base-medium);
 }
 
-.carousel-nav-item.button.button-tab:hover {
-    color: var(--white);
-}
-
-.device-screen .carousel-caption h1 {
-    margin: 28px 0 0 0;
-}
-
 /* ==========================================================================
    Carousel // Quotes
    ========================================================================== */
+
 .project-full {
     background: var(--primary);
 }
@@ -576,6 +628,7 @@
 /* ==========================================================================
    Contact
    ========================================================================== */
+
 .contact {
     overflow: hidden;
 }
@@ -586,24 +639,58 @@
 }
 
 /* ==========================================================================
+   LEGACY: not used on role/ any more. Kept in case another case study
+   page uses them; delete once you've confirmed nothing does.
+   ========================================================================== */
+
+.section-header { width: 65%; margin: 0 auto; }
+.project-top { padding-top: var(--padding); }
+.project-top .img-bleed { transform: translate(56%, 0) scale(1); }
+.project-hero {
+    width: 100%;
+    padding: var(--padding) var(--padding-h) 0 var(--padding-h);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    z-index: 0;
+}
+.project-hero .device-mobile { position: absolute; margin: 10% -70% 0 0; }
+.project-video { position: fixed; }
+.img-bleed { position: absolute; transform: translate(43%, -6%) scale(.8); }
+.row-rev .img-bleed { transform: translate(-46%, -6%) scale(.8); }
+.img-bleed .device-mobile { position: absolute; transform: translate(6%, 60%); }
+.row-rev .img-bleed .device-mobile { transform: translate(6%, 60%); }
+.img-bleed .device-mobile.mobile-angle-rt-2,
+.img-bleed .device-mobile.mobile-angle-lt-2 { width: 18%; transform: translate(14%, 80%); }
+.row-rev .img-bleed .device-mobile.mobile-angle-rt-2 { transform: translate(420%, 70%); }
+.row-rev .img-bleed .device-mobile.mobile-angle-lt-2 { transform: translate(450%, 74%); }
+.mobile-angle-lt-2 .mobile-screen,
+.mobile-angle-rt-2 .mobile-screen { width: 100%; transform: translateY(0%); }
+.project-image-wrap { margin: 6% auto; }
+.project-image-wrap img:first-of-type { margin-right: 4%; }
+.project-image img { width: 100%; }
+.project-typography { margin-left: 6em; }
+.project-typography img:first-of-type { margin-bottom: 3em; }
+.project-type { justify-content: space-between; }
+
+/* ==========================================================================
     Media Queries
    ========================================================================== */
+
 /* Tablet - Portrait */
 @media only screen and (max-width: 1024px) {
     .project-overview {
         width: 100%;
         padding: 0 var(--padding);
     }
-
     .cs-section,
     .cs-media {
         width: 90%;
     }
-
     .cs-aside {
         flex-basis: 35%;
     }
-
 }
 
 /* Mobile - Portrait */
@@ -611,86 +698,79 @@
     .view-project header {
         width: 100%;
     }
-
     .main-wrap {
         overflow-x: hidden;
     }
-
     .home h1 {
         font-size: 4em;
     }
-
     .home-grid-stick {
         z-index: 0;
     }
-
     .project-grid-wrap {
         opacity: 1;
     }
-
+    .view-project .link {
+        left: var(--padding-m);
+        right: auto;
+    }
+    .view-project header .link .icon:after {
+        font-size: 20px;
+    }
+    .view-project .link span {
+        display: none;
+    }
     .entrance-wrapper {
         margin-top: -20%;
     }
 
-    /* Sections stack: label, insight, copy */
+    /* Sections stack: label, then insight, then copy
+       (.main-wrap .row in main.css already switches rows to columns) */
     .cs-section {
         width: 100%;
         padding: 5em var(--padding-m) 0;
     }
-
     .cs-section.cs-cont {
         padding-top: 3.5em;
     }
-
     .cs-aside {
         flex-basis: auto;
     }
-
     .cs-label {
         padding-top: 0;
         margin-bottom: 1.4em;
     }
-
     .cs-num {
         margin-right: 1.6em;
     }
-
     .cs-content h3 {
         font-size: 1.8em;
     }
-
     .cs-content .project-specs {
         gap: 0;
         margin-top: 2.5em;
     }
-
     .cs-content .project-specs ul {
         margin-bottom: 2em;
     }
-
     .cs-media {
         width: 100%;
         padding: 0 var(--padding-m);
         margin-top: 2.5em;
     }
-
     .cs-media.split {
         flex-direction: column;
         gap: 1.5em;
     }
-
     .cs-media.split img {
         width: 80%;
     }
-
     .cs-icons {
         width: 100%;
     }
-
     .cs-next {
         padding: 6em var(--padding-m);
     }
-
     .cs-next-link h1 {
         font-size: 2.6em;
     }
@@ -700,27 +780,22 @@
         position: relative;
         z-index: 0;
     }
-
     .theme-light .dot:after {
         background: var(--primary-light);
     }
-
     .cs .project-tagline {
         font-size: 1.6em;
         font-weight: 400;
     }
-
     .project-overview {
         width: 100vw;
         margin: 5em auto;
         padding: 0 1.8em;
     }
-
     .project-specs {
         width: 100%;
         margin-top: 2em;
     }
-
     .device-row.row {
         flex-direction: row;
         justify-content: space-around;
@@ -728,49 +803,48 @@
         padding: 0 var(--padding-m);
         margin-top: 2.5em;
     }
-
-    .device-row .screen-phone {
+    .device-row .device-image {
         margin-right: 0;
         width: 30%;
     }
-
+    .img-bleed,
+    .row-rev .img-bleed {
+        position: relative;
+        transform: none;
+    }
     .mobile-carousel {
         display: flex;
     }
-
+    .mobile-carousel .carousel-main .carousel-cell {
+        width: 100vw;
+        padding: 0 1em;
+        opacity: 1;
+    }
     .project-overview:first-of-type {
         margin-top: 0;
     }
-
     .project-overview.full-width.mobile-carousel {
         margin: 0;
         padding: 10em 0;
         padding-bottom: 8em;
     }
-
     .color-themes.row {
         flex-direction: row;
     }
-
     .room-color {
         margin-right: 0.5em;
     }
-
     .room-theme {
         border-radius: 8px;
     }
-
     .carousel-quotes {
         display: none;
     }
-
     .contact {
         height: 100vh;
         padding-top: 6em;
     }
-
     .contact article {
         height: 60vh;
     }
-
 }

@@ -1,15 +1,21 @@
 /* ==========================================================================
    Body
    ========================================================================== */
-body {
+
+body {        
     color: var(--base-darkest);
     font-family: 'Outfit', sans-serif;
     font-weight: 300;
     font-size: 1em;
-    transition: background var(--2s-ease);
+    transition: background var(--2s-ease);       
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    -moz-osx-font-smoothing: grayscale;    
+}
+
+html, 
+body {
+    -webkit-font-smoothing: antialiased;
 }
 
 html {
@@ -23,8 +29,8 @@ html.no-scroll {
     overflow: hidden;
 }
 
-canvas,
-img,
+canvas, 
+img, 
 video {
     max-width: 100%;
     height: auto;
@@ -37,22 +43,22 @@ svg {
     box-sizing: border-box;
 }
 
-audio,
-canvas,
-iframe,
-img, svg,
+audio, 
+canvas, 
+iframe, 
+img, svg, 
 video {
     vertical-align: middle;
 }
 
-dl,
-fieldset,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
+dl, 
+fieldset, 
+h1, 
+h2, 
+h3, 
+h4, 
+h5, 
+h6, 
 ol,
 ul {
     margin: 0;
@@ -68,13 +74,13 @@ b, strong {
 }
 
 fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
 textarea {
-    resize: vertical;
+  resize: vertical;
 }
 
 hr {
@@ -87,6 +93,11 @@ hr {
 
 article strong {
     color: var(--white);
+    font-weight: 00;
+}
+
+strong {
+    font-weight: 500;
 }
 
 *, *:after, *:before {
@@ -95,6 +106,7 @@ article strong {
     box-sizing: border-box;
 }
 
+/* UPDATED: text highlight was light blue; now follows the brand color */
 ::selection {
     background: var(--primary);
     color: var(--white);
@@ -104,38 +116,53 @@ article strong {
 /* ==========================================================================
    Colors + Vars
    ========================================================================== */
+
 :root {
-    /* B & W */
-    --black: #000;
+    /* B & W */    
+    --black: #000; 
     --white: #fff;
     --white-4: rgba(255, 255, 255, .4);
-    --off-white: #f2f2f2;
+    --off-white: #f2f2f2;    
 
-    /* Base: cool slate; every --base-* step mixes from it */
+    /* Base: the cool slate from the page gradient's top-left corner.
+       Every --base-* step below mixes from it. */
+    /*--base: #707070;*/
     --base: #161920;
+    --base-black: color-mix(in srgb, var(--base), #000 80%);
     --base-black: color-mix(in srgb, var(--base), #000 40%);
     --base-darkest: color-mix(in srgb, var(--base), #000 75%);
     --base-darker: color-mix(in srgb, var(--base), #000 50%);
     --base-dark: color-mix(in srgb, var(--base), #000 25%);
     --base-medium: color-mix(in srgb, var(--base), #fff 40%);
     --base-light: color-mix(in srgb, var(--base), #fff 60%);
-    --base-lighter: color-mix(in srgb, var(--base), #fff 75%);
-    --base-lightest: color-mix(in srgb, var(--base), #fff 80%);
+    --base-lighter: color-mix(in srgb, var(--base), #fff 75%);  
+    --base-lightest: color-mix(in srgb, var(--base), #fff 80%);     
 
-    /* Primary = brand color; secondary and accent derive from it */
-    --primary: #4d65c7;
+    /* Primary = BRAND COLOR (rust)
+       This one line drives the logo dot, hamburger, arrow, buttons,
+       link underlines, menu hovers, carousel dots and page wipe.
+       Secondary + accent below now derive from it, so they follow. */
+    --primary: #468faf; /* OG */
+    --primary: #267679; /* Turq */
+    --primary: #4f8994; /* Blue/Green */
+    --primary: #4163c4; /* Blue */
+    --primary: #4d65c7; /* Blue/Purple */
     --primary-darker: color-mix(in srgb, var(--primary), #000 50%);
     --primary-dark: color-mix(in srgb, var(--primary), #000 25%);
     --primary-medium: color-mix(in srgb, var(--primary), #fff 40%);
     --primary-light: color-mix(in srgb, var(--primary), #fff 25%);
     --primary-lighter: color-mix(in srgb, var(--primary), #fff 35%);
-    /* Hex, not oklch(from …): Firefox drops the relative syntax.
-       Worked out from #4d65c7; redo them if --primary changes */
-    --primary-bright: #6e8af0;      /* lighter, same intensity */
-    --primary-glow: #4690fc;        /* lighter, nudged toward azure */
-    --primary-muted: #d2ddfe;       /* pale, desaturated (secondary text) */
+    /* Lighter but keeps its intensity: raise lightness in OKLCH, keep the chroma */
+    --primary-bright: oklch(from var(--primary) calc(l + 0.12) c h);
 
-    /* Secondary: slightly deeper ("Email Copied" state) */
+    /* Lighter with a slight shift toward electric/azure blue: more distinctive */
+    --primary-glow: oklch(from var(--primary) calc(l + 0.12) calc(c * 1.15) calc(h - 12));
+
+    /* Secondary text: a muted, desaturated version of the brand blue.
+       Quieter than the h5 labels, so the label still reads as the accent. */
+    --primary-muted: oklch(from var(--primary) 0.9 calc(c * 0.3) h); 
+
+    /* Secondary: UPDATED, was #008dd5. Slightly deeper than primary ("Email Copied" state) */
     --secondary: color-mix(in srgb, var(--primary), #000 15%);
     --secondary-darker: color-mix(in srgb, var(--secondary), #000 50%);
     --secondary-dark: color-mix(in srgb, var(--secondary), #000 25%);
@@ -143,15 +170,15 @@ article strong {
     --secondary-light: color-mix(in srgb, var(--secondary), #fff 60%);
     --secondary-lighter: color-mix(in srgb, var(--secondary), #fff 75%);
 
-    /* Accent: slightly lighter (hover states) */
+    /* Accent: UPDATED, was #54a5bf. Slightly lighter than primary (hover states) */
     --accent: color-mix(in srgb, var(--primary), #fff 20%);
-    --accent-darker: color-mix(in srgb, var(--accent), #000 50%);
+    --accent-darker: color-mix(in srgb, var(--accent), #000 50%);    
     --accent-dark: color-mix(in srgb, var(--accent), #000 25%);
     --accent-medium: color-mix(in srgb, var(--accent), #fff 40%);
     --accent-light: color-mix(in srgb, var(--accent), #fff 60%);
-    --accent-lighter: color-mix(in srgb, var(--accent), #fff 75%);
+    --accent-lighter: color-mix(in srgb, var(--accent), #fff 75%);    
 
-    /* Role palette gradients (case study) */
+    /* Gradients (Role palette swatches, not site chrome) */
     --blue-purple: linear-gradient(135deg, #0bc9cd 5%, #cd0bc6 100%);
     --orange-red: linear-gradient(135deg, #f8b70c 20%, #ff0f7b 90%);
     --lime-turq: linear-gradient(135deg, #aefb2a 0%, #00e3fd 80%);
@@ -159,7 +186,7 @@ article strong {
     --cream-pink: linear-gradient(135deg, #ffeda0 15%, #ff0f7b 85%);
 
     /* Easing */
-    --1s-ease: .1s ease-in-out;
+    --1s-ease: .1s ease-in-out; 
     --2s-ease: .2s ease-in-out;
     --4s-ease: .4s ease-in-out;
     --bez-curve: cubic-bezier(0.250, 0.460, 0.450, 0.940);
@@ -174,42 +201,88 @@ article strong {
     --animation-primary: all .5s cubic-bezier(.7, 0, .3, 1);
     --animation-fast: all .3s cubic-bezier(.7, 0, .3, 1);
     --animation-smooth: all .7s cubic-bezier(.7, 0, .3, 1);
-    --animation-slow: all .9s cubic-bezier(.7, 0, .3, 1);
+    --animation-slow: all .9s cubic-bezier(.7, 0, .3, 1);    
 
-    /* Screens */
+    /* Frameless screens: tight edge + soft contact shadow */
     --shadow-screen: drop-shadow(0 0 5px rgba(0, 0, 0, .2))
                      drop-shadow(0 8px 14px rgba(0, 0, 0, .2));
     --radius-screen: 10px;
+}
 
-    /* Fullscreen fade: keep in sync with fullscreenFade in interaction.js */
-    --fullscreen-fade: .22s;
+.color {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 4px;    
+}
+
+.black { background: var(--black); }
+.white { background: var(--white); }
+.off-white { background: var(--off-white); }
+
+.base { background: var(--base); }
+.base-darkest { background: var(--base-darkest); }
+.base-darker { background: var(--base-darker); }
+.base-dark { background: var(--base-dark); }
+.base-medium { background: var(--base-medium); }
+.base-light { background: var(--base-light); }
+.base-lighter { background: var(--base-lighter); }
+
+.primary { background: var(--primary); }
+.primary-darker { background: var(--primary-darker); }
+.primary-dark { background: var(--primary-dark); }
+.primary-medium { background: var(--primary-medium); }
+.primary-light { background: var(--primary-light); }
+.primary-lighter { background: var(--primary-lighter); }
+
+.secondary { background: var(--secondary); }
+.secondary-darker { background: var(--secondary-darker); }
+.secondary-dark { background: var(--secondary-dark); }
+.secondary-medium { background: var(--secondary-medium); }
+.secondary-light { background: var(--secondary-light); }
+.secondary-lighter { background: var(--secondary-lighter); }
+
+.accent { background: var(--accent); }
+.accent-darker { background: var(--accent-darker); }
+.accent-dark { background: var(--accent-dark); }
+.accent-medium { background: var(--accent-medium); }
+.accent-light { background: var(--accent-light); }
+.accent-lighter { background: var(--accent-lighter); }
+
+.blue-purple { background: var(--blue-purple); }
+.orange-red { background: var(--orange-red); }
+.lime-turq { background: var(--lime-turq); }
+.turq-pink { background: var(--turq-pink); }
+.cream-pink { background: var(--cream-pink); }
+
+.text-gradient {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* ==========================================================================
    Typography
    ========================================================================== */
-h1, h2, h3 {
-    text-wrap: balance;
-}
 
-p {
-    text-wrap: pretty;
-}
+h1, h2, h3 { text-wrap: balance; }      /* even line lengths for headings */
+p { text-wrap: pretty; }                /* no orphans in body copy */
 
+/* CLEANUP: h1/h4/h5 had stacked duplicate values; kept the ones that were winning */
 h1 {
     font-size: 4.6em;
     line-height: .9;
     font-weight: 500;
-    text-transform: lowercase;
+    text-transform: uppercase;    
+    text-transform: lowercase;    
     letter-spacing: -.02em;
     margin-bottom: .4em;
 }
 
-h2 {
+h2 {    
     font-size: 2.6em;
     line-height: 1.3;
     font-weight: 500;
-    margin-bottom: 1em;
+    margin-bottom: 1em;            
 }
 
 h3 {
@@ -222,10 +295,10 @@ h3 {
 h4 {
     font-size: 1.4em;
     line-height: 1.2;
-    font-weight: 300;
+    font-weight: 300;    
     letter-spacing: .01em;
     margin-bottom: 1em;
-    text-wrap: pretty;
+    text-wrap: pretty;    
 }
 
 h5 {
@@ -244,12 +317,21 @@ p {
     margin-bottom: 1em;
 }
 
+p.lead {
+    font-size: 1.9em; 
+}
+
 p.subhead {
     font-size: 1.3em;
-    line-height: 1.25em;
+    line-height: 1.25em;    
     font-weight: 300;
-    margin-bottom: 1em;
-    text-wrap: pretty;
+    margin-bottom: 1em; 
+    text-wrap: pretty;     
+}
+
+p.small {
+    font-size: 14px;
+    line-height: 28px;
 }
 
 a {
@@ -275,62 +357,47 @@ a {
 }
 
 .link:hover {
-    color: var(--primary);
+    color: var(--primary);    
 }
 
-.light {
-    font-weight: 300;
-}
+.light { font-weight: 300; }
+.reg { font-weight: 400; }
+.med { font-weight: 500; }
+.semi { font-weight: 600; }
+.bold { font-weight: 700; }
+.extra { font-weight: 800; }
+/* NOTE: .black is also the black background swatch above, so using it
+   for weight also paints the background black. Rename one if you use it. */
+.black { font-weight: 800; }
 
-.reg {
-    font-weight: 400;
-}
-
-.med {
-    font-weight: 500;
-}
-
-.semi {
-    font-weight: 600;
-}
-
-.bold {
-    font-weight: 700;
-}
-
-.extra {
-    font-weight: 800;
-}
-
-.caps {
-    text-transform: uppercase;
-}
+.caps { text-transform: uppercase; }
 
 ul {
     list-style-type: '';
 }
 
 ul p {
-    font-size: 1.1em;
+    font-size: 1.1em;    
     margin: 0;
-    margin-bottom: .2em;
+    margin-bottom: .2em;    
 }
 
 /* ==========================================================================
    Buttons
    ========================================================================== */
+
 button {
     border: none;
 }
 
-.button {
+.button {  
     background: var(--primary);
-    color: var(--white);
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 14px;
+    color: var(--white);    
+    font-weight: 500;    
+    font-size: 14px; 
+    line-height: 14px;              
     letter-spacing: .1em;
-    text-decoration: none;
+    text-decoration: none;    
     text-transform: uppercase;
     padding: 16px 42px;
     border-radius: 50px;
@@ -347,7 +414,7 @@ button {
 
 .button:hover,
 .button:focus,
-.button:active {
+.button:active {   
     color: var(--white);
     cursor: pointer;
 }
@@ -357,10 +424,32 @@ button {
 }
 
 .button:focus,
-.button:active {
+.button:active {   
     color: var(--white);
     cursor: pointer;
     transform: translateY(2px);
+}
+
+/*.button:after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    background: var(--primary);
+    position: absolute;
+    transform: scale(.9);
+    top: 0;
+    left: 0;
+    z-index: -1;
+    transition: background .35s .05s var(--bez-curve),
+                transform .35s .05s var(--bez-curve);                   
+}*/
+
+.button:hover:after {
+    background: var(--accent);      
+    transform: scale(1);
+    transition: background .35s .05s var(--bez-curve),
+                transform .35s .05s var(--bez-curve);           
 }
 
 .button:before {
@@ -378,12 +467,17 @@ button {
     transition: background .35s .05s var(--bez-curve), transform .35s .05s var(--bez-curve);
 }
 
+/* UPDATED: was a hardcoded teal→blue gradient */
+.button-cta:hover:after {
+    background: linear-gradient(135deg, var(--accent) 5%, var(--primary) 100%);
+}
+
 .button-text {
     position: relative;
     white-space: nowrap;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center;    
 }
 
 .button.button-large {
@@ -398,20 +492,67 @@ button {
     transform: translateX(10px) translateY(1px);
 }
 
+.button.button-large:hover:after {
+    background: var(--primary);
+}
+
 .button.button-large:hover .icon {
     transform: translateX(13px) translateY(1px);
 }
 
+.button-small {
+    font-size: 12px;
+    line-height: 12px;
+    padding: 14px 30px;
+}
+
+.button-cta:after {
+    background: linear-gradient(135deg, var(--accent) 5%, var(--primary) 100%);
+}
+
+.button.button-ghost {
+    background: none;
+    color: var(--base-darker); /* FIX: was var(--dark-gray), which was never defined */
+}
+
+.button.button-ghost:after {
+    content: '';
+    background: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    box-shadow: inset 0 0 0 2px var(--base-lighter);
+    position: absolute;
+    transform: scale(.9);
+    top: 0;
+    left: 0;
+    z-index: 0;
+    transition: background .35s .05s var(--bez-curve),
+                box-shadow .35s .05s var(--bez-curve),
+                transform .35s .05s var(--bez-curve);                   
+}
+
+.button.button-ghost:hover:after {
+    background: var(--accent);
+    box-shadow: none;
+    transform: scale(1);
+}
+
+.button.button-ghost:hover {   
+    color: var(--white);
+    box-shadow: none;     
+}
+
 .button .icon {
-    transform: translateX(6px);
+    transform: translateX(6px);    
     display: inline-flex;
-    transition: transform var(--2s-ease);
+    transition: transform var(--2s-ease);    
 }
 
 .button .icon:after {
     font-size: 16px;
     color: var(--white);
-    transition: color var(--1s-ease);
+    transition: color var(--1s-ease);        
 }
 
 .button:hover .icon {
@@ -425,7 +566,7 @@ button {
 }
 
 .button-round {
-    border-radius: 50%;
+    border-radius: 50%;    
     width: 60px;
     height: 60px;
     position: relative;
@@ -446,14 +587,50 @@ button {
     color: var(--white);
 }
 
+.button-round:not(.circle):hover .icon-pseudo:after,
+.button-round:not(.circle):hover .icon-pseudo:before {
+    background: var(--white);
+}
+
+.button-round.circle:hover {
+    cursor: pointer;
+}
+
 .button-round .icon {
     width: 60px;
     height: 60px;
 }
 
+.circle:before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--white);
+    position: absolute;
+    opacity: 1;
+    transform: scale(.8);
+    transform-origin: center;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    transition: background .35s 0s var(--bez-curve),
+                opacity .35s 0s var(--bez-curve),
+                transform .35s .05s var(--bez-curve);
+}
+
+.circle:hover:before {
+    background: var(--white);    
+    opacity: 1;
+    transform: scale(1);
+    transition: background .2s 0s var(--bez-curve),
+                opacity .2s 0s var(--bez-curve),
+                transform .2s 0s var(--bez-curve);
+}
+
 .button-round:not(.circle):after {
     content: '';
-    border-radius: 50%;
+    border-radius: 50%;    
     width: 60px;
     height: 60px;
     border: solid 2px var(--primary);
@@ -470,24 +647,71 @@ button {
     opacity: 1;
     transform: scale(.8);
     transition: opacity .2s 0s var(--bez-curve),
-                transform .2s 0s var(--bez-curve);
+                transform .2s 0s var(--bez-curve);  
 }
 
 .button-top {
     bottom: 24px;
-    right: 38px;
+    right: 38px;   
     position: fixed;
     opacity: 0;
     visibility: hidden;
-    transition: opacity .6s 0s var(--bez-curve);
+    transition: opacity .6s 0s var(--bez-curve); 
+}
+
+.button-back {
+    top: 16px;
+    left: 16px;
+    position: fixed;    
+}
+
+.toggle-theme {
+    margin: 0 auto;
+}
+
+.toggle {
+    color: var(--white);
+    background: var(--base-dark);
+    padding: 4px;
+    width: 48px;
+    border-radius: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    transition: background .1s var(--bez-curve-dots);    
+}
+
+.toggle:hover {
+    cursor: pointer;
+}
+
+.toggle.active {
+    background: var(--primary);
+}
+
+.toggle.active .button-toggle {
+    background: var(--white);    
+    transform: translateX(100%);
+}
+
+.button-toggle {
+    background: var(--white);
+    border-radius: 50%;    
+    width: 20px;
+    height: 20px;
+    transform-origin: left;
+    transition: background .1s var(--bez-curve-dots),
+                transform .25s var(--bez-curve-dots);    
 }
 
 /* ==========================================================================
    Header
    ========================================================================== */
+
 header {
-    width: 100%;
-    padding: 3em 3em;
+    width: 100%;    
+    padding: 3em 3em;  
     align-items: center;
     justify-content: space-between;
     z-index: 1;
@@ -495,10 +719,28 @@ header {
     top: 0;
 }
 
+/* CLEANUP: two .logo blocks merged (the second margin-left was winning) */
+/*.logo {
+    background: var(--base-darkest);
+    color: var(--white);
+    font-size: .8em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .3em;
+    border-radius: 50px;
+    padding: 1em 1.8em;
+    padding-left: 80px;
+    margin-left: -16px;
+    opacity: 0;
+    transform: translateY(-150%);
+    transition: opacity .4s var(--bez-curve),
+                transform .4s var(--bez-curve);
+}*/
+
 .logo-desc {
     color: var(--primary);
     font-size: 1.1em;
-    font-weight: 500;
+    font-weight: 500;    
     letter-spacing: -.005em;
     text-transform: none;
     margin-top: 2px;
@@ -506,14 +748,19 @@ header {
 
 .logo.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0);    
 }
 
 .logomark {
-    width: 160px;
+    width: 50px;    
     position: fixed;
-    z-index: 1;
-    margin-left: 18px;
+    z-index: 1;  
+    margin-left: 18px;      
+}
+
+/* Temp: widen the logomark for the wordmark (was 50px for JO) */
+.logomark {
+    width: 160px;
 }
 
 .logomark:hover {
@@ -534,7 +781,7 @@ header {
 }
 
 .nav-menu {
-    margin-right: 6em;
+    margin-right: 6em;    
 }
 
 .nav-menu li {
@@ -549,6 +796,7 @@ header {
 .nav-menu a {
     color: var(--white);
     font-size: 1em;
+    font-weight: 400;
     font-weight: 500;
     padding: 0.5em 1.5em .6em 1.5em;
     display: inline-flex;
@@ -575,14 +823,14 @@ header {
     top: 0;
     left: 0;
     z-index: -1;
-    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
 .nav-menu a:hover:before {
     opacity: 1;
     transform: scale(1);
-    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
@@ -598,14 +846,14 @@ header {
     top: 0;
     left: 0;
     z-index: -1;
-    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
 .nav-mobile:hover:before {
     opacity: 1;
     transform: scale(1);
-    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
@@ -636,7 +884,7 @@ header {
     background: var(--primary);
     width: 34px;
     height: 2px;
-    margin-bottom: 4px;
+    margin-bottom: 4px;  
     transition: background var(--2s-ease),
                 transform .25s 0s ease-out,
                 opacity .05s 0s linear;
@@ -667,7 +915,7 @@ header {
     transform-origin: right;
     margin-bottom: 5px;
     background: var(--white);
-    transition: transform var(--2s-ease);
+    transition: transform var(--2s-ease);   
 }
 
 .nav-mobile.menu li:nth-child(2):before {
@@ -705,6 +953,7 @@ header {
 
 .submenu a {
     color: var(--primary-lighter);
+    text-transform: uppercase;
     font-size: .7em;
     line-height: 1;
     font-weight: 500;
@@ -713,13 +962,14 @@ header {
     width: 100%;
     padding: 1em;
     border-radius: 0.6em;
-    display: inline-flex;
+    display: inline-flex;    
     transition: color var(--2s-ease);
 }
 
 .submenu a:hover {
-    background: var(--primary-dark);
-    color: var(--white);
+    background: var(--primary-dark);    
+    color: var(--primary-lighter);
+    color: var(--white);        
 }
 
 .nav-menu.show-submenu a:before {
@@ -733,7 +983,7 @@ header {
 }
 
 .nav-menu .submenu li {
-    margin-right: 0;
+    margin-right: 0; 
 }
 
 .nav-menu a:hover .icon-chevron:after,
@@ -744,6 +994,7 @@ header {
 /* ==========================================================================
    Menu
    ========================================================================== */
+
 .menu-open .nav-mobile.menu:before {
     content: '';
     width: 100%;
@@ -764,7 +1015,34 @@ header {
     opacity: 1;
     transform: scale(1);
     transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
-                transform .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
+                transform .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940);    
+}
+
+.menu-overlay {
+    background: rgba(0, 0, 0, 0);
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    z-index: 1;
+    transform: translateX(200%);
+}
+
+.menu-overlay:hover {
+    cursor: pointer;
+}
+
+.menu-overlay.active {
+    transform: translateX(200%);
+    animation: show-overlay 0s 0s cubic-bezier(1.000, 0.000, 0.000, 1.000) both,
+               fade-in .3s 0s cubic-bezier(1.000, 0.000, 0.000, 1.000) both;
+}
+
+@keyframes show-overlay {
+  from { transform: translateX(200%); }
+  to { transform: translateX(0); }
 }
 
 .menu-open .nav-mobile.menu li {
@@ -791,7 +1069,7 @@ header {
 }
 
 .menu-open .nav-mobile.menu:hover li:nth-child(1):before,
-.menu-open .nav-mobile.menu:hover li:nth-child(2):before,
+.menu-open .nav-mobile.menu:hover li:nth-child(2):before, 
 .menu-open .nav-mobile.menu:hover li:nth-child(3):before {
     display: none;
 }
@@ -799,45 +1077,49 @@ header {
 /* ==========================================================================
    Menu Wrapper
    ========================================================================== */
+
 .menu-wrapper {
+/* Menu panel: frosted glass. Page color shows through, detail doesn't */    
     background: color-mix(in srgb, var(--base-black), transparent 0%);
+/*    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);*/    
     margin: 0 auto;
     width: 25%;
     min-width: 330px;
     height: 150%;
-    border-radius: 50% 0 0 50%;
+    border-radius: 50% 0 0 50%;    
     display: flex;
     justify-content: space-between;
     flex-direction: column;
     transform: translateX(200%);
     position: fixed;
     top: -25%;
-    right: 0;
+    right: 0;    
     bottom: auto;
-    left: auto;
+    left: auto;    
     z-index: 2;
+/*    transition: transform .6s cubic-bezier(.7, 0, .2, 1),
+                border-radius .6s cubic-bezier(.7, 0, .2, 1);*/
     transition: transform .6s cubic-bezier(.7, 0, .2, 1),
                     border-radius .6s cubic-bezier(.7, 0, .2, 1),
-                    backdrop-filter .3s .6s ease-out;
+                    backdrop-filter .3s .6s ease-out; /* waits for the slide */                   
     animation: hide-menu 1s cubic-bezier(.7, 0, .2, 1) both,
                hide-curved-menu .3s -.1s cubic-bezier(.7, 0, .2, 1) both;
 }
 
 .menu-wrapper.active {
     display: flex;
-    transform: translateX(0);
+    transform: translateX(0);    
     animation: show-menu .6s -.1s cubic-bezier(.7, 0, .2, 1) both,
-               show-curved-menu .6s .2s cubic-bezier(.7, 0, .2, 1) both;
+               show-curved-menu .6s .2s cubic-bezier(.7, 0, .2, 1) both;    
 }
-
 @keyframes show-curved-menu {
   from { border-radius: 50% 0 0 50%; }
   to { border-radius: 0 0 0 0; }
 }
-
 @keyframes hide-curved-menu {
   from { border-radius: 0 0 0 0; }
-  to { border-radius: 50% 0 0 50%; }
+  to { border-radius: 50% 0 0 50%; }  
 }
 
 .menu-links {
@@ -855,9 +1137,15 @@ header {
     margin-bottom: 1em;
     border-radius: 50px;
     display: flex;
-    flex-direction: column;
+    flex-direction: column;    
     transition: background var(--2s-ease),
-                color var(--2s-ease);
+                color var(--2s-ease);    
+}
+
+.menu-links li:hover {
+    color: var(--white);
+    transform: scale(1);
+    cursor: pointer;
 }
 
 .menu-links li a {
@@ -867,20 +1155,25 @@ header {
     font-weight: 400;
     letter-spacing: -.01em;
     padding: 0.3em 0;
-    opacity: .7;
+    opacity: .7;    
     transform: scale(1);
     transition: color var(--2s-ease),
                 opacity var(--2s-ease);
-    text-transform: lowercase;
+    text-transform: lowercase;                
 }
 
 .menu-links li:hover a {
-    color: var(--white);
+    color: var(--white);    
     opacity: 1;
 }
 
 .menu-links li:hover {
     cursor: pointer;
+}
+
+.menu-link-num {
+    font-size: .3em;
+    padding: 0.4em 1em 0 0;
 }
 
 .menu-link-line {
@@ -890,14 +1183,14 @@ header {
     margin-top: 4px;
     transform: scale(0);
     transform-origin: left;
-    opacity: 0;
-    transition: opacity .4s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    opacity: 0;  
+    transition: opacity .4s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .3s .01s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
 .menu-links li:hover .menu-link-line {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1);    
 }
 
 .menu-open .menu-wrapper {
@@ -927,22 +1220,29 @@ header {
 /* ==========================================================================
    Home
    ========================================================================== */
+
+.main-wrap {    
+}
+
 .home {
     height: 100vh;
     justify-content: flex-end;
     padding: 0 var(--padding-h);
-    padding-bottom: 3em;
-    -webkit-transform:translate3d(0,0,0);
+    padding-bottom: 3em; 
+    -webkit-transform:translate3d(0,0,0);   
 }
 
 .home article {
-    width: 45vw;
+    width: 45vw; 
     max-width: 700px;
     position: relative;
-    z-index: 1;
+    z-index: 1;       
 }
 
-/* Fluid headline: scales with the space beside the mockups */
+/* UPDATED: fluid headline. Scales with screen width so it shrinks at the
+   same rate as the space beside the mockups instead of running into them.
+   clamp(min, fluid, max): tune the 4.6vw until the "&" clears the
+   character sheet at your widest and narrowest desktop sizes. */
 .home h1 {
     font-size: clamp(2.8em, 4.6vw, 6em);
     white-space: nowrap;
@@ -951,6 +1251,7 @@ header {
 
 .home h1 span {
     font-weight: 300;
+    /*margin-right: .15em;*/
     margin: 0 .05em;
 }
 
@@ -970,10 +1271,10 @@ header {
     margin-bottom: 1em;
 }
 
-.home .icon-arrow {
+.home .icon-arrow {    
     width: 60px;
-    height: 60px;
-    border-radius: 50%;
+    height: 60px;    
+    border-radius: 50%;    
     display: inline-flex;
     transform: rotate(45deg);
     transition: transform .3s ease-in-out;
@@ -981,7 +1282,7 @@ header {
 
 .home .icon-arrow:after,
 .icon-arrow:after {
-    color: var(--primary-bright);
+    color: var(--primary-bright);   /* lighter tint, only for thin strokes */
 }
 
 .home .icon:after {
@@ -998,10 +1299,11 @@ header {
 
 .home .icon-arrow:before {
     content: '';
+/*    background: var(--primary);*/
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    padding: 0.4em;
+    padding: 0.4em;    
     border: solid 2px var(--primary);
     position: absolute;
     opacity: 0;
@@ -1009,14 +1311,14 @@ header {
     top: 0;
     left: 0;
     z-index: -1;
-    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
 .home .icon-arrow:hover:before {
     opacity: 1;
     transform: scale(1);
-    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
@@ -1026,7 +1328,7 @@ header {
     left: 0;
     z-index: -1;
     opacity: 0;
-    transition: opacity 1s 0s ease-in-out;
+    transition: opacity 1s 0s ease-in-out;  
 }
 
 .home-wrap.is-inview .home-grid-stick {
@@ -1038,23 +1340,25 @@ header {
     height: 100vh;
     top: 0;
     position: absolute;
-    z-index: -1;
-    -webkit-transform: translate3d(0,0,0);
-    -webkit-mask-image: linear-gradient(to bottom,
+    z-index: -1; 
+    -webkit-transform: translate3d(0,0,0);  
+    -webkit-mask-image: linear-gradient(to bottom, 
                         rgba(0, 0, 0, 1) 0%,
-                        rgba(0, 0, 0, 1) 15%,
-                        rgba(0, 0, 0, .5) 30%,
-                        rgba(0, 0, 0, .7) 60%,
-                        rgba(0, 0, 0, 0) 80%);
-    mask-image: linear-gradient(to bottom,
+                        rgba(0, 0, 0, 1) 15%, 
+                        rgba(0, 0, 0, .5) 30%, 
+                        rgba(0, 0, 0, .7) 60%, 
+                        rgba(0, 0, 0, 0) 80%);   
+    mask-image: linear-gradient(to bottom, 
                         rgba(0, 0, 0, 1) 0%,
-                        rgba(0, 0, 0, 1) 15%,
-                        rgba(0, 0, 0, .5) 30%,
-                        rgba(0, 0, 0, .7) 60%,
-                        rgba(0, 0, 0, 0) 80%);
+                        rgba(0, 0, 0, 1) 15%, 
+                        rgba(0, 0, 0, .5) 30%, 
+                        rgba(0, 0, 0, .7) 60%, 
+                        rgba(0, 0, 0, 0) 80%);                             
 }
 
-/* Neutral spotlight behind the mockups ("at X% Y%" moves it) */
+/* UPDATED: was the blue water image (bg_home_blue.jpg). Now a neutral
+   spotlight placed behind the mockups (70% 40%) so the work looks lit.
+   Move the spotlight with the "at X% Y%" values. */
 .home-grid {
     background: radial-gradient(ellipse at 70% 40%,
                 color-mix(in srgb, var(--base), #000 50%) 0%,
@@ -1065,7 +1369,12 @@ header {
     width: 100vw;
 }
 
-/* Hero texture: image is set in index.html */
+.home-bg {
+  mix-blend-mode: soft-light;   /* subtle, keeps the navy, my first pick */
+  opacity: .6;
+}
+
+/* Hero texture: swap the image in index.html to try others */
 .home-texture {
     object-fit: cover;
     object-position: 0% 50%;
@@ -1076,8 +1385,8 @@ header {
     -webkit-mask-image: linear-gradient(to bottom,
                         rgba(0,0,0,1) 30%,
                         rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(to bottom,
-                        rgba(0,0,0,1) 30%,
+    mask-image: linear-gradient(to bottom, 
+                        rgba(0,0,0,1) 30%, 
                         rgba(0,0,0,0) 100%);
 }
 
@@ -1112,7 +1421,7 @@ header {
                         rgba(0,0,0,.8) 32%,
                         rgba(0,0,0,1) 50%,
                         rgba(0,0,0,.8) 75%,
-                        rgba(0,0,0,0) 100%);
+                        rgba(0,0,0,0) 100%);  
 }
 
 .home-preview-img {
@@ -1127,7 +1436,6 @@ header {
     margin-bottom: 1.6em;
     animation: fade-in-scale .4s .3s ease-in-out forwards;
 }
-
 @keyframes fade-in-scale {
     from { opacity: 0; transform: scale(.7); filter: blur(4px); }
     to { opacity: 1; transform: scale(1); filter: blur(0); }
@@ -1146,11 +1454,12 @@ header {
     width: 100%;
     height: 100%;
     border-radius: 18px;
+    /*box-shadow: 1rem 1rem 1rem rgba(0,0,0,0.25);*/
     opacity: 0;
     transition: opacity var(--2s-ease),
                 transform var(--2s-ease);
-    animation: fade-in .6s .25s ease-in-out forwards;
-    filter: var(--shadow-screen);
+    animation: fade-in .6s .25s ease-in-out forwards;          
+    filter: var(--shadow-screen);    
 }
 
 .home-preview-img:nth-child(2) img {
@@ -1169,9 +1478,40 @@ header {
     animation-delay: 1.4s;
 }
 
+.home-previews .carousel {
+    width: 70vw;
+    transform: rotate(-90deg);
+}
+
+.home-previews .carousel-cell {
+    background: var(--white);
+    margin: 0;
+    border-radius: 0;   
+}
+
+.home-previews .flickity-viewport {
+    overflow: visible;
+}
+
+.home-previews .flickity-page-dots {
+    height: 10px;
+    bottom: -30%;
+}
+
+.home-previews .dot:after {
+    background: var(--primary);
+    opacity: 1;
+}
+
+/* Mobile hero image: hidden on desktop */
+.home-hero-mobile {
+    display: none;
+}
+
 /* ==========================================================================
    Projects
    ========================================================================== */
+
 .projects {
     padding-top: 90px;
 }
@@ -1216,13 +1556,14 @@ header {
     top: 0;
     position: absolute;
     z-index: -1;
-    -webkit-mask-image: linear-gradient(-75deg, rgba(0,0,0,1) 20%,rgba(0,0,0,0) 80%);
+    -webkit-mask-image: linear-gradient(-75deg, rgba(0,0,0,1) 20%,rgba(0,0,0,0) 80%);   
 }
 
 .project-grid {
     object-fit: cover;
     position: absolute;
     opacity: .75;
+    transform: rotate(15deg);
     transform: perspective(1000px) rotateX(2deg) rotateY(328deg) rotateZ(6deg) scale(0.9);
     right: -15%;
     top: -28%;
@@ -1232,7 +1573,8 @@ header {
 }
 
 .project-preview {
-    margin: 1em 0 0 0;
+    margin-bottom: -4em;  
+    margin: 1em 0 -4em 0; 
 }
 
 .project-details {
@@ -1245,7 +1587,7 @@ header {
 }
 
 .project-details .w-50:first-of-type {
-    margin-bottom: 0;
+    margin-bottom: 0;    
     margin-right: 6%;
 }
 
@@ -1253,117 +1595,117 @@ header {
     display: none;
 }
 
+.project-specs {
+    justify-content: space-between;
+}
+
+.cta-center {
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -2em;
+    margin-bottom: 12em;
+}
+
+.cta-center .button-large {
+    width: 340px;
+}
+
+.cta-center .button.link {
+    overflow: visible;
+}
+
+.cta-center.is-inview .button:before {
+    animation: button-pulse 1.8s .2s ease-in-out both;
+}
+
+@keyframes button-pulse {
+    0%, 100% { opacity: 0; }
+    50% { opacity: .4; }
+}
+
 .button-mobile {
     display: none;
-}
-
-/* =========================================================
-   Locked Preview (Believer)
-   Single blurred image in place of a carousel. Height
-   matches .carousel-cell so spacing lines up with the
-   other projects.
-   ========================================================= */
-.screen-locked {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 60vh;
-    min-height: 500px;
-}
-
-/* "Under NDA" pill over the blur */
-.locked-badge {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    gap: .5em;
-    padding: .6em 1.2em;
-    border-radius: 2em;
-    background: rgba(0, 0, 0, .45);
-    color: #fff;
-    font-size: .9em;
-    letter-spacing: .08em;
-    font-weight: 600;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.locked-icon {
-    width: 1.1em;
-    height: 1.1em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.project-note {
-    margin-top: 1em;
-    font-size: .85em;
-    opacity: .7;
-}
-
-.project-note a {
-    text-decoration: underline;
-    text-underline-offset: .2em;
 }
 
 /* ==========================================================================
    Project Wrap
    ========================================================================== */
+
 .project-wrap article {
-    padding: 0 100px;
+    padding: 0 100px;    
 }
 
 .project-wrap .carousel-cell {
-    width: 100vw;
+    width: 100vw;    
     height: 60vh;
-    min-height: 500px;
+    min-height: 500px;  
 }
 
-/* Smoother slides: own layer for the moving track */
+/* Failed fade in/out experiment */
+
+/*.project-wrap .flickity-viewport {
+    opacity: 1;
+    transition: transform .15s .0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
+    animation: fade-out 1s 1s ease-in-out forwards;    
+}
+
+.project-wrap.is-inview .flickity-viewport {
+    opacity: 0;
+    transition: var(--1s-ease);
+    animation: fade-in .35s .5s ease-in-out forwards;
+}*/
+
+/*.project-wrap .flickity-carousel:hover .flickity-viewport {
+    transform: scale(1.06);
+}*/
+
+/* Smoother slides: the moving track gets its own layer */
 .project-wrap .flickity-slider {
     will-change: transform;
 }
 
+/* REMOVED: device frame positioning (.device-mobile / .device-controller /
+   music fan). Replaced by "Project Screens" below. */
+
 .project-wrap .flickity-prev-next-button {
     width: 42px;
     height: 42px;
-    transition: all var(--2s-ease);
+    transition: all var(--2s-ease);    
 }
 
 .project-wrap .flickity-prev-next-button:before {
     content: '';
-    background: none;
+    background: none;    
     width: 100%;
     height: 100%;
     border-radius: 36px;
-    border: none;
+    /*background: var(--primary);*/
+    /*border: solid 2px var(--primary);*/
+    border: none;  
     position: absolute;
     opacity: 0;
     transform: scale(.6);
     top: 0;
     left: 0;
     z-index: -1;
-    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .35s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .6s .05s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
 .project-wrap .flickity-prev-next-button:hover:before {
     opacity: 1;
     transform: scale(1);
-    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940),
+    transition: opacity .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940), 
                 transform .2s 0s cubic-bezier(0.250, 0.460, 0.450, 0.940);
 }
 
 .project-wrap .flickity-prev-next-button:after {
     color: var(--primary-bright);
     font-size: 22px;
-    transition: all var(--2s-ease);
+    transition: all var(--2s-ease);    
 }
 
 .project-wrap .flickity-prev-next-button:hover:after {
@@ -1378,9 +1720,13 @@ header {
     right: 3em;
 }
 
+.text-block h1 {
+    margin-left: -8px;
+}
+
 .project-wrap .dot:after {
     background: var(--primary-bright);
-    opacity: .5;
+    opacity: .5;  
 }
 
 .project-wrap .dot:hover:after {
@@ -1391,31 +1737,22 @@ header {
 .dot.is-selected:after {
     background: var(--primary-bright);
     width: 22px;
-    opacity: 1;
+    opacity: 1;   
 }
 
 .project-wrap .flickity-page-dots {
     bottom: -14%;
 }
 
-.project-music .flickity-prev-next-button.previous {
-    left: 22%;
-}
-
-.project-music .flickity-prev-next-button.next {
-    right: 22%;
-}
+.project-music .flickity-prev-next-button.previous { left: 22%; }
+.project-music .flickity-prev-next-button.next { right: 22%; }
 
 .project-specs {
     justify-content: flex-end;
 }
 
-.project-specs ul {
+.project-specs ul:first-of-type {
     margin-bottom: 2em;
-}
-
-.project-specs ul:last-of-type {
-    margin-bottom: 0;
 }
 
 .project-specs a {
@@ -1424,7 +1761,7 @@ header {
 }
 
 .project-specs .icon-external {
-    transform: translate(10px, 4px);
+    transform: translate(7px, 3px);
     transition: transform var(--2s-ease);
 }
 
@@ -1434,20 +1771,28 @@ header {
     padding-right: 10px;
 }
 
+.project-specs li:hover .icon-external {
+    transform: translate(9px, 3px);
+}
+
 .project-specs li:hover .menu-link-line {
     opacity: 1;
     transform: scale(1.2);
 }
 
+/* REMOVED: .icon-info (hidden badge in each carousel cell, never shown) */
+
 /* ==========================================================================
    About
    ========================================================================== */
+
 .about {
     height: 100vh;
-    justify-content: center;
+    justify-content: center;    
     align-items: center;
     padding-right: var(--padding);
-}
+    /*overflow: hidden;*/
+}  
 
 .about h1 {
     line-height: 1;
@@ -1469,10 +1814,105 @@ header {
 }
 
 .about-previews {
+/*    height: 100vh;*/
     width: 55vw;
     padding: 0 3em 0 6em;
     justify-content: center;
     align-items: center;
+/*    transform: perspective(700px) rotateX(30deg) rotateY(370deg) rotateZ(-1deg) scale(1);
+    transform: perspective(700px) rotateX(-10deg) rotateY(370deg) rotateZ(-1deg) scale(1); */   
+}
+
+.about-preview-img {
+    background: var(--primary-darker);    
+    text-align: center;    
+    width: 80%;
+    height: 50%;
+    max-height: 380px;    
+    border-radius: 24px;
+    margin-right: 1.2em;
+    padding: 0;       
+    justify-content: flex-end;
+    box-shadow: 1rem 1rem 2rem rgba(0,0,0,0.15);        
+    opacity: 0; 
+    filter: blur(4px);
+    transform: scale(.9);
+    transition: 0.6s ease all;        
+}
+
+.about-wrap.is-inview .about-preview-img:hover,
+.about-wrap.is-inview .about-preview-img.active {
+    background: var(--primary-dark);    
+    transform: scale(1.1);
+    cursor: pointer;               
+}
+
+.about-preview-img h1 {
+    color: var(--primary-medium);   
+    font-size: 1.6em;
+    letter-spacing: -.02em;    
+    margin-bottom: -1.4em;
+}
+
+.about-preview-img:hover h1,
+.about-preview-img.active h1 {
+    color: var(--white);
+}
+
+.about-preview-01 {
+    transform-origin: right;
+}
+
+.about-preview-02 {
+    margin-top: 20%;    
+}
+
+.about-preview-03 {
+    transform-origin: left;
+}
+
+.about-wrap.is-inview .about-preview-img {
+    opacity: 1; 
+    transform: scale(1); 
+    filter: blur(0);              
+}
+
+.about-wrap.is-inview .about-preview-img:nth-child(2) {
+    transition-delay: .7s;
+}
+
+.about-wrap.is-inview .about-preview-img:nth-child(3) {
+    transition-delay: .9s;
+}
+
+.about-wrap.is-inview .about-preview-img:nth-child(1).no-delay,
+.about-wrap.is-inview .about-preview-img:nth-child(2).no-delay,
+.about-wrap.is-inview .about-preview-img:nth-child(3).no-delay {
+    transition-delay: 0s;
+}
+
+.about-preview-img img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    box-shadow: 1rem 1rem 2rem rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: opacity var(--2s-ease),
+                transform var(--2s-ease);
+    animation: fade-in .6s .25s ease-in-out both;          
+}
+
+.about-preview-img:nth-child(1) img {
+    animation-delay: 1.25s;
+}
+
+.about-preview-img:nth-child(2) img {
+    animation-delay: 1.5s;
+}
+
+.about-preview-img:nth-child(3) img {
+    animation-delay: 1.75s;
 }
 
 .about-content {
@@ -1487,12 +1927,37 @@ header {
     flex-direction: column;
 }
 
+.about-content .skills-lists {
+    width: 40vw;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.about-content .about-skills {
+    padding: 0;
+    margin-right: 0;
+    margin-top: 1em;
+    transform: none;    
+}
+
+.about-content .about-skills:nth-of-type(1) { 
+    margin-bottom: 2em;
+}
+
 .expertise article:nth-child(1) {
     display: flex;
 }
 
+.process article:nth-child(2) {
+    display: flex;
+}
+
+.personal article:nth-child(3) {
+    display: flex;
+}
+
 .about .glow-light {
-    background: radial-gradient(ellipse at center,
+    background: radial-gradient(ellipse at center, 
                 var(--primary-dark) 0%,
                 rgba(0,0,0,0) 50%);
     width: 3000px;
@@ -1501,60 +1966,52 @@ header {
     left: -100vw;
     opacity: .45;
     transform: translateX(-50%);
-    transition: transform 1s ease-in-out,
-                opacity .6s ease-in-out;
+    transition: transform 1s ease-in-out;
 }
 
 .about-wrap.is-inview .glow-light {
     transform: translateX(0);
 }
 
-/* Same spotlight as the hero, mirrored */
+.about-j {
+    position: fixed;
+    top: -8em;
+    z-index: -1;
+    opacity: 0;    
+    object-fit: contain;   
+    transition: opacity 1s .6s ease-in-out;    
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%,rgba(0,0,0,0) 78%);    
+}
+
+/* UPDATED: was the blue water image; same neutral spotlight as the hero, mirrored */
 .about-bg {
     background: radial-gradient(ellipse at 30% 60%,
                 color-mix(in srgb, var(--base), #000 50%) 0%,
                 transparent 60%);
-    background: url(../img/bg_about.jpg) center / cover no-repeat;
     width: 100vw;
     height: 100vh;
     position: fixed;
     right: 0;
-    transform: scaleY(-1);
+    transform: scaleY(-1);    
     z-index: -1;
-    opacity: 0;
-    object-fit: contain;
-    transition: opacity .5s .6s ease-in-out;
-    -webkit-mask-image: linear-gradient(to bottom,
-                        rgba(0, 0, 0, 0) 0%,
-                        rgba(0, 0, 0, 1) 50%,
-                        rgba(0, 0, 0, 0) 100%);
-    -webkit-mask-image: linear-gradient(to bottom,
-                        rgba(0, 0, 0, 0) 20%,
-                        rgba(0, 0, 0, 1) 50%,
-                        rgba(0, 0, 0, 0) 90%); 
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);                           
+    opacity: 0;    
+    object-fit: contain;   
+    transition: opacity 1s .6s ease-in-out;        
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
 }
 
 .about-wrap.is-inview .about-bg {
-    opacity: .6;
-}
-
-/* Glow fades out as Contact scrolls in (instead of popping off when
-   Locomotive stops drawing the About section). Hook: html.is-contact-inview */
-html.is-contact-inview .about .glow-light,
-html.is-contact-inview .about-bg {
-    opacity: 0;
-    transition: opacity .6s ease-in-out;
+    opacity: .8;
 }
 
 .j-mobile img {
-    width: 320px;
-    height: 320px;
+    width: 360px;
+    height: 360px;    
     border-radius: 50%;
 }
 
-/* Entrance: photo first, then each text block. Hook: .is-inview */
+/* About entrance: photo fades in first, then the headline and paragraphs
+   one after another. State hook: .is-inview (Locomotive, via data-scroll) */
 .about .j-mobile[data-scroll],
 .about-content article [data-scroll] {
     opacity: 0;
@@ -1569,23 +2026,13 @@ html.is-contact-inview .about-bg {
     transform: translateY(0);
 }
 
-.about-content article [data-scroll]:nth-child(1) {
-    transition-delay: .25s;
-}
+/* Order: photo (0s), then text blocks a beat apart */
+.about-content article [data-scroll]:nth-child(1) { transition-delay: .25s; }
+.about-content article [data-scroll]:nth-child(2) { transition-delay: .37s; }
+.about-content article [data-scroll]:nth-child(3) { transition-delay: .49s; }
+.about-content article [data-scroll]:nth-child(4) { transition-delay: .61s; }
 
-.about-content article [data-scroll]:nth-child(2) {
-    transition-delay: .37s;
-}
-
-.about-content article [data-scroll]:nth-child(3) {
-    transition-delay: .49s;
-}
-
-.about-content article [data-scroll]:nth-child(4) {
-    transition-delay: .61s;
-}
-
-/* Reduced motion: no movement */
+/* Respect reduced motion: show everything, no movement */
 @media (prefers-reduced-motion: reduce) {
     .about .j-mobile[data-scroll],
     .about-content article [data-scroll] {
@@ -1593,22 +2040,34 @@ html.is-contact-inview .about-bg {
         transform: none;
         transition: none;
     }
-
 }
 
 /* ==========================================================================
    Skills
    ========================================================================== */
+
 .skills {
     width: 100vw;
     justify-content: space-between;
+    align-items: center;
     padding: 3em var(--padding);
     align-items: center;
 }
 
+/* REPLACED: the four rounded cards (.about-skills) with an editorial index.
+   Three columns, no containers: label → one-line description → list.
+   Reuses the case study's numbered-label idea (/01, /02, /03). */
+.skills-lists {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4em;
+}
+
+/* Each group: thin rule on top instead of a card */
 .skill-group {
-    border-top: 2px solid color-mix(in srgb,
-                var(--primary-light),
+    border-top: 2px solid color-mix(in srgb, 
+                var(--primary-light), 
                 transparent 88%);
     padding-top: 1.6em;
     opacity: 0;
@@ -1623,14 +2082,10 @@ html.is-contact-inview .about-bg {
     transform: translateY(0);
 }
 
-.skill-group:nth-child(2) {
-    transition-delay: .15s;
-}
+.skill-group:nth-child(2) { transition-delay: .15s; }
+.skill-group:nth-child(3) { transition-delay: .3s; }
 
-.skill-group:nth-child(3) {
-    transition-delay: .3s;
-}
-
+/* Label: same h5 style as the rest of the site, number dimmed */
 .skill-label {
     margin-bottom: 1.2em;
 }
@@ -1647,15 +2102,16 @@ html.is-contact-inview .about-bg {
     line-height: 1.3;
     margin-bottom: 1.6em;
     max-width: 23em;
-    text-wrap: balance;
+    text-wrap: nowrap;
 }
 
+/* List: quiet, one item per line, hairline between */
 .skill-list li {
     color: var(--primary-muted);
     font-size: 1em;
     padding: .65em 0;
-    border-bottom: 1px solid color-mix(in srgb,
-                    var(--primary-light),
+    border-bottom: 1px solid color-mix(in srgb, 
+                    var(--primary-light), 
                     transparent 84%);
 }
 
@@ -1667,18 +2123,30 @@ html.is-contact-inview .about-bg {
     display: none;
 }
 
+.skills-scroll {
+    margin-top: 2em;
+}
+
 .skills-lists {
     width: 100%;
     display: grid;
+    /* minmax(0, 1fr): columns share the width evenly and can shrink below
+       their longest line (plain 1fr refuses to) */
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4em;
+}
+
+.skill-desc {
+    /* ...keep your other properties... */
+    text-wrap: balance;   /* was nowrap: wraps on narrower screens, balanced lines */
 }
 
 /* ==========================================================================
    Contact
    ========================================================================== */
-.contact {
-    height: 100vh;
+
+.contact {   
+    height: 100vh;     
     padding: 0 var(--padding);
     justify-content: space-between;
 }
@@ -1717,7 +2185,7 @@ html.is-contact-inview .about-bg {
 
 .email-button.active .button-text {
     transform: translateY(-100%);
-}
+}    
 
 .contact .button {
     width: 280px;
@@ -1800,29 +2268,35 @@ footer .icon-arrow.up:after {
        <img class="screen screen-desktop">
    </div>
    ========================================================================== */
+
 .screen {
     display: block;
     max-width: none;
     border-radius: var(--radius-screen);
+    /* UPDATED: was filter: var(--shadow-screen) (drop-shadow), which is
+       heavy to redraw while the carousel slides. box-shadow gives the same
+       look on these rounded rectangles for a fraction of the cost. */
     box-shadow: 0 0 5px rgba(0, 0, 0, .2),
                 0 8px 14px rgba(0, 0, 0, .2);
 }
 
-/* Set: sized by its desktop screen so the overlap phone positions off it */
+/* Set: sized by its desktop screen, so the overlap phone positions off it */
 .screen-set {
     position: relative;
     width: fit-content;
     margin: 0 auto;
 }
 
+/* Desktop screen: width fits the 60vh carousel cell (16:9-ish images) */
 .screen-desktop {
     width: min(56vw, 92vh);
     height: auto;
 }
 
+/* Phone screen */
 .screen-phone {
     height: auto;
-    border-radius: calc(var(--radius-screen) * 1.2);
+    border-radius: calc(var(--radius-screen) * 1.2);   /* phones read rounder */
 }
 
 /* Phone overlapping the desktop's bottom-right corner */
@@ -1834,7 +2308,7 @@ footer .icon-arrow.up:after {
     z-index: 1;
 }
 
-/* Entrance: overlap phone slides up into view */
+/* Entrance: overlap phone slides up when the project scrolls into view */
 .project-wrap .screen-overlap {
     opacity: 0;
     transform: translateY(30%);
@@ -1847,7 +2321,9 @@ footer .icon-arrow.up:after {
     transform: translateY(0);
 }
 
-/* Fan: center phone forward, side phones tucked behind */
+/* Fan: center phone forward, side phones smaller and tucked behind.
+   Width keys off viewport height so the fan fits the cell.
+   Tune: width = phone size, margin = overlap */
 .screen-fan {
     display: flex;
     justify-content: center;
@@ -1878,8 +2354,9 @@ footer .icon-arrow.up:after {
     margin-top: .6em;
 }
 
-/* Fullscreen: phones side by side, untucked
-   (.is-inview outranks the fan entrance) */
+/* Gallery: phones side by side at full size instead of the tucked fan,
+   so every screen is fully visible. Inline carousel keeps the fan.
+   (.project-wrap.is-inview is there to outrank the fan's entrance rules) */
 .project-wrap.is-inview .carousel.is-fullscreen .screen-fan .screen-phone,
 .project-wrap.is-inview .carousel.is-fullscreen .screen-fan .screen-phone:nth-child(2) {
     margin: 0 1.2vw;
@@ -1889,12 +2366,13 @@ footer .icon-arrow.up:after {
 /* ==========================================================================
    Tabs
    ========================================================================== */
+
 .button-tab {
     background: none;
-    color: var(--base);
-    border-radius: 60px;
+    color: var(--base);    
+    border-radius: 60px;    
     padding: 12px 32px;
-    margin: 0;
+    margin: 0;   
 }
 
 .button-tab:after {
@@ -1902,11 +2380,11 @@ footer .icon-arrow.up:after {
 }
 
 .button-tab:hover {
-    color: var(--base-darker);
+    color: var(--base-darker);   
 }
 
 .button-tab:focus,
-.button-tab:active {
+.button-tab:active {   
     color: var(--base-darker);
     cursor: pointer;
     transform: none;
@@ -1916,7 +2394,7 @@ footer .icon-arrow.up:after {
     font-size: 16px;
     line-height: 16px;
     text-transform: none;
-    letter-spacing: 0;
+    letter-spacing: 0;    
 }
 
 .carousel-cell.is-nav-selected .button-tab {
@@ -1926,16 +2404,17 @@ footer .icon-arrow.up:after {
 /* ==========================================================================
    Icons
    ========================================================================== */
+
 .icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 0;
+    z-index: 0;    
 }
 
 .icon:after {
     font-family: 'icomoon' !important;
-    font-size: 24px;
+    font-size: 24px;    
     transition: color var(--1s-ease);
 }
 
@@ -1963,6 +2442,63 @@ footer .icon-arrow.up:after {
     content: "\e900";
 }
 
+.icon-pseudo:after,
+.icon-pseudo:before {
+    transition: background var(--1s-ease);
+}
+
+.icon-pseudo:hover:after,
+.icon-pseudo:hover:before {
+    background: var(--primary);   
+}
+
+.icon-close:after {
+    content: '';
+    width: 3px;
+    height: 21px;
+    background: var(--base-darkest);
+    position: absolute;
+    border-radius: 6px;
+    transform: rotate(45deg);
+}
+
+.icon-close:before {
+    content: '';
+    width: 21px;
+    height: 3px;
+    background: var(--base-darkest);
+    position: absolute;
+    border-radius: 4px;
+    transform: rotate(45deg);    
+}
+
+.icon-plus:after {
+    content: '';
+    width: 3px;
+    height: 17px;
+    background: var(--base-darkest);
+    position: absolute;
+    border-radius: 6px;
+}
+
+.icon-plus:before {
+    content: '';
+    width: 17px;
+    height: 3px;
+    background: var(--base-darkest);
+    position: absolute;
+    border-radius: 4px;
+}
+
+.icon-minus:before {
+    content: '';
+    width: 17px;
+    height: 3px;
+    background: var(--base-darkest);
+    position: absolute;
+    border-radius: 4px;
+}
+
 .icon-chevron.right:after {
     content: "\e906";
 }
@@ -1987,6 +2523,10 @@ footer .icon-arrow.up:after {
     content: "\f0e1";
 }
 
+.icon-instagram:after {
+    content: "\f16e";
+}
+
 .icon.icon-pdf {
     background: url(../img/icon-pdf.svg);
     width: 18px;
@@ -2002,6 +2542,7 @@ footer .icon-arrow.up:after {
 /* ==========================================================================
    Global
    ========================================================================== */
+
 .bg-noise {
     content: '';
     background: url(../img/bg_noise.png);
@@ -2023,13 +2564,16 @@ section.in-view .glow-light-wrap {
     position: absolute;
     overflow: hidden;
     opacity: 1;
-    transition: opacity var(--2s-ease) .3s;
+    transition: opacity var(--2s-ease) .3s;    
 }
 
 .glow-light {
+    background: radial-gradient(ellipse at center, 
+                var(--primary) 0%,
+                rgba(0,0,0,0) 50%);                   
     background: radial-gradient(ellipse at center,
                 var(--primary) 0%,
-                rgba(0, 0, 0, 0) 50%);
+                rgba(0, 0, 0, 0) 50%);    
     width: 3000px;
     height: 3000px;
     border-radius: 50%;
@@ -2037,12 +2581,36 @@ section.in-view .glow-light-wrap {
     top: -50vh;
     right: -100vw;
     opacity: .4;
-    z-index: -2;
+    z-index: -2;    
+}
+
+.glow-light.glow-base {
+    background: radial-gradient(ellipse at center, 
+                var(--base) 0%,
+                rgba(0,0,0,0) 50%);       
+}
+
+.wrapper {  
+    width: 100%;    
+    margin: 0 auto;
+    padding: 7.5%;    
+}
+
+.card {
+    background: var(--white);
+    padding: 5%;
+    border-radius: 50px;
+    margin: 4% 0;
 }
 
 .row {
     display: flex;
-    flex-direction: row;
+    flex-direction: row;   
+}
+
+.row-rev {
+    display: flex;
+    flex-direction: row-reverse;
 }
 
 .wrap {
@@ -2054,37 +2622,14 @@ section.in-view .glow-light-wrap {
     flex-direction: column;
 }
 
-.w-20 {
-    width: 20%;
-}
-
-.w-30 {
-    width: 30%;
-}
-
-.w-40 {
-    width: 40%;
-}
-
-.w-50 {
-    width: 50%;
-}
-
-.w-60 {
-    width: 60%;
-}
-
-.w-70 {
-    width: 70%;
-}
-
-.w-80 {
-    width: 80%;
-}
-
-.w-100 {
-    width: 100%;
-}
+.w-20 { width: 20%; }
+.w-30 { width: 30%; }
+.w-40 { width: 40%; }
+.w-50 { width: 50%; }
+.w-60 { width: 60%; }
+.w-70 { width: 70%; }
+.w-80 { width: 80%; }
+.w-100 { width: 100%; }
 
 .loading-wrapper {
     width: 300px;
@@ -2100,7 +2645,7 @@ section.in-view .glow-light-wrap {
     background: var(--primary-medium);
     width: 300px;
     height: 2px;
-    opacity: .3;
+    opacity: .3;    
 }
 
 .loading-bar {
@@ -2109,9 +2654,8 @@ section.in-view .glow-light-wrap {
     height: 2px;
     transform-origin: left;
     transform: scaleX(0);
-    animation: loading-fill 1.5s .15s cubic-bezier(.7, 0, .2, 1) forwards;
+    animation: loading-fill 1.5s .15s cubic-bezier(.7, 0, .2, 1) forwards;    
 }
-
 @keyframes loading-fill {
     0% {
         transform: scaleX(0);
@@ -2127,14 +2671,15 @@ section.in-view .glow-light-wrap {
 /* ==========================================================================
    Loco Scroll
    ========================================================================== */
+
 .scroll-h {
     white-space: nowrap;
-    margin-bottom: 2.2em;
+    margin-bottom: 2.2em;    
     opacity: 0;
-    transition: opacity .4s .1s ease-out;
+    transition: opacity .4s .1s ease-out;        
 }
 
-.scroll-h.is-inview {
+.scroll-h.is-inview {   
     opacity: 1;
 }
 
@@ -2146,14 +2691,14 @@ section.in-view .glow-light-wrap {
     height: 42vh;
     margin-right: 2.2em;
     border-radius: 8px;
-    box-shadow: 0 0 12px 0 rgba(0,0,0,.2);
+    box-shadow: 0 0 12px 0 rgba(0,0,0,.2);    
 }
 
 .project-scroll {
     width: 100%;
     height: 100vh;
     padding-top: 2em;
-    justify-content: center;
+    justify-content: center;    
 }
 
 .scroll-h:nth-of-type(1) {
@@ -2164,6 +2709,13 @@ section.in-view .glow-light-wrap {
     margin-right: -80%;
 }
 
+.skills h1 {
+    font-size: 4em;
+    text-transform: none;
+    font-weight: 600;    
+    margin-bottom: 0.2em;
+}
+
 footer.is-inview .button-top {
     opacity: 1;
     visibility: visible;
@@ -2172,26 +2724,36 @@ footer.is-inview .button-top {
 /* ==========================================================================
    Carousel
    ========================================================================== */
+
 .carousel:hover .flickity-prev-next-button {
-    opacity: 1;
+    opacity: 1;    
 }
 
 .carousel:hover .flickity-button:disabled {
-    opacity: 0;
+    opacity: 0; 
 }
 
 .carousel-cell {
     width: 66%;
     height: 520px;
     margin-right: 10px;
-    border-radius: 50px;
+    border-radius: 50px;    
     display: flex;
     justify-content: center;
-    align-items: center;
-    counter-increment: carousel-cell;
+    align-items: center;       
+    counter-increment: carousel-cell;  
 }
 
-.carousel-caption {
+.carousel-cell .carousel-actions {
+    opacity: 0;
+    transition: opacity var(--2s-ease);
+}
+
+.carousel-cell.is-selected .carousel-actions {
+    opacity: 1;
+}
+
+.carousel-caption {  
     width: 100%;
     height: 100%;
     padding: 5%;
@@ -2202,12 +2764,12 @@ footer.is-inview .button-top {
     transform: translateX(-100%);
     opacity: 0;
     transition: opacity .5s 0s,
-                transform .6s cubic-bezier(.7, 0, .2, 1);
+                transform .6s cubic-bezier(.7, 0, .2, 1);   
 }
 
 .carousel-caption:after {
     content: '';
-    background: linear-gradient(45deg, var(--base-darkest) 50%, transparent 100%);
+    background: linear-gradient(45deg, var(--base-darkest) 50%, transparent 100%); /* UPDATED: was hardcoded blue-black */    
     width: 100%;
     height: 100%;
     position: absolute;
@@ -2222,7 +2784,7 @@ footer.is-inview .button-top {
 .carousel-caption h1 {
     font-size: 3em;
     line-height: .9;
-    margin-bottom: 0.4em;
+    margin-bottom: 0.4em;    
 }
 
 .carousel-caption p {
@@ -2233,15 +2795,160 @@ footer.is-inview .button-top {
 /* ==========================================================================
    Panels
    ========================================================================== */
+
+.panel {
+    width: 100%;
+    height: 100%;
+    padding: 2.5%;            
+    overflow: hidden;    
+    position: fixed;
+    z-index: 100;
+    transition: transform .6s cubic-bezier(.7, 0, .2, 1);
+}
+
+.panel.panel-scroll {
+    overflow-y: scroll;    
+}
+
+.panel .button-round.close {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    transform: scale(.8);
+    z-index: 10;    
+}
+
+.panel-dark {
+    background: var(--base-darkest);
+}
+
+.panel.active {
+    transform: translateY(0);
+}
+
+.panel-full {
+    width: 100%;
+    height: 100%;       
+    overflow: hidden;
+    transition: transform .5s var(--bez-curve); /* FIX: had no duration, so it never animated */
+    transform: translateY(-100%) scale(.2);       
+}
+
+.panel-full.active {   
+    transform: translateY(0) scale(.8);
+    animation: panel-full .5s 0s var(--bez-curve) forwards; 
+}    
+@keyframes panel-full {
+    0% {  
+        transform: translateY(0) scale(.2);        
+        opacity: 0; 
+    }
+    20% {        
+        opacity: 0; 
+    }    
+    100% {      
+        transform: translateY(0) scale(1);        
+        opacity: 1; 
+    }
+}
+
+.panel-left {
+    transform: translateX(-100%);
+    left: 0;     
+}
+
+.panel-right {
+    transform: translateX(100%);     
+    right: 0;
+}
+
+.panel-down {
+    transition: transform .4s cubic-bezier(.7, 0, .2, 1);    
+    transform: translateY(-100%);     
+    bottom: 0;
+}
+
+.panel-up {
+    transition: transform .4s cubic-bezier(.7, 0, .2, 1);     
+    transform: translateY(100%);     
+    top: 0;
+}
+
+.panel-slim {
+    width: 30%;
+    height: 100%;
+    padding: 4%;      
+}
+
 /* ==========================================================================
    Panel / Menu
    ========================================================================== */
+
+.panel .nav-mobile.menu {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.panel .nav-mobile.menu ul {
+    width: 100%;
+}
+
+.panel .nav-mobile.menu li a {
+    width: 100%;
+    height: 60px;
+    line-height: 60px;
+    padding: 0 12%;    
+    display: flex;
+    align-items: center;
+    transition: background var(--2s-ease), 
+                color var(--2s-ease);
+}
+
+.panel .nav-mobile.menu li a:hover {
+    background: var(--primary);
+}
+
+.panel.theme-dark .nav-mobile.menu li a:hover {
+    color: var(--white);
+}
+
 /* ==========================================================================
    Carousel / Full Screen (NOT FINAL)
    ========================================================================== */
+
+.carousel-full {
+    padding: 0;    
+    z-index: 2;
+}
+
+.carousel-full .circle:before {
+    background: none;
+}
+
+.carousel-full.theme-dark .circle:hover:before {
+    background: var(--primary);
+}
+
+.carousel.is-fullscreen .carousel-cell {
+    height: 100%;
+}
+
+.carousel-full .carousel-nav {
+    margin-top: calc(100vh - 220px);
+    z-index: 2;    
+}
+
+.carousel-full .carousel-cell {
+    background: var(--base-darker);    
+    width: 90%;
+    border-radius: 0;
+    margin: 0;  
+}
+
 .carousel-nav .carousel-cell {
     background: none;
-    color: var(--base-light);
+    color: var(--base-light);        
     text-align: center;
     width: 220px;
     height: 160px;
@@ -2249,8 +2956,8 @@ footer.is-inview .button-top {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    filter: brightness(1);
-    transition: color var(--2s-ease);
+    filter: brightness(1);    
+    transition: color var(--2s-ease);    
 }
 
 .carousel-nav .carousel-cell:hover {
@@ -2262,12 +2969,48 @@ footer.is-inview .button-top {
     color: var(--white);
 }
 
+.underline {
+    height: 3px;
+    width: 33%;
+    margin: 0;
+    background: var(--accent);
+    position: relative;
+    transition: margin .2s ease-out;
+}
+
+.carousel-full .carousel-cell {
+    margin-right: 20px;
+    overflow: hidden;
+}
+
+.carousel-content {
+    width: 50%;       
+}
+
+.carousel-title {
+    width: 50%;
+    padding: 0 var(--padding) 0 4em;
+}
+
+.carousel-full .carousel-cell img,
+.carousel-full .carousel-cell video {
+    display: block;
+    height: 100%;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.carousel-full .flickity-prev-next-button {
+    top: 40%;
+}
+
 .carousel-main h2.hero {
-    margin-bottom: 0;
+    margin-bottom: 0; 
 }
 
 .carousel-main h3 {
-    font-weight: 500;
+    font-weight: 500;   
 }
 
 .carousel-nav .carousel-cell p {
@@ -2275,18 +3018,54 @@ footer.is-inview .button-top {
 }
 
 /* ==========================================================================
-   Carousel Fullscreen
-   Plugin: flickity_fullscreen. JS: interaction.js "Carousel Fullscreen"
-   State hooks: html.is-flickity-fullscreen, html.is-veil-on,
-                .carousel.is-fullscreen, .carousel.is-closing
+   Carousel Fullscreen (flickity_fullscreen plugin)
+   The expand button opens the whole carousel as a fullscreen gallery.
+   State hooks: html.is-flickity-fullscreen, .carousel.is-fullscreen
+   JS: interaction.js "Carousel Fullscreen" pauses Locomotive while open.
    ========================================================================== */
 
-/* Holder the carousel moves into while open */
+/* Holder the carousel moves into while fullscreen (see interaction.js) */
 .fullscreen-holder {
     margin: 0;
 }
 
-/* Veil: covers the page while the carousel moves in and out */
+/* The fullscreen layer: site's darkest base instead of the plugin's black,
+   above the header, noise and page wipe */
+.flickity-enabled.is-fullscreen {
+    background: color-mix(in srgb, var(--base-black), transparent 3%);
+    padding-bottom: 0;
+    z-index: 1000;
+}
+
+/* Logomark in the fullscreen gallery: top left, mirroring the close button */
+.flickity-enabled.is-fullscreen::after {
+    content: '';
+    position: absolute;
+    top: 2.4em;
+    left: 3em;
+    width: 160px;                     /* same as the header logomark */
+    height: 24px;
+    margin: 18px 0 0 18px;
+    background: url(../img/olmstead_wordmark.png) left center / contain no-repeat;
+    opacity: 1;                      /* quieter than the work */
+    pointer-events: none;             /* clicks pass through */
+    z-index: 10;
+}
+
+/* Page noise off while fullscreen: it's hidden anyway, and its blend
+   mode costs performance behind the gallery */
+html.is-flickity-fullscreen .bg-noise {
+    display: none;
+}
+
+/* Fade in / out (JS: interaction.js "Carousel Fullscreen").
+   Keep --fullscreen-fade in sync with fullscreenFade in the JS. */
+:root {
+    --fullscreen-fade: .3s;
+}
+
+/* Veil: page-colored layer that covers the page while it swaps behind
+   the gallery. Sits just under the gallery (1000), above everything else */
 .fullscreen-veil {
     position: fixed;
     inset: 0;
@@ -2304,11 +3083,8 @@ html.is-veil-on .fullscreen-veil {
     opacity: 1;
 }
 
-/* Gallery layer: above the header, noise and page wipe */
+/* Gallery content fades in on open, out on close */
 .flickity-enabled.is-fullscreen {
-    background: color-mix(in srgb, var(--base-black), transparent 3%);
-    padding-bottom: 0;
-    z-index: 1000;
     animation: fade-in var(--fullscreen-fade) ease-out both;
 }
 
@@ -2316,45 +3092,34 @@ html.is-veil-on .fullscreen-veil {
     animation: fade-out var(--fullscreen-fade) ease-in both;
 }
 
-/* Texture: over the gradient, under the screens */
+/* Fullscreen texture: sits over the gradient, under the screens */
 .flickity-enabled.is-fullscreen::before {
     content: '';
     position: absolute;
     inset: 0;
     background: url(../img/bg_gallery.jpg) center / cover no-repeat;
-    opacity: .85;
-    pointer-events: none;
+    opacity: .85;              /* tune the strength */
+    pointer-events: none;     /* clicks pass through to the carousel */
     z-index: -1;
 }
 
-/* Logomark: top left, mirroring the close button */
-.flickity-enabled.is-fullscreen::after {
-    content: '';
-    position: absolute;
-    top: 2.4em;
-    left: 3em;
-    width: 160px;
-    height: 24px;
-    margin: 18px 0 0 18px;
-    background: url(../img/olmstead_wordmark.png) left center / contain no-repeat;
-    pointer-events: none;
-    z-index: 10;
-}
-
-/* Noise off: hidden anyway, and its blend mode costs performance */
-html.is-flickity-fullscreen .bg-noise {
-    display: none;
-}
-
-/* Cells fill the screen and center their screens */
-.carousel.is-fullscreen .carousel-cell,
+/* Cells fill the screen and center their screen set */
 .project-wrap .carousel.is-fullscreen .carousel-cell {
     height: 100%;
     min-height: 0;
     align-items: center;
 }
 
-/* Screens scale up to use the room */
+/* Screens scale up to use the room (tune the vw/vh by eye) */
+/*.carousel.is-fullscreen .screen-desktop {
+    width: min(80vw, 140vh);
+}
+
+.carousel.is-fullscreen .screen-fan .screen-phone {
+    width: min(26vw, 38vh);
+}*/
+
+/* Screens scale up to use the room (tune the vw/vh by eye) */
 .carousel.is-fullscreen .screen-desktop {
     width: min(70vw, 115vh);
 }
@@ -2363,45 +3128,19 @@ html.is-flickity-fullscreen .bg-noise {
     width: min(22vw, 34vh);
 }
 
-/* Arrows: out to the screen edges */
-.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.previous {
-    left: 2em;
-    transition: none;
-}
-
-.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.next {
-    right: 2em;
-    transition: none;
-}
-
-/* Dots: pill behind them */
-.flickity-page-dots {
-    background: color-mix(in srgb, var(--base-black), transparent 80%);
-    height: 40px;
-    padding: 12px;
-}
-
-.flickity-enabled.is-fullscreen .flickity-page-dots .dot {
-    background: transparent;
-}
-
-/* Expand + close buttons: shared look.
-   position: absolute is needed; flickity.css only positions the arrows */
+/* Expand / close button: top right, styled like the carousel arrows */
 .project-wrap .flickity-fullscreen-button {
     background: none;
     color: var(--primary-bright);
     width: 42px;
     height: 42px;
+    /* position: see "Expand button" / "Close button" below */
     transform: none;
     transition: color var(--2s-ease);
 }
 
-.carousel .flickity-button.flickity-fullscreen-button {
-    position: absolute;
-    top: 0;
-    right: 3em;
-    left: auto;
-    z-index: 10;
+.project-wrap .flickity-fullscreen-button:hover {
+    color: var(--white);
 }
 
 .project-wrap .flickity-fullscreen-button .flickity-button-icon {
@@ -2410,51 +3149,75 @@ html.is-flickity-fullscreen .bg-noise {
     height: 20px;
     left: auto;
     top: auto;
-    transition: fill var(--2s-ease);
-}
-
-.project-wrap .flickity-fullscreen-button:hover {
-    color: var(--white);
+    transition: color var(--2s-ease), fill var(--2s-ease); 
 }
 
 .project-wrap .flickity-fullscreen-button:hover .flickity-button-icon {
-    fill: var(--white);
+    fill: white;
 }
 
-/* Expand button: its own circle, just right of the dots pill */
 .carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
-    background: color-mix(in srgb, var(--base-black), transparent 80%);
-    color: var(--white-4);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    margin: 0;
-    position: absolute;
-    left: calc(100% + .6em);
-    top: 50%;
-    transform: translateY(-50%);
+    position: static;
+    margin-left: .4em;
+    width: 24px;
+    height: 24px;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform var(--2s-ease);
+    color: var(--white-4);           /* dim at rest, like the dots */
+    transition: color var(--2s-ease), fill var(--2s-ease);
+}
+
+.carousel .flickity-page-dots .flickity-fullscreen-button-view:hover {
+    color: var(--primary-bright);
 }
 
 .carousel .flickity-page-dots .flickity-fullscreen-button-view .flickity-button-icon {
     width: 16px;
     height: 16px;
-    transition: fill var(--2s-ease);
+    transition: color var(--2s-ease), fill var(--2s-ease);    
 }
 
-.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover {
-    color: var(--white);
+/* Shared: both buttons need positioning (flickity.css only positions the arrows) */
+.carousel .flickity-button.flickity-fullscreen-button {
+    position: absolute;
+    left: auto;
+    z-index: 10;
 }
 
-.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover .flickity-button-icon {
-    fill: var(--white);
+/* Expand button: inline carousel only */
+.carousel .flickity-fullscreen-button-view {
+    top: 0;
+    right: 3em;
 }
 
-.carousel.is-fullscreen .flickity-page-dots .flickity-button.flickity-fullscreen-button {
-    display: none;
+/* Close button: fullscreen gallery only */
+.carousel .flickity-fullscreen-button-exit {
+    top: 2em;
+    right: 2em;
+}
+
+.flickity-enabled.is-fullscreen .flickity-page-dots .dot {
+    background: transparent;
+}
+
+/* Pinch-zoom inside carousels on touch devices.
+   Flickity sets touch-action: pan-y as an inline style, which blocks
+   pinch; !important is needed to beat inline styles. */
+.flickity-enabled.is-draggable,
+.flickity-enabled.is-draggable .flickity-viewport {
+    touch-action: pan-y pinch-zoom !important;
+}
+
+/* Expand button: top right of the carousel.
+   position: absolute is needed because flickity.css only positions
+   the prev/next arrows, not other Flickity buttons */
+.carousel .flickity-button.flickity-fullscreen-button {
+    position: absolute;
+    top: 0;
+    right: 3em;
+    left: auto;
+    z-index: 10;              /* same layer as the arrows, above the slides */
 }
 
 /* Close button: top right of the screen */
@@ -2464,15 +3227,74 @@ html.is-flickity-fullscreen .bg-noise {
     margin: 12px 6px 0 0;
 }
 
-/* Pinch-zoom on touch: beats Flickity's inline touch-action: pan-y */
-.flickity-enabled.is-draggable,
-.flickity-enabled.is-draggable .flickity-viewport {
-    touch-action: pan-y pinch-zoom !important;
+.carousel.is-fullscreen .flickity-page-dots .flickity-button.flickity-fullscreen-button {
+    display: none;
+}
+
+/* Expand button: hugs the desktop screen's top-right corner.
+   50% = carousel center; the min() is half the screen width
+   (screens are min(56vw, 92vh) wide). Tune the em gap by eye. */
+.carousel .flickity-fullscreen-button-view {
+    right: calc(50% - min(28vw, 46vh) - 3em);
+}
+
+/* Music: three phones are narrower than a desktop screen, so pull it in.
+   Start here and nudge the vw value until it sits just off the right phone */
+.project-music .carousel .flickity-fullscreen-button-view {
+    /*right: calc(50% - min(22vw, 30vh) - 1em);*/
+    right: calc(44% - min(22vw, 30vh) - 1em);
+    top: 6em;    
+}
+
+/* Expand button hover (inline with the dots) */
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
+    transition: transform var(--2s-ease);
+}
+
+/* Expand button hover (inline with the dots) */
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover {
+    color: var(--white);
+    /*transform: scale(1.1) translateY(-45%);*/
+}
+
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view:hover .flickity-button-icon {
+    fill: var(--white);
+}
+
+/* Arrows: back out to the screen edges in fullscreen */
+.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.previous {
+    left: 2em;
+    transition: none;
+}
+
+.project-wrap .carousel.is-fullscreen .flickity-prev-next-button.next { 
+    right: 2em;
+    transition: none;
+}
+
+.flickity-page-dots {
+    background: color-mix(in srgb, var(--base-black), transparent 80%);
+    height: 40px;
+    padding: 12px;
+}
+
+/* Expand button as its own circle, just right of the dots pill */
+.carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
+    background: color-mix(in srgb, var(--base-black), transparent 80%);
+    position: absolute;
+    left: calc(100% + .6em);          /* gap between the pill and the circle */
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
 }
 
 /* ==========================================================================
    Themes / Dark + Light
    ========================================================================== */
+
 .theme-light {
     background: var(--off-white);
     color: var(--base-darker);
@@ -2488,7 +3310,8 @@ html.is-flickity-fullscreen .bg-noise {
 .theme-light .project-specs p,
 .theme-light .nav-menu a,
 .theme-light footer .icon:after {
-    color: var(--base-darker);
+    color: var(--base-darkest);
+    color: var(--base-darker);    
 }
 
 .theme-light .logo {
@@ -2511,7 +3334,7 @@ html.is-flickity-fullscreen .bg-noise {
     background: var(--base-darkest);
     -webkit-mask-image: url(../img/icon-pdf.svg);
     mask-image: url(../img/icon-pdf.svg);
-    transition: background var(--2s-ease);
+    transition: background var(--2s-ease); /* FIX: was "transform:" */
 }
 
 .theme-light footer .button-round:hover .icon.icon-pdf {
@@ -2522,18 +3345,24 @@ html.is-flickity-fullscreen .bg-noise {
     display: none;
 }
 
+.theme-light .about-j {
+    filter: grayscale(1) brightness(1.8) contrast(1.1);
+}
+
 .theme-light .project-specs a {
     color: var(--primary);
 }
 
 .theme-light .icon-external {
-    background-image: none;
+    background-image: none;  
     background-color: var(--primary);
     -webkit-mask-image: url(../img/link-external.svg);
     mask-image: url(../img/link-external.svg);
 }
 
-/* Text color only; the page background lives on body */
+/* UPDATED: .theme-dark sets text colors only, no fill. The page background
+   lives on body (see "Page background" below), so the gradient shows through
+   anywhere .theme-dark is used, including the inner wrapper on case study pages. */
 .theme-dark {
     background: none;
     color: var(--white);
@@ -2541,7 +3370,11 @@ html.is-flickity-fullscreen .bg-noise {
 
 .theme-dark .tabs {
     color: var(--white);
-    background: var(--base-darker);
+    background: var(--base-darker);    
+}
+
+.theme-dark .tab-slider {
+    background: var(--primary);
 }
 
 .theme-dark .button-tab {
@@ -2552,31 +3385,50 @@ html.is-flickity-fullscreen .bg-noise {
     color: var(--white);
 }
 
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(1):checked ~ .tabs .tab:nth-of-type(1) .button-tab,
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(2):checked ~ .tabs .tab:nth-of-type(2) .button-tab,
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(3):checked ~ .tabs .tab:nth-of-type(3) .button-tab,
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(4):checked ~ .tabs .tab:nth-of-type(4) .button-tab,
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(5):checked ~ .tabs .tab:nth-of-type(5) .button-tab,
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(6):checked ~ .tabs .tab:nth-of-type(6) .button-tab,
+.theme-dark .tabs-wrapper [type="radio"]:nth-of-type(7):checked ~ .tabs .tab:nth-of-type(7) .button-tab  {
+    color: var(--white);
+}
+
 .project-specs p {
     color: var(--white);
     font-size: 1em;
     line-height: 1.1;
-    margin-bottom: .6em;
+    margin-bottom: .6em;    
 }
 
 .theme-dark .skills-lists p {
     color: var(--white);
 }
 
-/* Page background: fixed gradient behind all pages */
+/* Page background: cool slate (top-left) warming to rust (bottom-right)
+   UPDATED: was body.theme-dark only, which missed the case study pages
+   (their body is .view-project). Now every page gets it.
+   body.theme-dark is listed so it outranks the .theme-dark { background: none } above. */
 body,
 body.theme-dark {
-    background: linear-gradient(135deg,
-                #161920 0%,
-                #1b1a20 45%,
-                #1b1b1b 100%
-    );
-    background-attachment: fixed; /* gradient stays put while content scrolls */;
+  background: linear-gradient(135deg,
+              #161920 0%,   /* cool slate */
+              #1b1a20 45%,  /* neutral midpoint, keeps the middle quiet */
+              #3f2626 100%  /* rust */
+  );
+  background: linear-gradient(135deg,
+              #161920 0%,   /* cool slate */
+              #1b1a20 45%,  /* neutral midpoint, keeps the middle quiet */
+              #1b1b1b 100%  /* dark gray */
+  );  
+  background-attachment: fixed; /* the gradient stays put while content scrolls over it */
 }
 
 /* ==========================================================================
    Transitions
    ========================================================================== */
+
 .slide-transition {
     width: 100%;
     height: 100vh;
@@ -2588,7 +3440,7 @@ body.theme-dark {
     display: none;
     transform: none;
     z-index: 2000;
-    transition: transform .6s cubic-bezier(.7, 0, .2, 1);
+    transition: transform .6s cubic-bezier(.7, 0, .2, 1);   
 }
 
 .slide-transition.active,
@@ -2599,7 +3451,7 @@ body.theme-dark {
 .slide-transition.peek {
     width: 14px;
     transform: translateX(-80px);
-    transition: transform .6s 0s cubic-bezier(.7, 0, .2, 1);
+    transition: transform .6s 0s cubic-bezier(.7, 0, .2, 1); 
 }
 
 .slide-transition.peek.active {
@@ -2618,11 +3470,10 @@ body.theme-dark {
     top: 0%;
     bottom: 0%;
     left: 0%;
-    right: 0%;
+    right: 0%;    
     transform: translateX(-100%);
-    animation: slide-transition-left 1.6s .3s cubic-bezier(.7, 0, .2, 1) forwards;
+    animation: slide-transition-left 1.6s .3s cubic-bezier(.7, 0, .2, 1) forwards;    
 }
-
 @keyframes slide-transition-left {
     0% {
         transform: translateX(-100%);
@@ -2637,9 +3488,8 @@ body.theme-dark {
 
 .slide-transition-entrance {
     transform: translateX(0);
-    animation: slide-transition-right 1s 1.5s cubic-bezier(.7, 0, .2, 1) forwards;
+    animation: slide-transition-right 1s 1.5s cubic-bezier(.7, 0, .2, 1) forwards;    
 }
-
 @keyframes slide-transition-right {
     0% {
         transform: translateX(0);
@@ -2655,19 +3505,51 @@ body.theme-dark {
 /* ==========================================================================
    Common Animations
    ========================================================================== */
+
+.fade-in { animation: fade-in .25s .5s ease-in-out forwards; }
+.fade-in-slow { animation: fade-in .6s 0s ease-in-out forwards; }
 @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
+.fade-out {
+    z-index: 0;
+    animation: fade-out .25s 0s ease-in-out forwards;
+}
+.fade-out-slow { animation: fade-out .6s 0s ease-in-out forwards; }
 @keyframes fade-out {
     from { opacity: 1; }
     to { opacity: 0; }
 }
 
+/* Text Reveal */
+.text-reveal {
+    overflow: hidden;
+}
+
+.text-reveal .text-wrap {
+    transform: translateY(150%);
+    transition: transform .25s 0s var(--bez-curve);
+}
+
+.text-reveal.active .text-wrap {
+    transform: translateY(0%);    
+}
+
 /* ==========================================================================
    State Overrides
    ========================================================================== */
+
+.no-animation {
+    animation: none;
+    will-change: transform, border-radius;
+}
+
+.no-margin {
+    margin: 0;
+}
+
 .no-scroll {
     overflow: hidden;
 }
@@ -2683,6 +3565,7 @@ body.theme-dark {
 /* ==========================================================================
    Helper classes
    ========================================================================== */
+
 .hidden,
 [hidden] {
     display: none !important;
@@ -2698,6 +3581,7 @@ body.theme-dark {
     position: absolute;
     white-space: nowrap;
     width: 1px;
+    /* 1 */
 }
 
 .sr-only.focusable:active,
@@ -2711,9 +3595,35 @@ body.theme-dark {
     width: auto;
 }
 
+.invisible {
+    visibility: hidden;
+}
+
+.clearfix::before,
+.clearfix::after {
+    content: " ";
+    display: table;
+}
+
+.clearfix::after {
+    clear: both;
+}
+
+.sticky {
+  background-color: #000;
+  color: #fff;
+  
+  position: sticky;
+  z-index: 1;
+}
+
 /* ==========================================================================
     Media Queries
    ========================================================================== */
+
+/* CLEANUP: removed empty queries (Desktop Wide 1366, Tablet Landscape 1280,
+   Tablet Portrait, high-res). Order is now widest → narrowest. */
+
 /* Desktop - Ultra Wide */
 @media only screen and (min-width: 2200px) {
     .home-wrap {
@@ -2721,8 +3631,7 @@ body.theme-dark {
         max-width: 60vw;
         margin: 0 auto;
         padding: 0;
-    }
-
+    }    
     .project-title,
     .project-details,
     .about-wrap,
@@ -2730,34 +3639,30 @@ body.theme-dark {
     .contact {
         max-width: 70vw;
         margin: 0 auto;
-    }
-
+    }    
     .project-wrap .carousel-cell {
         padding: 0 28%;
-    }
-
+    }    
     .screen-desktop {
-        width: min(44vw, 92vh);
+        width: min(44vw, 92vh);   /* keep screens from getting huge on wide monitors */
     }
-
 }
 
 /* Desktop - Narrow / Tablet */
 @media only screen and (max-width: 1024px) {
+    /* Skills: tighter gap so three columns still fit */
     .skills-lists {
         gap: 2em;
     }
-
-    /* Hero: text spans wider */
+    /* NEW: hero. There's no room for text and mockups side by side here,
+       so the mockups drop behind and dim, and the text sits on top. */
     .home article {
         width: 80vw;
         max-width: none;
     }
-
     .home h1 {
         font-size: clamp(2.8em, 7vw, 5em);
     }
-
 }
 
 /* Mobile - Portrait */
@@ -2765,79 +3670,63 @@ body.theme-dark {
     .mobile-hide {
         display: none !important;
     }
-
     html.no-scroll {
         overflow: hidden;
     }
-
     .no-scroll {
         overflow-y: scroll;
     }
-
     .no-scroll.menu-open {
         overflow: hidden;
     }
-
     .link .icon {
         z-index: 0;
-    }
-
+    }    
     .project-wrap hr,
     .skills hr {
         display: flex;
     }
-
     .nav-mobile:before {
         content: none;
-    }
-
+    }   
     hr {
         opacity: .1;
         margin: 2.8em 1.8em;
     }
-
     h1 {
         font-size: 2.8em;
         line-height: .95;
     }
-
     h2 {
         font-size: 2em;
     }
-
     h3 {
         font-size: 1.6em;
         line-height: 1.2;
-        margin-bottom: 2em;
+        margin-bottom: 2em;        
     }
-
     h4 {
         font-size: 1.2em;
         line-height: 1.25;
-        margin-bottom: 1em;
+        margin-bottom: 1em;       
     }
-
     h5 {
         font-size: .75em;
-    }
-
+    }    
     header {
         height: 90px;
         padding: 2.2em var(--padding-m);
         position: absolute;
     }
-
     .logo {
         visibility: hidden;
     }
-
     .logomark {
-        width: 160px;
+        width: 160px; 
         margin-left: 0;
         margin-top: -4px;
         position: absolute;
     }
-
     .button.button-large {
         width: 100%;
         padding: 16px 50px;
@@ -2846,22 +3735,18 @@ body.theme-dark {
         display: flex;
         z-index: 0;
     }
-
     p.subhead {
         font-size: 1.2em;
         line-height: 1.35;
     }
-
     .nav-menu {
         display: none;
-    }
-
+    }    
     .nav-mobile {
         top: 10px;
         right: 1em;
         position: fixed;
     }
-
     .menu-wrapper {
         width: 100vw;
         min-width: auto;
@@ -2870,315 +3755,293 @@ body.theme-dark {
         align-items: center;
         justify-content: center;
         border-radius: 0;
-    }
-
+    }    
     .menu-wrapper ul.menu-links {
         width: auto;
         height: calc(100vh - 20%);
         margin-left: -1em;
         align-items: center;
     }
-
     .menu-wrapper .menu-links li a {
         color: var(--white);
         opacity: 1;
     }
-
     .menu-wrapper .social-links {
         width: 100vw;
     }
-
     .main-wrap .row {
         flex-direction: column;
-    }
-
+    }   
     .w-40,
     .w-50 {
         width: 100%;
     }
-
-    /* Home: one screen tall, text rests at the bottom */
+    /* Mobile home: bottom-aligned, exactly one screen tall.
+       The hero image flexes to fill whatever space the text leaves,
+       so the text always rests at the bottom and nothing overflows up. */
     .home {
         width: 100%;
-        height: 100vh;
-        height: 100svh;
-        padding: 5.5em 0 1em 0;
+        height: 100vh;                /* fallback */
+        height: 100svh;               /* visible area (excludes browser bars) */
+        padding: 5.5em 0 1em 0;      /* top: clears the header. bottom: arrow distance from the edge */
         justify-content: flex-end;
     }
-
     .home-wrap {
         height: 100%;
         display: flex;
         flex-direction: column;
     }
-
     .home-previews {
         display: none;
-    }
-
+    }   
+    /* Mobile hero image: capped height so it clears the header,
+       masked top and bottom. Tune the 4 values by eye */
+    .home-hero-mobile {
+        display: block;
+        width: 100%;
+        flex: 1 1 auto;               /* fills the space above the text */
+        min-height: 0;                /* lets it shrink on short phones */
+        height: auto;
+        object-fit: cover;
+        object-position: center 30%;
+        margin-top: -5%;
+        padding: 0 12px;        
+        -webkit-mask-image: linear-gradient(to bottom, 
+                                    rgba(0, 0, 0, 0) 10%, 
+                                    rgba(0, 0, 0, 1) 37%, 
+                                    rgba(0, 0, 0, 1) 61%, 
+                                    rgba(0, 0, 0, 0) 88%);        
+        mask-image: linear-gradient(to bottom, 
+                                    rgba(0, 0, 0, 0) 10%, 
+                                    rgba(0, 0, 0, 1) 37%, 
+                                    rgba(0, 0, 0, 1) 61%, 
+                                    rgba(0, 0, 0, 0) 88%);
+    } 
     .home article {
         width: 100%;
-        flex: 1 1 auto;
+        flex: 1 1 auto;               /* fill .home-wrap so the image can flex */
         min-height: 0;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         padding: 0 var(--padding-m);
     }
-
     .home h1 {
-        font-size: clamp(2.2em, 10.5vw, 2.6em);
+        font-size: clamp(2.2em, 10.5vw, 2.6em);  /* was 2.8em */
         white-space: normal;
         margin-left: 0;
-    }
-
+    }    
     .home h3 {
         margin-bottom: 1em;
         white-space: wrap;
     }
-
     .home h4 {
         margin: 0;
         margin-bottom: 1em;
-    }
-
+    }   
     .home .icon-arrow {
         margin-left: -16px;
     }
-
     .home .icon-arrow:before {
         border: none;
     }
-
     .home .icon:hover:after {
         color: var(--primary-bright);
     }
-
     .home-grid {
         object-position: 0;
-        -webkit-mask-image: linear-gradient(160deg, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 70%);
+        -webkit-mask-image: linear-gradient(160deg, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 70%);        
     }
-
     .home-grid-stick {
         opacity: 1;
     }
-
     .home-wrap.is-inview .home-grid-stick {
-        opacity: 1;
+        opacity: 1;  
     }
-
     .glow-light {
         right: -540vw;
         opacity: .85;
     }
-
     .projects {
         padding-top: 2.4em;
     }
-
     .project-wrap {
         margin-bottom: 0;
     }
-
     .project-grid-wrap {
         opacity: 0;
     }
-
     .project-title {
         position: relative;
         overflow-wrap: break-word;
         margin-bottom: 0;
     }
-
     .project-title h1 {
         margin-left: -2px;
     }
-
     .project-title,
     .project-details {
         width: 100vw;
         padding: 0 var(--padding-m);
     }
-
     .project-details {
         margin-top: 2em;
     }
-
     .project-details .w-50:first-of-type {
         margin-right: 14%;
-    }
-
+    }   
     .theme-dark .project-specs p {
         color: var(--white);
         line-height: 1.5;
         margin-bottom: 0;
-    }
-
+    }     
     .button-mobile {
         font-size: 1.1em;
-        font-weight: 400;
+        font-weight: 400;        
         text-transform: none;
-        letter-spacing: .01em;
+        letter-spacing: .01em;    
         display: flex;
         margin: 10% var(--padding-m) 0 var(--padding-m);
         z-index: 0;
-    }
-
+    }    
     .button-mobile:after {
         transform: scale(1);
     }
-
     .button-mobile .icon {
         display: none;
     }
-
+    .cta-center {
+        display: none;
+    }
     .project-preview {
         margin: 0;
         min-height: auto;
     }
-
-    .project-tagline {
-        margin: .4em 0 0;
+    .project-tagline {     
+        margin: .4em 0 0; 
     }
-
     .project-wrap .screen-wrap {
         margin: 2em 0;
     }
-    .screen-locked {
-        height: auto;
-        min-height: auto;
-        padding-bottom: 5%;
+    .project-wrap .flickity-carousel:hover .flickity-viewport {
+        transform: none;
     }
-
     .project-wrap .flickity-slider {
         height: 30vh;
-    }
-
+    }    
     .project-wrap .carousel-cell {
         align-items: flex-start;
         height: auto;
         padding-bottom: 5%;
         min-height: auto;
     }
-
     .project-wrap .screen-overlap {
         transform: translateY(0%);
         opacity: 1;
     }
-
+    /* Frameless screens on mobile */
     :root {
         --radius-screen: 8px;
     }
-
     .screen-desktop {
         width: 88vw;
     }
-
     .screen-set:has(.screen-overlap) {
-        margin-bottom: 9vw;          /* room for the overhanging phone */;
+        margin-bottom: 9vw;          /* room for the phone hanging off the corner */
     }
-
     .screen-overlap {
         right: -3%;
         width: 24%;
         bottom: -12%;
     }
-
-    /* Fan: bigger phones, more overlap */
+    /* Fan on mobile: bigger phones, more overlap */
     .screen-fan .screen-phone {
         width: 40vw;
         margin: 0 -6%;
         transform: translateY(0);
         opacity: 1;
-        transition: none;
+        transition: none;        
     }
-
     .project-wrap .flickity-prev-next-button {
         display: none;
     }
-
     .project-wrap .flickity-page-dots {
-        bottom: auto;
+        bottom: auto; 
         margin: -8px auto 0 auto;
         background: none;
     }
-
     .project-details .subhead {
         margin-bottom: 2em;
-    }
-
+    }    
     .project-details .link {
         display: none;
     }
-
+/*    .project-specs.row {
+        margin-bottom: 10%;
+    }*/
     .project-specs p {
         font-size: 1.1em;
     }
-
     .about {
         height: auto;
         margin-bottom: 4em;
         padding: 2em var(--padding-m) 0 var(--padding-m);
     }
-
     .about-previews {
         height: 240px;
-        padding: 0;
+        padding: 0;        
         justify-content: flex-start;
     }
-
     .about h1,
     .about h4,
     .about h5 {
         margin-bottom: .6em;
-    }
-
+    }    
     .about .subhead {
         margin-bottom: 1.5em;
     }
-
+    .about-j {
+        display: none;
+    }
     .about-content {
         margin-left: 0;
-        padding: 0 var(--padding-m);
+        argin-bottom: 10%;
+        padding: 0 var(--padding-m);        
         justify-content: flex-start;
     }
-
     .about-wrap h3 {
         margin-bottom: 0.6em;
     }
-
     .j-mobile img {
         width: 200px;
-        height: 200px;
+        height: 200px;        
         display: flex;
         margin: 0 auto 2em auto;
     }
-
     .skills {
-        width: 100vw;
+        width: 100vw;     
         padding: 4em var(--padding-m) 2em var(--padding-m);
         margin-top: 0;
     }
-
-    /* Skills: stacked, list wraps inline with dots */
+    .skills h1 {
+        font-size: 3.4em;
+    }
+    /* Skills on mobile: stacked groups, list wraps inline with dots
+       so the whole section fits in about one screen */
     .skills-lists {
         grid-template-columns: 1fr;
         gap: 2.4em;
     }
-
     .skill-group {
         padding-top: 1.2em;
     }
-
     .skill-group:first-of-type {
         border: 0;
         padding-top: 2em;
-    }
-
+    }    
     .skill-label {
         margin-bottom: .8em;
     }
-
     .skill-desc {
         font-size: 1.3em;
         font-weight: 400;
@@ -3186,120 +4049,97 @@ body.theme-dark {
         margin-bottom: .8em;
         text-wrap: wrap;
     }
-
     .skill-list {
         display: flex;
         flex-wrap: wrap;
     }
-
     .skill-list li {
         padding: 0;
         border: none;
         white-space: nowrap;
     }
-
     .skill-list li:not(:last-child)::after {
-        content: '\00B7';             /* middle dot */
+        content: '\00B7';             /* middle dot, escaped so encoding can't break it */
         margin: 0 .5em;
         opacity: .5;
     }
-
     .skills hr {
         display: none;
     }
-
     .contact {
         padding: 0 var(--padding-m);
     }
-
     .contact article {
         width: 100%;
     }
-
     .contact h1 {
         margin-bottom: 1em;
     }
-
     .main-wrap .row .social-links {
         flex-direction: row;
         justify-content: center;
         margin-bottom: 1em;
-    }
-
+    } 
     .main-wrap footer.row {
         padding-bottom: 2.4em;
         flex-direction: column-reverse;
-    }
 
+    }
     .copyright {
         letter-spacing: .25em;
     }
-
     .copyright-title {
         display: none;
     }
-
     .copyright span.bullet {
         display: none;
     }
-
     footer.is-inview .button-top {
         display: none;
-        bottom: 66px;
+        bottom: 66px;        
         right: 1.8em;
         opacity: 1;
         visibility: visible;
-    }
-
+    }   
     .view-project .home {
-        height: 100vh;
-        height: 100svh;
+        height: 100vh;                /* fallback */
+        height: 100svh;               /* visible area, clears browser bars */
         justify-content: flex-end;
         padding-top: 0;
         padding-bottom: 5em;
     }
-
     .view-project .home h1 {
         font-size: clamp(2.6em, 12vw, 3.4em);
     }
-
     .view-project .project-tagline {
-        font-size: 1.1em;
-    }
+        font-size: 1.1em;             /* match the homepage mobile tagline */
+    }  
     .cs .logomark {
         margin-top: -4px;
-    }
-
-    /* Fullscreen: undo the 30vh slider cap */
+    }  
+    /* Carousel fullscreen on mobile: undo the 30vh slider cap, bigger fan */
     .project-wrap .carousel.is-fullscreen .flickity-slider {
         height: 100%;
     }
-
     .project-wrap .carousel.is-fullscreen .carousel-cell {
         padding-bottom: 0;
     }
-
     .carousel.is-fullscreen .screen-desktop {
         width: 92vw;
     }
-
     .carousel.is-fullscreen .screen-fan .screen-phone {
         width: 34vw;
     }
-
     .project-wrap .carousel.is-fullscreen .flickity-fullscreen-button {
         display: none;
     }
-
-    /* Expand button hidden on phones (pinch-zoom instead) */
+    /* Fullscreen button hidden on phones: pinch-zoom covers it */
     .carousel .flickity-button.flickity-fullscreen-button {
         display: none;
     }
-
     .carousel .flickity-page-dots .flickity-button.flickity-fullscreen-button-view {
         display: none;
     }
-
 }
 
 /* ==========================================================================
@@ -3307,12 +4147,14 @@ body.theme-dark {
    Inlined to avoid the additional HTTP request:
    https://www.phpied.com/delay-loading-your-print-css/
    ========================================================================== */
+
 @media print {
     *,
     *::before,
     *::after {
         background: var(--white) !important;
         color: var(--black) !important;
+        /* Black prints faster */
         box-shadow: none !important;
         text-shadow: none !important;
     }
@@ -3330,6 +4172,10 @@ body.theme-dark {
         content: " (" attr(title) ")";
     }
 
+    /*
+    * Don't show links that are fragment identifiers,
+    * or use the `javascript:` pseudo protocol
+    */
     a[href^="#"]::after,
     a[href^="javascript:"]::after {
         content: "";
@@ -3345,6 +4191,10 @@ body.theme-dark {
         page-break-inside: avoid;
     }
 
+    /*
+    * Printing Tables:
+    * https://web.archive.org/web/20180815150934/http://css-discuss.incutio.com/wiki/Printing_Tables
+    */
     thead {
         display: table-header-group;
     }
@@ -3365,5 +4215,4 @@ body.theme-dark {
     h3 {
         page-break-after: avoid;
     }
-
 }
