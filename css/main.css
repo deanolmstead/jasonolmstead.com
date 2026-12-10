@@ -1414,10 +1414,6 @@ header {
     margin-bottom: 2em;
 }
 
-.project-specs ul:last-of-type {
-    margin-bottom: 0;
-}
-
 .project-specs a {
     color: var(--white);
     display: inline-flex;
