@@ -1,0 +1,776 @@
+/* ==========================================================================
+   project.css: case study pages (loaded after main.css)
+
+   Section template:
+   <section class="cs-section row" id="…" data-scroll>
+       <div class="cs-aside">
+           <h5 class="cs-label"><span class="cs-num">/01</span>label</h5>
+       </div>
+       <div class="cs-content">
+           <h3>the insight, lowercase</h3>
+           <p>2–4 sentences</p>
+       </div>
+   </section>
+
+   Continue a section: add .cs-cont, and .cs-sublabel on the label (/01a)
+   Media after a section: <figure class="cs-media"> or "cs-media split"
+   ========================================================================== */
+/* ==========================================================================
+   Projects // Header
+   ========================================================================== */
+.logomark {
+    margin-top: 36px;
+}
+
+/* Section jump menu: hidden; display: flex brings it back */
+.show-submenu {
+    display: none;
+}
+
+/* ==========================================================================
+   Projects // Entrance + case study header
+   ========================================================================== */
+.slide-transition-entrance h1 {
+    margin-bottom: 0.2em;
+}
+
+.entrance-wrapper {
+    align-items: center;
+    opacity: 0;
+    animation: fade-in .7s 0s ease-in-out forwards,
+               fade-out .3s 1.8s ease-in-out forwards;
+}
+
+.entrance-wrapper h5 {
+    color: var(--white);
+}
+
+.home h1 {
+    font-size: 6em;
+    margin-left: 0;
+    margin-bottom: .1em;
+}
+
+/* Meta label: "Case Study · Role, Inc." */
+.project-meta {
+    color: var(--primary-lighter);
+    margin-bottom: 2.4em;
+}
+
+.project-meta-dim {
+    opacity: .55;
+}
+
+/* ==========================================================================
+   Case Study // Sections
+   ========================================================================== */
+.cs-section {
+    width: 80%;
+    max-width: 1530px;
+    margin: 0 auto;
+    padding-top: 9em;
+    align-items: flex-start;
+}
+
+/* Continuation block: same section, tighter spacing */
+.cs-section.cs-cont {
+    padding-top: 6em;
+}
+
+/* Left column: the label */
+.cs-aside {
+    flex: 0 0 45%;
+}
+
+/* Label: small tracked caps, number in brand blue */
+.cs-label {
+    color: var(--base-darker);
+    font-size: .75em;
+    font-weight: 500;
+    letter-spacing: .3em;
+    margin: 0;
+    padding-top: 1.1em;               /* lines up with the h3 */
+    display: flex;
+    align-items: baseline;
+}
+
+.cs-num {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: .1em;
+    margin-right: 3em;
+}
+
+/* Sub-label (.cs-cont): quieter than the section label */
+.cs-sublabel {
+    color: var(--base-light);
+}
+
+.cs-sublabel .cs-num {
+    visibility: visible;
+    color: var(--primary-lighter);
+}
+
+/* Right column: insight and copy */
+.cs-content {
+    flex: 1 1 auto;
+    max-width: 720px;
+}
+
+.cs-content h3 {
+    color: var(--base-darkest);
+    font-size: clamp(1.8em, 2.6vw, 2.8em);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: .7em;
+}
+
+.cs-content p {
+    line-height: 1.55;
+    margin-bottom: 1.2em;
+}
+
+.cs-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Specs row in /01 context */
+.cs-content .project-specs {
+    width: 100%;
+    margin-top: 3.5em;
+    justify-content: flex-start;
+    gap: 5em;
+}
+
+.cs-content .project-specs ul {
+    margin-bottom: 0;
+}
+
+.theme-light .cs-content h5 {
+    color: var(--primary);
+    margin-bottom: 1em;
+}
+
+.theme-light .project-specs a {
+    color: var(--base-darkest);
+}
+
+/* Last section before the quote band */
+.cs-section.cs-last {
+    padding-bottom: 0;
+}
+
+/* Dark-theme versions */
+.theme-dark .cs-label {
+    color: var(--white-4);
+}
+
+.theme-dark .cs-content h3 {
+    color: var(--white);
+}
+
+.project-wrap .carousel-cell {
+    width: 70vw;
+}
+
+.project-wrap .carousel-cell img {
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   Case Study // Media blocks
+   ========================================================================== */
+/* Contained image under a section */
+.cs-media {
+    width: 80%;
+    max-width: 1530px;
+    margin: 4em auto 0;
+}
+
+.cs-media img {
+    width: 100%;
+}
+
+/* Two images side by side */
+.cs-media.split {
+    display: flex;
+    justify-content: space-between;
+    gap: 4%;
+}
+
+.cs-media.split img {
+    width: 48%;
+}
+
+/* Caption above a media group (theme names) */
+.cs-caption {
+    font-weight: 600;
+    margin: 2.5em 0 1em;
+}
+
+.cs-media .cs-caption:first-child {
+    margin-top: 0;
+}
+
+.cs-icons {
+    width: 64%;
+}
+
+/* ==========================================================================
+   Case Study // Next case study
+   ========================================================================== */
+.cs-next {
+    padding: 10em var(--padding);
+    align-items: flex-start;
+}
+
+.cs-next .project-meta {
+    margin-bottom: 1.6em;
+}
+
+.cs-next-link {
+    color: var(--white);
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.cs-next-link h1 {
+    margin-bottom: .2em;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--2s-ease);
+}
+
+.cs-next-link .icon:after {
+    color: var(--primary-bright);
+    font-size: .5em;
+}
+
+.cs-next-link .icon {
+    margin-left: .3em;
+    transition: transform var(--2s-ease);
+}
+
+.cs-next-link:hover h1 {
+    color: var(--primary-bright);
+}
+
+.cs-next-link:hover .icon {
+    transform: translateX(.2em);
+}
+
+/* ==========================================================================
+   Projects // Shared blocks (kept from the original page)
+   ========================================================================== */
+.project-overview {
+    width: 70%;
+    max-width: 1530px;
+    margin: 0 auto;
+    padding: 6% 0;
+    position: relative;
+}
+
+.project-overview.full-width {
+    width: 100%;
+    padding: var(--padding-h);
+}
+
+.project-specs {
+    width: 20%;
+    margin-top: 12px;
+}
+
+.project-specs ul {
+    margin-bottom: 3em;
+}
+
+/* Row of three phones (Mobile section): frameless, like the homepage */
+.device-row {
+    width: 80%;
+    margin: 4em auto 0;
+    justify-content: center;
+}
+
+.device-row .screen-phone {
+    width: 22%;
+    margin-right: 100px;
+    transition: transform .45s 0s var(--bez-curve);
+}
+
+.device-row .screen-phone:last-of-type {
+    margin-right: 0;
+}
+
+/* Partner theme rows: palette + themed room */
+.color-themes {
+    margin-bottom: 0;
+}
+
+.room-color {
+    margin-right: 2em;
+}
+
+.room-theme {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Callout overlay: sits on top of each Game Rooms screenshot */
+.device-screen {
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: absolute;
+    top: 0;
+}
+
+/* ==========================================================================
+   Carousel // Call Outs (Game Rooms)
+   ========================================================================== */
+.room-views.full-width {
+    width: 100%;
+    padding: 4em 0 0;
+}
+
+.room-views .carousel-main .carousel-cell {
+    width: 75vw;
+    max-width: 1530px;
+    height: auto;
+    min-height: 0;                    /* cell hugs its screenshot so the overlay matches */
+    display: block;
+    margin: 0 auto;
+    opacity: 0;
+    transition: opacity .25s .15s ease-out;
+}
+
+.room-views .carousel-main .carousel-cell.is-selected {
+    border-radius: 16px;
+    overflow: hidden;
+    opacity: 1;
+}
+
+.room-views .device-screen {
+    width: 100%;
+    height: 100%;
+    left: 0;
+    transform: none;
+}
+
+.room-views .carousel-main .carousel-cell > img:not(.room-layer) {
+    display: block;
+    width: 100%;
+}
+
+.room-layer {
+    position: absolute;
+    right: 0;
+    z-index: 1;
+}
+
+.room-views .flickity-prev-next-button.previous {
+    left: 3em;
+}
+
+.room-views .flickity-prev-next-button.next {
+    right: 3em;
+}
+
+.room-views .carousel-caption {
+    background: rgba(23, 19, 27, .9);
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin-top: 2px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    transform: none;
+    opacity: 1;
+    transition: opacity 1s .35s,
+                transform .6s cubic-bezier(.7, 0, .2, 1);
+    z-index: 1;
+}
+
+.room-views .carousel-caption.cap-lft {
+    width: calc(100% - 31.1%);
+    right: 0;
+}
+
+.room-views .carousel-caption.cap-rt {
+    width: calc(100% - 23.5%);
+    left: 0;
+}
+
+.room-views .carousel-caption.caption-room {
+    background: none;
+    padding: 0;
+    width: 34%;
+    left: 0;
+}
+
+.room-views .carousel-caption:after {
+    content: none;
+}
+
+.carousel-caption h1 {
+    color: var(--white);
+    font-size: 3em;
+    line-height: .9;
+    margin-bottom: 0.4em;
+    display: inline-flex;
+}
+
+.carousel-caption h5 {
+    color: var(--base);
+    margin-left: 42px;
+}
+
+.carousel-caption .icon:after {
+    font-size: 34px;
+    color: var(--base);
+}
+
+.carousel-caption.cap-lft .icon-chevron {
+    margin-left: 0;
+    margin-right: 0.4em;
+}
+
+.carousel-caption h1 .icon-chevron,
+.carousel-caption.cap-rt .icon-chevron {
+    margin-left: 0.4em;
+}
+
+.carousel-caption.cap-rt h5 {
+    margin-left: 0;
+    margin-right: 42px;
+}
+
+.carousel-caption.caption-room h5 {
+    margin-right: 60px;
+}
+
+.room-views .callout {
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 1s .35s;
+}
+
+.room-views .carousel-cell.is-selected .device-screen:hover .callout {
+    opacity: 1;
+}
+
+.room-views .carousel-nav .carousel-cell {
+    width: auto;
+    height: auto;
+    min-height: auto;
+    margin: 0;
+}
+
+.carousel-nav .carousel-cell:nth-of-type(3) {
+    margin-left: -7px;
+}
+
+.carousel-nav.tabs {
+    background: none;
+    height: 52px;
+    display: inline;
+    margin-top: 3em;
+}
+
+.carousel-nav .flickity-viewport {
+    position: initial;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-nav .carousel-cell.is-nav-selected .button-tab {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.theme-dark .button-tab {
+    color: var(--base-medium);
+}
+
+.carousel-nav-item.button.button-tab:hover {
+    color: var(--white);
+}
+
+.device-screen .carousel-caption h1 {
+    margin: 28px 0 0 0;
+}
+
+/* ==========================================================================
+   Carousel // Quotes
+   ========================================================================== */
+.project-full {
+    background: var(--primary);
+}
+
+.project-full .flickity-prev-next-button.previous,
+.project-full .flickity-prev-next-button.next {
+    opacity: 1;
+}
+
+.pullquote {
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 40px;
+    letter-spacing: -.005em;
+    margin-bottom: 1em;
+    max-width: 600px;
+}
+
+.carousel-quotes {
+    margin: 0;
+}
+
+.theme-dark .carousel-quotes p {
+    color: var(--white);
+}
+
+.carousel-quotes .carousel-cell {
+    background: none;
+    color: var(--white);
+    width: 100%;
+    padding: 0px 22%;
+    filter: brightness(1);
+}
+
+.carousel-quotes .carousel-cell .user-name {
+    font-weight: 600;
+    margin-bottom: 0.4em;
+}
+
+.carousel-quotes .carousel-cell h6 {
+    color: var(--primary-light);
+    text-transform: uppercase;
+}
+
+.carousel-quotes .flickity-prev-next-button:before {
+    background: none;
+}
+
+.carousel-quotes .flickity-prev-next-button:after {
+    color: var(--white);
+}
+
+.carousel-quotes .flickity-page-dots {
+    margin-top: -90px;
+}
+
+.carousel-quotes .dot:after {
+    background: var(--white);
+}
+
+.carousel-quotes .dot.is-selected:after {
+    background: var(--white);
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact {
+    overflow: hidden;
+}
+
+.view-project .contact .glow-light {
+    background: radial-gradient(ellipse at center, var(--primary-dark) 0%, rgba(0,0,0,0) 50%);
+    opacity: .6;
+}
+
+/* ==========================================================================
+    Media Queries
+   ========================================================================== */
+/* Tablet - Portrait */
+@media only screen and (max-width: 1024px) {
+    .project-overview {
+        width: 100%;
+        padding: 0 var(--padding);
+    }
+
+    .cs-section,
+    .cs-media {
+        width: 90%;
+    }
+
+    .cs-aside {
+        flex-basis: 35%;
+    }
+
+}
+
+/* Mobile - Portrait */
+@media only screen and (max-width: 768px) {
+    .view-project header {
+        width: 100%;
+    }
+
+    .main-wrap {
+        overflow-x: hidden;
+    }
+
+    .home h1 {
+        font-size: 4em;
+    }
+
+    .home-grid-stick {
+        z-index: 0;
+    }
+
+    .project-grid-wrap {
+        opacity: 1;
+    }
+
+    .entrance-wrapper {
+        margin-top: -20%;
+    }
+
+    /* Sections stack: label, insight, copy */
+    .cs-section {
+        width: 100%;
+        padding: 5em var(--padding-m) 0;
+    }
+
+    .cs-section.cs-cont {
+        padding-top: 3.5em;
+    }
+
+    .cs-aside {
+        flex-basis: auto;
+    }
+
+    .cs-label {
+        padding-top: 0;
+        margin-bottom: 1.4em;
+    }
+
+    .cs-num {
+        margin-right: 1.6em;
+    }
+
+    .cs-content h3 {
+        font-size: 1.8em;
+    }
+
+    .cs-content .project-specs {
+        gap: 0;
+        margin-top: 2.5em;
+    }
+
+    .cs-content .project-specs ul {
+        margin-bottom: 2em;
+    }
+
+    .cs-media {
+        width: 100%;
+        padding: 0 var(--padding-m);
+        margin-top: 2.5em;
+    }
+
+    .cs-media.split {
+        flex-direction: column;
+        gap: 1.5em;
+    }
+
+    .cs-media.split img {
+        width: 80%;
+    }
+
+    .cs-icons {
+        width: 100%;
+    }
+
+    .cs-next {
+        padding: 6em var(--padding-m);
+    }
+
+    .cs-next-link h1 {
+        font-size: 2.6em;
+    }
+
+    .theme-light {
+        padding-bottom: 4em;
+        position: relative;
+        z-index: 0;
+    }
+
+    .theme-light .dot:after {
+        background: var(--primary-light);
+    }
+
+    .cs .project-tagline {
+        font-size: 1.6em;
+        font-weight: 400;
+    }
+
+    .project-overview {
+        width: 100vw;
+        margin: 5em auto;
+        padding: 0 1.8em;
+    }
+
+    .project-specs {
+        width: 100%;
+        margin-top: 2em;
+    }
+
+    .device-row.row {
+        flex-direction: row;
+        justify-content: space-around;
+        width: 100%;
+        padding: 0 var(--padding-m);
+        margin-top: 2.5em;
+    }
+
+    .device-row .screen-phone {
+        margin-right: 0;
+        width: 30%;
+    }
+
+    .mobile-carousel {
+        display: flex;
+    }
+
+    .project-overview:first-of-type {
+        margin-top: 0;
+    }
+
+    .project-overview.full-width.mobile-carousel {
+        margin: 0;
+        padding: 10em 0;
+        padding-bottom: 8em;
+    }
+
+    .color-themes.row {
+        flex-direction: row;
+    }
+
+    .room-color {
+        margin-right: 0.5em;
+    }
+
+    .room-theme {
+        border-radius: 8px;
+    }
+
+    .carousel-quotes {
+        display: none;
+    }
+
+    .contact {
+        height: 100vh;
+        padding-top: 6em;
+    }
+
+    .contact article {
+        height: 60vh;
+    }
+
+}

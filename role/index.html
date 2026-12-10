@@ -1,0 +1,505 @@
+<!doctype html>
+<html class="no-js">
+    <head>
+        <meta charset="utf-8">
+        <title>Virtual Tabletop · Role, Inc. · Jason Olmstead</title>
+        <meta name="description" content="Case study: designing Role's virtual tabletop, a game room for tabletop RPGs with built-in video, character sheets, dice and partner themes.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161920">
+        <meta property="og:url" content="https://jasonolmstead.com/">
+        <meta property="og:title" content="Virtual Tabletop &middot; Jason Olmstead">
+        <meta property="og:description" content="Case study: designing Role's virtual tabletop, a game room for tabletop RPGs with built-in video, character sheets, dice and partner themes.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://jasonolmstead.com/role/">
+        <meta property="og:image" content="https://jasonolmstead.com/img/og.jpg?v=3">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="https://jasonolmstead.com/favicon.ico" sizes="32x32">
+        <link rel="icon" href="https://jasonolmstead.com/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="https://jasonolmstead.com/img/icons/apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css/fonts.css">
+        <link rel="stylesheet" href="../css/normalize.css">
+        <link rel="stylesheet" href="../css/flickity.css">
+        <link rel="stylesheet" href="../css/flickity_fullscreen.css">
+        <link rel="stylesheet" href="../css/main.css?v=3">
+        <link rel="stylesheet" href="../css/project.css?v=2">
+        <link rel="stylesheet" href="../css/loco.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+        <script src="../js/flickity.pkgd.min.js"></script>
+        <script src="../js/interaction.js?v=2"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRQBL96Y8D"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-ZRQBL96Y8D');
+        </script>
+    </head>
+    <body class="view-project no-scroll">
+
+        <!-- ENTRANCE TRANSITION -->
+        <div class="slide-transition active">
+            <div class="slide-transition-bg slide-transition-entrance">
+                <div class="entrance-wrapper col">
+                    <h1>ROLE</h1>
+                    <h5>Virtual Tabletop</h5>
+                    <div class="loading-wrapper">
+                        <div class="loading-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-transition peek">
+            <div class="slide-transition-bg">
+                <div class="button-round">
+                    <div class="icon icon-arrow left"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-transition">
+            <div class="slide-transition-bg"></div>
+        </div>
+
+        <!-- LOCO SCROLL -->
+        <div class="js-scroll cs" id="js-scroll" data-scroll-container>
+
+            <section id="top" data-scroll-section></section>
+            <header class="row">
+                <a href="../" class="logomark" aria-label="Jason Olmstead, home" data-scroll-section>
+                    <img src="../img/olmstead_wordmark.png" alt="Olmstead">
+                </a>
+                <ul class="nav-mobile col menu" role="button" tabindex="0" aria-label="Open menu">
+                    <li></li>
+                    <li></li>
+                </ul>
+                <!-- Section jump menu (hidden in project.css) -->
+                <nav class="nav-menu show-submenu row">
+                    <ul>
+                        <li>
+                            <a class="open-submenu">Case Study<span class="icon icon-chevron down"></span></a>
+                        </li>
+                    </ul>
+                    <nav class="submenu">
+                        <ul class="col">
+                            <li><a href="#context" class="sections-nav" data-scroll-to>Context</a></li>
+                            <li><a href="#landscape" class="sections-nav" data-scroll-to>Competitive Landscape</a></li>
+                            <li><a href="#ia" class="sections-nav" data-scroll-to>Information Architecture</a></li>
+                            <li><a href="#rooms" class="sections-nav" data-scroll-to>Game Rooms</a></li>
+                            <li><a href="#mobile" class="sections-nav" data-scroll-to>Mobile</a></li>
+                            <li><a href="#visual" class="sections-nav" data-scroll-to>Visual System</a></li>
+                            <li><a href="#community" class="sections-nav" data-scroll-to>Community</a></li>
+                        </ul>
+                    </nav>
+                </nav>
+                <nav class="menu-wrapper">
+                    <ul class="menu-links">
+                        <li>
+                            <a href="../index.html" class="row">Home</a>
+                            <div class="menu-link-line"></div>
+                        </li>
+                        <li>
+                            <a href="../index.html#projects" class="row">Projects</a>
+                            <div class="menu-link-line"></div>
+                        </li>
+                        <li>
+                            <a href="../index.html#about" class="row">About</a>
+                            <div class="menu-link-line"></div>
+                        </li>
+                        <li>
+                            <a href="#contact" class="row" data-scroll-to>Contact</a>
+                            <div class="menu-link-line"></div>
+                        </li>
+                    </ul>
+                    <div class="social-links row">
+                        <a href="mailto:jason@jasonolmstead.com" class="button-round email-icon" aria-label="Email (copies address)">
+                            <div class="icon icon-envelope"><span class="icon-copy">jason@jasonolmstead.com</span></div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/jasonolmstead" class="button-round" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <div class="icon icon-linkedin"></div>
+                        </a>
+                        <a href="../JasonOlmsteadResume.pdf" class="button-round" target="_blank" rel="noopener" aria-label="Resume (PDF)">
+                            <div class="icon icon-pdf"></div>
+                        </a>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- CASE STUDY | Virtual Tabletop -->
+            <main class="main-wrap project-view" id="project" data-scroll-section>
+
+                <!-- OPENER -->
+                <div class="theme-dark">
+
+                    <section class="home col" id="home" data-scroll-section data-scroll-repeat>
+                        <div class="home-wrap" data-scroll data-scroll-class>
+                            <article>
+                                <h5 class="project-meta"><span class="project-meta-dim">Case Study ·</span> Role, Inc.</h5>
+                                <h1>virtual tabletop</h1>
+                                <h3 class="project-tagline">the game table, rebuilt for online play</h3>
+                                <a href="#context" class="row icon icon-arrow right" aria-label="Scroll to the case study" data-scroll-to></a>
+                            </article>
+                            <div class="home-grid-stick" data-scroll>
+                                <div class="glow-light-wrap">
+                                    <div class="glow-light"></div>
+                                </div>
+                                <div class="project-grid-wrap" data-scroll data-scroll-delay="0.8" data-scroll-speed="4" data-scroll-class data-scroll-repeat>
+                                    <img alt="" src="../img/project_grid_03.jpg" class="project-grid">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- STORY: section template is documented in project.css -->
+                <div class="theme-light">
+
+                    <!-- /01 CONTEXT -->
+                    <section class="cs-section row" id="context" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/01</span>context</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>shaping the product and the look alongside the founders</h3>
+                            <p>As Director of Design at Role, I worked closely with the startup's co-founders to develop the virtual tabletop's product strategy and design aesthetic. Designed for flexibility and customization, the tabletop gives players robust tools to configure game rooms to any style of play.</p>
+                            <p>After the tabletop launched, I led a unified design system for the dashboard, marketplace, and mobile web app. I'm the sole designer on the work shown except where noted.</p>
+
+                            <div class="project-specs row">
+                                <div class="cs-spec">
+                                    <h5>What I Did</h5>
+                                    <ul>
+                                        <li><p>Product Strategy</p></li>
+                                        <li><p>UX/UI Design</p></li>
+                                        <li><p>Prototyping</p></li>
+                                        <li><p>Design System</p></li>
+                                    </ul>
+                                </div>
+                                <div class="cs-spec">
+                                    <h5>Role</h5>
+                                    <ul>
+                                        <li><p>Director of Design</p></li>
+                                    </ul>
+                                </div>
+                                <div class="cs-spec">
+                                    <h5>Visit</h5>
+                                    <ul>
+                                        <li class="li-link">
+                                            <a href="https://app.playrole.com/games/chrome/rooms/new" target="_blank" rel="noopener">Live Site<span class="icon icon-external right"></span></a>
+                                            <div class="menu-link-line"></div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- /02 COMPETITIVE LANDSCAPE -->
+                    <section class="cs-section row" id="landscape" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/02</span>competitive landscape</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>overly complex and requiring external tools</h3>
+                            <p>With embedded video/audio and an innovative RPG game builder, Role stands out in the virtual tabletop space with a self-contained, easy-to-use interface.</p>
+                        </div>
+                    </section>
+                    <figure class="cs-media" data-scroll data-scroll-speed="1">
+                        <img alt="Competitive analysis of virtual tabletop platforms" src="../img/role/role_comp_analysis.png">
+                    </figure>
+
+                    <!-- /03 INFORMATION ARCHITECTURE -->
+                    <section class="cs-section row" id="ia" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/03</span>information architecture</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>mapping out relationships and surfacing core features</h3>
+                            <p>Since each feature has a wide range of options, it took several passes to organize flows that prioritize most-used features while identifying and unifying secondary actions.</p>
+                        </div>
+                    </section>
+                    <figure class="cs-media" data-scroll data-scroll-speed="1">
+                        <img alt="Information architecture map of the Role game room" src="../img/role/role_IA.png">
+                    </figure>
+
+                    <!-- /04 GAME ROOMS -->
+                    <section class="cs-section row" id="rooms" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/04</span>game rooms</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>an immersive canvas for role-playing and storytelling</h3>
+                            <p>Game rooms are a complete toolset for playing tabletop RPGs, combining HD video/audio, character sheets, dice rolling, and an easy-to-use asset manager.</p>
+                        </div>
+                    </section>
+
+                    <!-- Callout carousel: hover-driven, desktop only -->
+                    <article class="room-views project-overview full-width project-wrap col mobile-hide" data-scroll data-scroll-repeat>
+                        <div class="carousel carousel-main" data-flickity='{"wrapAround": true, "cellAlign": "center", "imagesLoaded": true, "fullscreen": true, "pageDots": false }'>
+                            <div class="carousel-cell">
+                                <div class="device-screen">
+                                    <img alt="Callouts describing game room features" src="../img/role/role_room_callouts_table.png" class="callout">
+                                    <div class="carousel-caption caption-room col">
+                                        <h1>Game<br>Room<span class="icon icon-chevron right"></span></h1>
+                                        <h5>Hover for details</h5>
+                                    </div>
+                                </div>
+                                <img alt="Role game room: four-player video table" src="../img/role/role_room_table.jpg">
+                            </div>
+                            <div class="carousel-cell">
+                                <div class="device-screen">
+                                    <img alt="Callouts describing character sheet features" src="../img/role/role_room_callouts_sheet.png" class="callout">
+                                    <div class="carousel-caption cap-lft col">
+                                        <h1><span class="icon icon-chevron left"></span>Character Sheets</h1>
+                                        <h5>Hover for details</h5>
+                                    </div>
+                                </div>
+                                <img alt="Role game room: character sheet and video grid" src="../img/role/role_room_sheet.jpg">
+                            </div>
+                            <div class="carousel-cell">
+                                <div class="device-screen">
+                                    <img alt="Callouts describing play panel features" src="../img/role/role_room_callouts_play.png" class="callout">
+                                    <div class="carousel-caption cap-rt col">
+                                        <h1>Play Panel<span class="icon icon-chevron right"></span></h1>
+                                        <h5>Hover for details</h5>
+                                    </div>
+                                </div>
+                                <img alt="" src="../img/role/play_panel_icons.png" class="room-layer">
+                                <img alt="Role game room: asset library" src="../img/role/role_room_library.jpg">
+                            </div>
+                            <div class="carousel-cell">
+                                <div class="device-screen">
+                                    <img alt="Callouts describing dice roller features" src="../img/role/role_room_callouts_dice.png" class="callout">
+                                    <div class="carousel-caption cap-rt col">
+                                        <h1>Dice Roller<span class="icon icon-chevron right"></span></h1>
+                                        <h5>Hover for details</h5>
+                                    </div>
+                                </div>
+                                <img alt="Role game room: dice roller" src="../img/role/role_room_dice.jpg">
+                            </div>
+                        </div>
+                        <div class="carousel carousel-nav tabs" data-flickity='{"asNavFor": ".carousel-main", "percentPosition": false, "contain": true, "prevNextButtons": false, "pageDots": false }'>
+                            <div class="carousel-cell"><div class="carousel-nav-item button button-tab">Game Room</div></div>
+                            <div class="carousel-cell"><div class="carousel-nav-item button button-tab">Character Sheets</div></div>
+                            <div class="carousel-cell"><div class="carousel-nav-item button button-tab">Play Panel</div></div>
+                            <div class="carousel-cell"><div class="carousel-nav-item button button-tab">Dice Roller</div></div>
+                        </div>
+                    </article>
+
+                    <!-- /05 MOBILE -->
+                    <section class="cs-section row" id="mobile" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/05</span>mobile</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>adding more touchpoints to the play session</h3>
+                            <p>The panel-based design made adapting the desktop interface to mobile straightforward, and let players stay connected to their game sessions from their phones.</p>
+                        </div>
+                    </section>
+                    <div class="row device-row">
+                        <img class="screen screen-phone" alt="Role mobile: character sheet" src="../img/role/role_mobile_room_sheet.jpg" data-scroll data-scroll-delay="2" data-scroll-speed="0" data-scroll-repeat>
+                        <img class="screen screen-phone" alt="Role mobile: asset library" src="../img/role/role_mobile_room_library.jpg" data-scroll data-scroll-delay="3" data-scroll-speed="1" data-scroll-repeat>
+                        <img class="screen screen-phone" alt="Role mobile: audio player" src="../img/role/role_mobile_room_audio.jpg" data-scroll data-scroll-delay="4" data-scroll-speed="2" data-scroll-repeat>
+                    </div>
+
+                    <!-- /06 VISUAL SYSTEM: main section + three .cs-cont blocks -->
+                    <section class="cs-section row" id="visual" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/06</span>visual system</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>vibrant and balanced contrast</h3>
+                            <p>Shifting the base color from dark grays to purple gave more vibrant contrast against the gradient values assigned to players, and helped balance the palette.</p>
+                        </div>
+                    </section>
+                    <figure class="cs-media split" data-scroll data-scroll-speed="1">
+                        <img alt="Role color palette, dark gray to purple" src="../img/role/role_colors.png">
+                        <img alt="Player gradient colors" src="../img/role/player_gradients.png">
+                    </figure>
+
+                    <section class="cs-section cs-cont row" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label cs-sublabel"><span class="cs-num">/06a</span>partner themes</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>brand support and robust flexibility</h3>
+                            <p>Custom themes for publishing partners, plus color palette tools that let hosts make their rooms their own.</p>
+                        </div>
+                    </section>
+                    <figure class="cs-media cs-themes" data-scroll data-scroll-speed="1">
+                        <p class="cs-caption">Chrome theme</p>
+                        <div class="color-themes row">
+                            <div class="room-color"><img alt="Chrome theme color palette" src="../img/role/role_color_chrome.png"></div>
+                            <div class="room-theme"><img alt="Role game room: character sheet and video grid" src="../img/role/role_room_sheet.jpg"></div>
+                        </div>
+                        <p class="cs-caption">Dune theme</p>
+                        <div class="color-themes row">
+                            <div class="room-color"><img alt="Dune theme color palette" src="../img/role/role_color_dune.png"></div>
+                            <div class="room-theme"><img alt="Role game room with Dune partner theme" src="../img/role/role_room_dune.jpg"></div>
+                        </div>
+                        <p class="cs-caption">Fallout theme</p>
+                        <div class="color-themes row">
+                            <div class="room-color"><img alt="Fallout theme color palette" src="../img/role/role_color_fallout.png"></div>
+                            <div class="room-theme"><img alt="Role game room with Fallout partner theme" src="../img/role/role_room_fallout.jpg"></div>
+                        </div>
+                    </figure>
+
+                    <section class="cs-section cs-cont row" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label cs-sublabel"><span class="cs-num">/06b</span>typography</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>one part playful, one part utility</h3>
+                            <p>Co-founder Elle Dwight chose great typefaces for Role's brand: the playful BC Alphapipe and the clean readability of Europa.</p>
+                        </div>
+                    </section>
+                    <figure class="cs-media split" data-scroll data-scroll-speed="1">
+                        <img alt="BC Alphapipe typeface specimen" src="../img/role/role_alphapipe.png">
+                        <img alt="Europa typeface specimen" src="../img/role/role_europa.png">
+                    </figure>
+
+                    <section class="cs-section cs-cont row" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label cs-sublabel"><span class="cs-num">/06c</span>icons</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>simple, recognizable and consistent</h3>
+                            <p>Over 50 icons built for simplicity and instant recognition keep the platform consistent.</p>
+                        </div>
+                    </section>
+                    <figure class="cs-media cs-icons" data-scroll data-scroll-speed="1">
+                        <img alt="Set of Role interface icons" src="../img/role/role_icons.png">
+                    </figure>
+
+                    <!-- /07 COMMUNITY (hidden on mobile with the quotes) -->
+                    <section class="cs-section row cs-last mobile-hide" id="community" data-scroll>
+                        <div class="cs-aside">
+                            <h5 class="cs-label"><span class="cs-num">/07</span>community</h5>
+                        </div>
+                        <div class="cs-content">
+                            <h3>what players were saying</h3>
+                        </div>
+                    </section>
+
+                    <!-- PREVIEWS -->
+                    <div id="project-preview">
+
+                        <!-- Desktop: two rows scrolling in opposite directions -->
+                        <section class="project-scroll mobile-hide col" data-scroll>
+                            <div data-scroll>
+                                <div class="scroll-h row" data-scroll data-scroll-direction="horizontal" data-scroll-speed="-7" data-scroll-repeat>
+                                    <img alt="Role game room: shared map" src="../img/role/role_room_map.jpg" class="img-scroll">
+                                    <img alt="Role mobile: audio player" src="../img/role/role_mobile_room_audio.jpg" class="img-scroll">
+                                    <img alt="Role game room: asset library" src="../img/role/role_room_library.jpg" class="img-scroll">
+                                    <img alt="Role game room: character sheet and video grid" src="../img/role/role_room_sheet.jpg" class="img-scroll">
+                                </div>
+                                <div class="scroll-h row" data-scroll data-scroll-direction="horizontal" data-scroll-speed="4" data-scroll-repeat>
+                                    <img alt="Role game room with Fallout partner theme" src="../img/role/role_room_fallout.jpg" class="img-scroll">
+                                    <img alt="Role mobile: Fallout-themed dice roller" src="../img/role/role_mobile_fallout_dice.jpg" class="img-scroll">
+                                    <img alt="Role game room: scene art" src="../img/role/role_room_art.jpg" class="img-scroll">
+                                    <img alt="Role mobile: Dune-themed library" src="../img/role/role_mobile_dune_library.jpg" class="img-scroll">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Mobile: swipeable carousel -->
+                        <article class="mobile-carousel project-overview full-width project-wrap col desktop-hide" data-scroll data-scroll-repeat>
+                            <div class="carousel" data-flickity='{"wrapAround": true, "cellAlign": "center", "imagesLoaded": true }'>
+                                <div class="carousel-cell"><img alt="Role game room: character sheet and video grid" src="../img/role/role_room_sheet.jpg"></div>
+                                <div class="carousel-cell"><img alt="Role game room: shared map" src="../img/role/role_room_map.jpg"></div>
+                                <div class="carousel-cell"><img alt="Role game room: asset library" src="../img/role/role_room_library.jpg"></div>
+                                <div class="carousel-cell"><img alt="Role game room: dice roller" src="../img/role/role_room_dice.jpg"></div>
+                                <div class="carousel-cell"><img alt="Role game room with Dune partner theme" src="../img/role/role_room_dune.jpg"></div>
+                                <div class="carousel-cell"><img alt="Role game room with Fallout partner theme" src="../img/role/role_room_fallout.jpg"></div>
+                                <div class="carousel-cell"><img alt="Role game room: scene art" src="../img/role/role_room_art.jpg"></div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                </div>
+
+                <!-- USER FEEDBACK -->
+                <article class="project-full theme-dark" data-scroll data-scroll-repeat>
+                    <div class="flickity-carousel carousel-quotes">
+                        <div class="carousel" data-flickity='{ "wrapAround": true, "cellAlign": "left", "imagesLoaded": true }'>
+                            <div class="carousel-cell">
+                                <article>
+                                    <p class="pullquote">Things I love about @roleapp:<br>
+                                    - UI is Clean/Easy to Read<br>
+                                    - Love the Camera and Mic is right there without needing a 3rd Party Program<br>
+                                    - Making Character Sheets is Simple</p>
+                                    <p class="user-name">@CroxMarcus</p>
+                                    <h6>Twitter Community</h6>
+                                </article>
+                            </div>
+                            <div class="carousel-cell">
+                                <article>
+                                    <p class="pullquote">The @roleapp is a complete game changer. Utterly beautiful... it has everything we need.<br>
+                                    1. Stability<br>
+                                    2. Ease of Use<br>
+                                    3. Customization for any scenario.</p>
+                                    <p class="user-name">@Antifreke</p>
+                                    <h6>Twitter Community</h6>
+                                </article>
+                            </div>
+                            <div class="carousel-cell">
+                                <article>
+                                    <p class="pullquote">This platform is truly incredible. Switching fully from Skype/Roll20 to Role. Audio and video are awesome. Great great quality. Loving it so far. Been looking for a platform that lets me create my own sheets for years now.</p>
+                                    <p class="user-name">@Gabe</p>
+                                    <h6>Discord Community</h6>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEXT CASE STUDY: points at the homepage projects for now -->
+                <section class="cs-next col theme-dark" data-scroll>
+                    <h5 class="project-meta"><span class="project-meta-dim">Up Next</span> · Personal</h5>
+                    <a href="../#projects" class="cs-next-link">
+                        <h1>music discovery<span class="icon icon-arrow right"></span></h1>
+                        <p class="project-tagline">follow the connections behind every song</p>
+                    </a>
+                </section>
+
+                <!-- CONTACT -->
+                <section class="contact col theme-dark" id="contact" data-scroll data-scroll-repeat data-scroll-speed=".5">
+                    <article class="col" data-scroll>
+                        <h1>let's work together</h1>
+                        <p class="subhead"><strong>I'm always interested to hear about new creative projects and collaborations.</strong> Contact me for full-time work, freelance projects, or just to say hello.</p>
+                        <a href="mailto:jason@jasonolmstead.com" class="email-button button button-large col">
+                            <div class="button-text email-copy"><span class="icon icon-envelope"></span>jason@jasonolmstead.com</div>
+                            <div class="button-text">Copy Email</div>
+                            <div class="button-text">Email Copied</div>
+                        </a>
+                    </article>
+                    <footer class="row" data-scroll data-scroll-class>
+                        <div class="copyright"><span>© 2026 Jason Olmstead</span><span class="bullet"></span><span class="copyright-title">Experience Designer & Creative Strategist</span></div>
+                        <div class="social-links row">
+                            <a href="mailto:jason@jasonolmstead.com" class="button-round email-footer" aria-label="Email (copies address)">
+                                <div class="icon icon-envelope"><span class="footer-copy">jason@jasonolmstead.com</span></div>
+                            </a>
+                            <a href="https://www.linkedin.com/in/jasonolmstead" class="button-round" target="_blank" rel="noopener" aria-label="LinkedIn">
+                                <div class="icon icon-linkedin"></div>
+                            </a>
+                            <a href="../JasonOlmsteadResume.pdf" class="button-round" target="_blank" rel="noopener" aria-label="Resume (PDF)">
+                                <div class="icon icon-pdf"></div>
+                            </a>
+                            <a href="#top" class="button-round button-top" aria-label="Back to top" data-scroll-to>
+                                <div class="icon-arrow right up"></div>
+                            </a>
+                        </div>
+                    </footer>
+                </section>
+            </main>
+        </div>
+
+        <script src="../js/loco.js"></script>
+    </body>
+</html>
