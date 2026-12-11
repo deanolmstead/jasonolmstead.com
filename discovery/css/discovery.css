@@ -76,7 +76,7 @@ body::before {
 
 #search {
   width: 100%;
-  padding: 10px 16px;
+  padding: 10px 16px 10px 48px;
   font: inherit;
   font-size: 15px;
   color: var(--white);
@@ -94,16 +94,27 @@ body::before {
 /* search button, sits inside the right end of the field */
 .search-field { position: relative; }
 .search-go {
-  position: absolute; right: 4px; top: 50%;
-  display: grid; place-items: center;
-  width: 36px; height: 36px;
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 0 0 4px;
   border-radius: 50%;
   color: var(--white-50);
   transform: translateY(-50%);
+  background: rgba(255, 255, 255, .2);
 }
 .search-go svg {
-  width: 18px; height: 18px;
-  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.4;
+  stroke-linecap: round; 
+  margin: -2px 0 0 -2px;
 }
 .search-go:hover, .search-go:focus-visible { color: var(--white); background: rgba(255, 255, 255, .1); }
 

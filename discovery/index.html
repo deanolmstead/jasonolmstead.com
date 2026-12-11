@@ -16,20 +16,34 @@
 
   #app          data-view    discovery | artist
   #discovery    data-stage   search | typing | inner | rings | ring | connection
+                data-seed    "" | artist id    (who's in the center, e.g. new-order)
                 data-ring    "" | 1 | 2 | 3     (focused ring)
   .node, .link  .is-on       (the selected connection)
+
+  TEXT FILLS (JS writes the seed artist's name into these, anywhere on the page)
+  .seed-name         New Order
+  .seed-possessive   New Order’s / The Smiths’
 -->
 
 <body>
 <main id="app" data-view="discovery">
 
   <!-- DISCOVERY -->
-  <section id="discovery" data-stage="search" data-ring="">
+  <section id="discovery" data-stage="search" data-ring="" data-seed="">
 
     <header class="top">
-      <h1>Discovery</h1>
+      <h2>Music Discovery</h2>
       <div class="search">
-        <input id="search" type="search" placeholder="Search an artist" autocomplete="off" spellcheck="false">
+        <h1>
+          <span class="title-empty">Find connections</span>
+          <span class="title-seeded"><span class="seed-possessive"></span> Connections</span>
+        </h1>
+        <div class="search-field">
+          <input id="search" type="search" placeholder="Search an artist" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button class="search-go" id="search-go" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          </button>
+        </div>
         <ul id="suggestions"></ul>
       </div>
     </header>
@@ -45,9 +59,9 @@
     </div>
 
     <!-- One hint per stage; CSS shows the one matching data-stage -->
-    <p class="hint" data-for="search">Start with an artist you love.</p>
-    <p class="hint" data-for="inner">Tap the center to open the rings.</p>
-    <p class="hint" data-for="rings">Tap a ring to see how it connects.</p>
+    <p class="hint" data-for="search">Start with an artist you want to explore.</p>
+    <p class="hint" data-for="inner">Tap the center to open connection rings.</p>
+    <p class="hint" data-for="rings">Tap a ring to see artist connections.</p>
     <p class="hint" data-for="ring" id="ring-label"></p>
 
     <article id="card"></article>
