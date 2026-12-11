@@ -34,6 +34,7 @@ $(function () {
 /* ---------- state ---------- */
 
 function setStage(stage, ring) {
+  if (stage !== "connection") $(".node, .link").removeClass("is-on");   // clear any selected connection
   $("#discovery").attr({ "data-stage": stage, "data-ring": ring || "" });
 }
 
@@ -50,10 +51,11 @@ function bindEvents() {
     setStage("typing");
   });
 
-  // enter picks the first suggestion
+  // enter or the search button picks the best match
   $("#search").on("keydown", function (e) {
-    if (e.key === "Enter") $("#suggestions .suggestion").first().trigger("click");
+    if (e.key === "Enter") submitSearch();
   });
+  $("#search-go").on("click", submitSearch);
 
   // 2. picking a suggestion seeds the orbit
   $("#suggestions").on("click", ".suggestion", function () {
@@ -117,7 +119,18 @@ function renderSuggestions(q) {
            '</button></li>';
   }).join("");
 
-  $("#suggestions").html(html || '<li class="suggestion"><small>No artists yet for "' + q + '"</small></li>');
+  $("#suggestions").html(html || '<li class="suggestion is-empty"><small>No artists yet for "' + q + '"</small></li>');
+}
+
+// best match for whatever's typed; empty field just puts the cursor in it
+function submitSearch() {
+  var q = $("#search").val().trim();
+  if (!q) return $("#search").trigger("focus");
+
+  renderSuggestions(q);
+  var first = $("#suggestions .suggestion[data-id]").first();
+  if (first.length) pickArtist(first.data("id"));
+  else setStage("typing");          // nothing found: keep the "No artists" message showing
 }
 
 function startsWith(n, q) {
@@ -129,9 +142,16 @@ function startsWith(n, q) {
 /* ---------- 2. seed the orbit ---------- */
 
 function pickArtist(id) {
+  var name = NW.byId[id].name;
   NW.seed = id;
   NW.rings = buildRings(id);
-  $("#search").val(NW.byId[id].name).blur();
+  $("#search").val(name).blur();
+
+  // let the page know who's in the center: data-seed for CSS, text for any .seed-name / .seed-possessive
+  $("#discovery").attr("data-seed", id);
+  $(".seed-name").text(name);
+  $(".seed-possessive").text(name + (/s$/i.test(name) ? "\u2019" : "\u2019s"));   // New Order's / The Smiths'
+
   renderOrbit();
   setStage("inner");
 }
@@ -142,7 +162,10 @@ function pickArtist(id) {
 function focusRing(ring) {
   var label = NW.graph.rings[ring].label;
   var count = NW.rings[ring].length;
-  $("#ring-label").html("<b>" + label + "</b> · " + count + " connection" + (count === 1 ? "" : "s"));
+  $("#ring-label").html(
+  '<b class="ring-label-name">' + label + '</b>' +
+  '<span class="ring-label-count">' + count + ' connection' + (count === 1 ? '' : 's') + '</span>'
+);
   $(".node, .link").removeClass("is-on");
   setStage("ring", ring);
 }
@@ -166,8 +189,13 @@ function showConnection(id) {
   var canOpen = node.type === "artist";
 
   $("#card").html(
+    '<div class="card-head">' + avatar(node) +
+    '<div class="card-head-text">' +
     '<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +
     '<h2 class="card-title">' + node.name + '</h2>' +
+    (entry.via.length ? '<p class="card-via">' + viaNames(entry.via) + '</p>' : '') +
+  '</div>' +
+'</div>' +
     '<ol class="card-path">' + path + '</ol>' +
     '<p class="card-why">' + entry.why + '</p>' +
     '<div class="card-actions">' +

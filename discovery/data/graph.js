@@ -42,13 +42,13 @@ window.NW_GRAPH = {
       "featuredAlbum": "loveless", "colorFrom": "loveless",
       "photo": "img/artists/my_bloody_valentine.jpg" },
 
-    { "id": "revenge",          "type": "artist", "status": "stub", "name": "Revenge",          "kind": "group", "active": [1989, 1993] },
-    { "id": "the-other-two",    "type": "artist", "status": "stub", "name": "The Other Two",    "kind": "group", "active": [1990, 1999] },
-    { "id": "bad-lieutenant",   "type": "artist", "status": "stub", "name": "Bad Lieutenant",   "kind": "group", "active": [2008, 2010] },
-    { "id": "pet-shop-boys",    "type": "artist", "status": "stub", "name": "Pet Shop Boys",    "kind": "group", "active": [1981, null] },
-    { "id": "happy-mondays",    "type": "artist", "status": "stub", "name": "Happy Mondays",    "kind": "group", "active": [1980, null] },
-    { "id": "the-durutti-column","type": "artist","status": "stub", "name": "The Durutti Column","kind": "group", "active": [1978, null] },
-    { "id": "a-certain-ratio",  "type": "artist", "status": "stub", "name": "A Certain Ratio",  "kind": "group", "active": [1977, null] },
+    { "id": "revenge",            "type": "artist", "status": "stub", "name": "Revenge",            "kind": "group", "active": [1989, 1993], "photo": "img/artists/revenge.jpg" },
+    { "id": "the-other-two",      "type": "artist", "status": "stub", "name": "The Other Two",      "kind": "group", "active": [1990, 1999], "photo": "img/artists/the_other_two.jpg" },
+    { "id": "bad-lieutenant",     "type": "artist", "status": "stub", "name": "Bad Lieutenant",     "kind": "group", "active": [2008, 2010], "photo": "img/artists/bad_lieutenant.jpg" },
+    { "id": "pet-shop-boys",      "type": "artist", "status": "stub", "name": "Pet Shop Boys",      "kind": "group", "active": [1981, null], "photo": "img/artists/pet_shop_boys.jpg" },
+    { "id": "happy-mondays",      "type": "artist", "status": "stub", "name": "Happy Mondays",      "kind": "group", "active": [1980, null], "photo": "img/artists/happy_mondays.jpg" },
+    { "id": "the-durutti-column", "type": "artist", "status": "stub", "name": "The Durutti Column", "kind": "group", "active": [1978, null], "photo": "img/artists/the_durutti_column.jpg" },
+    { "id": "a-certain-ratio",    "type": "artist", "status": "stub", "name": "A Certain Ratio",    "kind": "group", "active": [1977, null], "photo": "img/artists/a_certain_ratio.jpg" },
 
     { "id": "bernard-sumner",   "type": "person", "name": "Bernard Sumner" },
     { "id": "peter-hook",       "type": "person", "name": "Peter Hook" },
@@ -62,11 +62,11 @@ window.NW_GRAPH = {
     { "id": "martin-hannett",   "type": "person", "name": "Martin Hannett", "role": "producer" },
     { "id": "tony-wilson",      "type": "person", "name": "Tony Wilson", "role": "label founder" },
 
-    { "id": "factory-records",  "type": "label", "status": "stub", "name": "Factory Records",  "origin": "Manchester, England", "active": [1978, 1992] },
-    { "id": "rough-trade",      "type": "label", "status": "stub", "name": "Rough Trade",      "origin": "London, England",     "active": [1978, null] },
-    { "id": "creation-records", "type": "label", "status": "stub", "name": "Creation Records", "origin": "London, England",     "active": [1983, 1999] },
+    { "id": "factory-records",  "type": "label", "status": "stub", "name": "Factory Records",  "origin": "Manchester, England", "active": [1978, 1992], "photo": "img/labels/factory_records.jpg" },
+    { "id": "rough-trade",      "type": "label", "status": "stub", "name": "Rough Trade",      "origin": "London, England",     "active": [1978, null], "photo": "img/labels/rough_trade.jpg" },
+    { "id": "creation-records", "type": "label", "status": "stub", "name": "Creation Records", "origin": "London, England",     "active": [1983, 1999], "photo": "img/labels/creation_records.jpg" },
 
-    { "id": "the-hacienda",     "type": "place", "status": "stub", "name": "The Haçienda", "origin": "Manchester, England", "active": [1982, 1997] },
+    { "id": "the-hacienda",     "type": "place", "status": "stub", "name": "The Haçienda", "origin": "Manchester, England", "active": [1982, 1997], "photo": "img/places/the_hacienda.jpg" },
 
     { "id": "power-corruption-lies", "type": "album", "status": "full",
       "name": "Power, Corruption & Lies", "artist": "new-order", "year": 1983,
