@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Discovery · New Worlds</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+  <link rel="stylesheet" href="css/discovery.css">
+</head>
+
+<!--
+  STATE HOOKS (set in js/discovery.js, styled in css/discovery.css)
+
+  #app          data-view    discovery | artist
+  #discovery    data-stage   search | typing | inner | rings | ring | connection
+                data-ring    "" | 1 | 2 | 3     (focused ring)
+  .node, .link  .is-on       (the selected connection)
+-->
+
+<body>
+<main id="app" data-view="discovery">
+
+  <!-- DISCOVERY -->
+  <section id="discovery" data-stage="search" data-ring="">
+
+    <header class="top">
+      <h1>Discovery</h1>
+      <div class="search">
+        <input id="search" type="search" placeholder="Search an artist" autocomplete="off" spellcheck="false">
+        <ul id="suggestions"></ul>
+      </div>
+    </header>
+
+    <!-- Rings stack largest first, so each ring's tap area is the band around its line -->
+    <div class="orbit">
+      <button class="ring" data-ring="3"></button>
+      <button class="ring" data-ring="2"></button>
+      <button class="ring" data-ring="1"></button>
+      <div id="links"></div>
+      <div id="nodes"></div>
+      <button class="center" id="center"></button>
+    </div>
+
+    <!-- One hint per stage; CSS shows the one matching data-stage -->
+    <p class="hint" data-for="search">Start with an artist you love.</p>
+    <p class="hint" data-for="inner">Tap the center to open the rings.</p>
+    <p class="hint" data-for="rings">Tap a ring to see how it connects.</p>
+    <p class="hint" data-for="ring" id="ring-label"></p>
+
+    <article id="card"></article>
+  </section>
+
+  <!-- ARTIST PAGE -->
+  <section id="artist"></section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="data/graph.js"></script>
+<script src="js/discovery.js"></script>
+</body>
+</html>

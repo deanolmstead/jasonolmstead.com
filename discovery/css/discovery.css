@@ -1,0 +1,302 @@
+/* ==========================================================
+   New Worlds / Discovery
+   States live on #discovery[data-stage] and [data-ring].
+   See the comment block at the top of discovery.html.
+   ========================================================== */
+
+:root {
+  --bg: #0b0d17;
+  --ink: #eef0ff;
+  --ink-dim: rgba(238, 240, 255, .55);
+  --line: rgba(238, 240, 255, .14);
+  --panel: #161a2b;
+  --brand-a: #4f7cff;
+  --brand-b: #9b6bff;
+  --brand: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* orbit geometry */
+  --size: min(92vw, 400px);
+  --r1: calc(var(--size) * .26);
+  --r2: calc(var(--size) * .37);
+  --r3: calc(var(--size) * .47);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+body {
+  min-height: 100dvh;
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 45%, #1d1942 0, var(--bg) 70%) fixed;
+  overflow-x: hidden;
+}
+
+/* views */
+#artist { display: none; }
+[data-view="artist"] #discovery { display: none; }
+[data-view="artist"] #artist { display: block; }
+
+
+/* ---------- top + search ---------- */
+
+.top { padding: calc(24px + env(safe-area-inset-top)) 20px 8px; }
+.top h1 { font-size: 28px; font-weight: 600; margin-bottom: 14px; }
+
+.search { position: relative; z-index: 20; }
+
+#search {
+  width: 100%;
+  padding: 14px 18px;
+  font: inherit; font-size: 17px; color: var(--ink);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+}
+#search:focus { border-color: var(--brand-a); }
+
+#suggestions {
+  display: none;
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+[data-stage="typing"] #suggestions { display: block; }
+
+.suggestion { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; text-align: left; }
+.suggestion + .suggestion { border-top: 1px solid var(--line); }
+.suggestion small { display: block; color: var(--ink-dim); font-size: 13px; }
+.suggestion mark { background: none; color: var(--brand-a); }
+
+
+/* ---------- avatar (shared by nodes, center, suggestions, artist page) ----------
+   Initials sit underneath; a photo, when it exists, covers them. */
+
+.avatar {
+  position: relative;
+  display: grid; place-items: center;
+  width: var(--dot, 40px); height: var(--dot, 40px);
+  flex: none;
+  border-radius: 50%;
+  background: #262b44;
+  font-weight: 600; font-size: calc(var(--dot, 40px) * .34);
+  overflow: hidden;
+}
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ---------- orbit ---------- */
+
+.orbit {
+  position: relative;
+  width: var(--size); height: var(--size);
+  margin: 12px auto 0;
+}
+
+/* Rings: the button is the tap band, ::after is the visible line */
+.ring {
+  position: absolute; left: 50%; top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.ring[data-ring="1"] { --r: var(--r1); width: calc(var(--r1) + var(--r2)); height: calc(var(--r1) + var(--r2)); }
+.ring[data-ring="2"] { --r: var(--r2); width: calc(var(--r2) + var(--r3)); height: calc(var(--r2) + var(--r3)); }
+.ring[data-ring="3"] { --r: var(--r3); width: calc(var(--r3) * 2 + 40px); height: calc(var(--r3) * 2 + 40px); }
+
+.ring::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.85);
+  opacity: .35;
+  transition: opacity .5s var(--ease), transform .6s var(--ease), border-color .3s;
+}
+
+/* ring visibility by stage */
+[data-stage="inner"] .ring[data-ring="1"]::after,
+:is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .ring::after {
+  opacity: 1; transform: translate(-50%, -50%) scale(1);
+}
+[data-stage="inner"] .ring[data-ring="2"]::after,
+[data-stage="inner"] .ring[data-ring="3"]::after { opacity: 0; }
+
+/* rings are tappable once an artist is seeded */
+:is([data-stage="inner"], [data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .ring { pointer-events: auto; }
+
+/* focused ring */
+[data-ring="1"] .ring[data-ring="1"]::after,
+[data-ring="2"] .ring[data-ring="2"]::after,
+[data-ring="3"] .ring[data-ring="3"]::after { border: 2px solid var(--brand-a); }
+
+
+/* center (the seed artist) */
+.center {
+  --dot: 92px;
+  position: absolute; left: 50%; top: 50%; z-index: 5;
+  transform: translate(-50%, -50%) scale(.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .5s var(--ease), opacity .4s;
+}
+.center .avatar { background: var(--brand); box-shadow: 0 0 40px rgba(123, 107, 255, .45); }
+#discovery:not([data-stage="search"]):not([data-stage="typing"]) .center {
+  opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto;
+}
+
+/* pulse to say "tap me" */
+[data-stage="inner"] .center .avatar { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 10px rgba(123, 107, 255, .18), 0 0 40px rgba(123, 107, 255, .45); }
+}
+
+
+/* nodes: a zero-size anchor rotated out to its ring, then turned upright again */
+#nodes, #links { position: absolute; inset: 0; pointer-events: none; }
+
+.node {
+  position: absolute; left: 50%; top: 50%; z-index: 4;
+  width: 0; height: 0;
+  transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(var(--angle) * -1));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s calc(var(--i) * 60ms);
+}
+.node[data-ring="1"], .link[data-ring="1"] { --radius: var(--r1); --dot: 48px; }
+.node[data-ring="2"], .link[data-ring="2"] { --radius: var(--r2); --dot: 40px; }
+.node[data-ring="3"], .link[data-ring="3"] { --radius: var(--r3); --dot: 36px; }
+
+.node .avatar {
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, -50%) scale(.4);
+  border: 1px solid var(--line);
+  transition: transform .5s var(--ease) calc(var(--i) * 60ms), opacity .3s;
+}
+.node[data-type="label"] .avatar,
+.node[data-type="place"] .avatar { border-radius: 12px; }
+
+.node-name {
+  position: absolute; left: 0; top: calc(var(--dot) / 2 + 4px);
+  transform: translateX(-50%);
+  white-space: nowrap; font-size: 11px;
+  opacity: 0; transition: opacity .3s;
+}
+
+/* node visibility by stage */
+[data-stage="inner"] .node[data-ring="1"],
+:is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .node {
+  opacity: 1; pointer-events: auto;
+}
+[data-stage="inner"] .node[data-ring="1"] .avatar,
+:is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .node .avatar {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* names: ring 1 while it's alone, then only the focused ring */
+[data-stage="inner"] .node[data-ring="1"] .node-name,
+[data-ring="1"] .node[data-ring="1"] .node-name,
+[data-ring="2"] .node[data-ring="2"] .node-name,
+[data-ring="3"] .node[data-ring="3"] .node-name { opacity: 1; }
+
+/* dim the other rings when one is focused */
+[data-ring="1"] .node:not([data-ring="1"]) .avatar,
+[data-ring="2"] .node:not([data-ring="2"]) .avatar,
+[data-ring="3"] .node:not([data-ring="3"]) .avatar { opacity: .25; }
+
+/* connection: only the selected node stays bright */
+[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .15; }
+[data-stage="connection"] .node:not(.is-on) .node-name { opacity: 0; }
+.node.is-on .avatar { border: 2px solid var(--brand-a); box-shadow: 0 0 24px rgba(79, 124, 255, .6); }
+.node.is-on .node-name { opacity: 1; font-weight: 600; }
+
+
+/* links: a line from the center out to the node */
+.link {
+  position: absolute; left: 50%; top: 50%; z-index: 3;
+  width: var(--radius); height: 0;
+  transform: rotate(var(--angle));
+  transform-origin: 0 0;
+}
+.link-line {
+  position: absolute; left: 0; top: -1px;
+  width: 100%; height: 2px;
+  background: var(--brand);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.link.is-on .link-line { transform: scaleX(1); }
+
+
+/* ---------- hints ---------- */
+
+.hint { display: none; margin-top: 22px; text-align: center; color: var(--ink-dim); font-size: 15px; }
+[data-stage="search"] .hint[data-for="search"],
+[data-stage="inner"]  .hint[data-for="inner"],
+[data-stage="rings"]  .hint[data-for="rings"],
+[data-stage="ring"]   .hint[data-for="ring"] { display: block; }
+#ring-label b { color: var(--ink); font-weight: 600; }
+
+
+/* ---------- connection card ---------- */
+
+#card {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin: 0 auto;
+  padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-radius: 24px 24px 0 0;
+  transform: translateY(110%);
+  transition: transform .45s var(--ease);
+}
+[data-stage="connection"] #card { transform: none; }
+
+.card-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
+.card-title { font-size: 24px; font-weight: 600; margin: 4px 0 12px; }
+.card-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; font-size: 14px; }
+.card-path li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
+.card-path li.is-via { border: 1px solid var(--brand-a); }
+.card-path li + li { position: relative; margin-left: 16px; }
+.card-path li + li::before { content: "→"; position: absolute; left: -17px; color: var(--ink-dim); }
+.card-why { margin: 14px 0 18px; font-size: 16px; color: var(--ink-dim); }
+.card-actions { display: flex; gap: 10px; }
+
+
+/* ---------- buttons ---------- */
+
+.btn { flex: 1; padding: 13px 16px; border-radius: 999px; font-weight: 600; background: rgba(255, 255, 255, .08); }
+.btn-primary { background: var(--brand); }
+
+
+/* ---------- artist page ----------
+   --hero and --ground come from the featured album's palette */
+
+.artist-hero {
+  padding: 20px 20px 28px;
+  background: linear-gradient(180deg, var(--hero, #3a3f52), var(--ground, var(--bg)));
+  text-align: center;
+}
+.artist-back { display: block; margin-bottom: 18px; font-size: 15px; color: var(--ink-dim); text-align: left; }
+.artist-hero .avatar { --dot: 120px; margin: 0 auto 14px; }
+.artist-hero h1 { font-size: 30px; font-weight: 600; }
+.artist-meta { color: var(--ink-dim); margin-top: 4px; }
+.artist-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+.artist-body { padding: 24px 20px 60px; }
+.artist-body h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 12px; }
+.album { display: flex; gap: 14px; align-items: center; }
+.album-art {
+  width: 96px; height: 96px; flex: none;
+  border-radius: 8px; overflow: hidden;
+  background: linear-gradient(135deg, var(--hero, #3a3f52), var(--accent, #262b44));
+}
+.album-art img { width: 100%; height: 100%; object-fit: cover; }
+.album small { display: block; color: var(--ink-dim); }
+.stub-note { margin-top: 24px; color: var(--ink-dim); font-size: 14px; }

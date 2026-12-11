@@ -1,0 +1,366 @@
+/* ==========================================================
+   New Worlds / Discovery
+   Flow: search > suggestions > inner ring > open rings
+         > focus a ring > reveal a connection > artist page
+
+   All visual states are attributes on #discovery and #app.
+   This file only sets them and renders markup from data/graph.json.
+   ========================================================== */
+
+var NW = {
+  graph: null,    // data/graph.json
+  byId: {},       // node lookup
+  seed: null,     // id of the artist in the center
+  rings: null     // { 1: [...], 2: [...], 3: [...] } built from the graph
+};
+
+// where each ring's nodes start on the circle, in degrees (offset so rings don't line up)
+var RING_START = { 1: -90, 2: -54, 3: -20 };
+
+
+/* ---------- boot ---------- */
+
+$(function () {
+  NW.graph = window.NW_GRAPH;   // from data/graph.js
+  $.each(NW.graph.nodes, function (i, n) { NW.byId[n.id] = n; });
+  bindEvents();
+
+  // deep link: discovery.html?artist=new-order
+  var start = new URLSearchParams(location.search).get("artist");
+  if (start && NW.byId[start]) pickArtist(start);
+});
+
+
+/* ---------- state ---------- */
+
+function setStage(stage, ring) {
+  $("#discovery").attr({ "data-stage": stage, "data-ring": ring || "" });
+}
+
+
+/* ---------- events ---------- */
+
+function bindEvents() {
+
+  // 1. typing shows suggestions
+  $("#search").on("input", function () {
+    var q = $(this).val().trim();
+    if (!q) return setStage(NW.seed ? "inner" : "search");
+    renderSuggestions(q);
+    setStage("typing");
+  });
+
+  // enter picks the first suggestion
+  $("#search").on("keydown", function (e) {
+    if (e.key === "Enter") $("#suggestions .suggestion").first().trigger("click");
+  });
+
+  // 2. picking a suggestion seeds the orbit
+  $("#suggestions").on("click", ".suggestion", function () {
+    pickArtist($(this).data("id"));
+  });
+
+  // 3. center: opens the rings, or steps back out of a focused ring
+  $("#center").on("click", function () {
+    setStage("rings");
+  });
+
+  // 4. tap a ring band to focus it (first tap anywhere opens the rings)
+  $(".ring").on("click", function () {
+    if ($("#discovery").attr("data-stage") === "inner") return setStage("rings");
+    focusRing($(this).data("ring"));
+  });
+
+  // 5. tap a node to reveal the connection
+  $("#nodes").on("click", ".node", function () {
+    showConnection($(this).data("id"));
+  });
+
+  // card buttons
+  $("#card").on("click", "[data-action='back']", function () {
+    focusRing($("#discovery").attr("data-ring"));
+  });
+  $("#card").on("click", "[data-action='artist']", function () {
+    showArtist($(this).data("id"));
+  });
+
+  // artist page buttons
+  $("#artist").on("click", "[data-action='back']", function () {
+    $("#app").attr("data-view", "discovery");
+  });
+  $("#artist").on("click", "[data-action='discovery']", function () {
+    $("#app").attr("data-view", "discovery");
+    pickArtist($(this).data("id"));
+  });
+}
+
+
+/* ---------- 1. search ---------- */
+
+function renderSuggestions(q) {
+  var query = q.toLowerCase();
+
+  var matches = $.grep(NW.graph.nodes, function (n) {
+    return n.type === "artist" && n.name.toLowerCase().indexOf(query) > -1;
+  });
+
+  // names that start with the query (ignoring "The") come first
+  matches.sort(function (a, b) {
+    return startsWith(a, query) - startsWith(b, query) || a.name.localeCompare(b.name);
+  });
+
+  var html = $.map(matches.slice(0, 6), function (n) {
+    var name = n.name.replace(new RegExp("(" + escapeRegExp(q) + ")", "i"), "<mark>$1</mark>");
+    return '<li><button class="suggestion" data-id="' + n.id + '">' +
+             avatar(n) +
+             '<span>' + name + '<small>' + meta(n) + '</small></span>' +
+           '</button></li>';
+  }).join("");
+
+  $("#suggestions").html(html || '<li class="suggestion"><small>No artists yet for "' + q + '"</small></li>');
+}
+
+function startsWith(n, q) {
+  var name = n.name.toLowerCase().replace(/^the /, "");
+  return name.indexOf(q) === 0 || n.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+}
+
+
+/* ---------- 2. seed the orbit ---------- */
+
+function pickArtist(id) {
+  NW.seed = id;
+  NW.rings = buildRings(id);
+  $("#search").val(NW.byId[id].name).blur();
+  renderOrbit();
+  setStage("inner");
+}
+
+
+/* ---------- 4. focus a ring ---------- */
+
+function focusRing(ring) {
+  var label = NW.graph.rings[ring].label;
+  var count = NW.rings[ring].length;
+  $("#ring-label").html("<b>" + label + "</b> · " + count + " connection" + (count === 1 ? "" : "s"));
+  $(".node, .link").removeClass("is-on");
+  setStage("ring", ring);
+}
+
+
+/* ---------- 5. reveal a connection ---------- */
+
+function showConnection(id) {
+  var entry = findEntry(id);
+  var node = NW.byId[id];
+  var seed = NW.byId[NW.seed];
+
+  $(".node, .link").removeClass("is-on");
+  $('.node[data-id="' + id + '"], .link[data-id="' + id + '"]').addClass("is-on");
+
+  // path: seed > via > target
+  var path = '<li>' + seed.name + '</li>';
+  if (entry.via.length) path += '<li class="is-via">' + viaNames(entry.via) + '</li>';
+  path += '<li>' + node.name + '</li>';
+
+  var canOpen = node.type === "artist";
+
+  $("#card").html(
+    '<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +
+    '<h2 class="card-title">' + node.name + '</h2>' +
+    '<ol class="card-path">' + path + '</ol>' +
+    '<p class="card-why">' + entry.why + '</p>' +
+    '<div class="card-actions">' +
+      '<button class="btn" data-action="back">Back</button>' +
+      (canOpen ? '<button class="btn btn-primary" data-action="artist" data-id="' + id + '">Go to ' + node.name + '</button>' : '') +
+    '</div>'
+  );
+
+  setStage("connection", entry.ring);
+}
+
+
+/* ---------- 6. artist page ---------- */
+
+function showArtist(id) {
+  var n = NW.byId[id];
+  var album = NW.byId[n.featuredAlbum];
+  var palette = (album && album.palette) || {};
+
+  var albumHtml = album
+    ? '<h2>Featured album</h2>' +
+      '<div class="album">' +
+        '<div class="album-art"><img src="' + album.art + '" alt="" onerror="this.remove()"></div>' +
+        '<div><b>' + album.name + '</b><small>' + album.year + '</small></div>' +
+      '</div>'
+    : '';
+
+  $("#artist")
+    .css({ "--hero": palette.primary || "", "--ground": palette.ground || "", "--accent": palette.accent || "" })
+    .html(
+      '<header class="artist-hero">' +
+        '<button class="artist-back" data-action="back">‹ Discovery</button>' +
+        avatar(n) +
+        '<h1>' + n.name + '</h1>' +
+        '<p class="artist-meta">' + meta(n) + '</p>' +
+        '<div class="artist-actions">' +
+          '<button class="btn">Follow</button>' +
+          '<button class="btn btn-primary" data-action="discovery" data-id="' + id + '">Discovery</button>' +
+          '<button class="btn">Stations</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="artist-body">' + albumHtml +
+        (n.status === "stub" ? '<p class="stub-note">More on ' + n.name + ' coming soon.</p>' : '') +
+      '</div>'
+    );
+
+  $("#app").attr("data-view", "artist");
+  window.scrollTo(0, 0);
+}
+
+
+/* ==========================================================
+   RENDERING
+   ========================================================== */
+
+function renderOrbit() {
+  $("#center").html(avatar(NW.byId[NW.seed]));
+
+  var nodes = "", links = "";
+
+  $.each([1, 2, 3], function (_, ring) {
+    var list = NW.rings[ring];
+    var step = 360 / Math.max(list.length, 1);
+
+    $.each(list, function (i, entry) {
+      var n = NW.byId[entry.id];
+      var angle = RING_START[ring] + i * step;
+      var vars = 'style="--angle:' + angle + 'deg; --i:' + i + '"';
+      var attrs = 'data-id="' + n.id + '" data-ring="' + ring + '" ' + vars;
+
+      nodes += '<button class="node" ' + attrs + ' data-type="' + n.type + '" data-status="' + (n.status || "") + '">' +
+                 avatar(n) +
+                 '<span class="node-name">' + n.name + '</span>' +
+               '</button>';
+
+      links += '<div class="link" ' + attrs + '><span class="link-line"></span></div>';
+    });
+  });
+
+  $("#nodes").html(nodes);
+  $("#links").html(links);
+}
+
+// circle with initials; a photo covers it when the file exists
+function avatar(n) {
+  var img = (n.photo || n.art) ? '<img src="' + (n.photo || n.art) + '" alt="" onerror="this.remove()">' : '';
+  return '<span class="avatar">' + initials(n.name) + img + '</span>';
+}
+
+
+/* ==========================================================
+   GRAPH: build the three rings around a seed artist
+   Each entry: { id, ring, via: [node ids], why: "sentence" }
+   A node appears once, in the closest ring it qualifies for.
+   ========================================================== */
+
+function buildRings(seedId) {
+  var g = NW.graph;
+  var seed = NW.byId[seedId];
+  var used = {}; used[seedId] = true;
+  var rings = { 1: [], 2: [], 3: [] };
+
+  function add(ring, id, via, why) {
+    if (used[id] || !NW.byId[id]) return;
+    used[id] = true;
+    rings[ring].push({ id: id, ring: ring, via: via, why: why });
+  }
+  function edges(test) { return $.grep(g.edges, test); }
+  function name(id) { return NW.byId[id].name; }
+
+  var PEOPLE = ["member_of", "contributed_to"];
+  var seedAlbums = $.map($.grep(g.nodes, function (n) { return n.type === "album" && n.artist === seedId; }), function (n) { return n.id; });
+
+  // RING 1: members & side projects
+  $.each(edges(function (e) { return e.type === "became" && (e.from === seedId || e.to === seedId); }), function (_, e) {
+    add(1, e.from === seedId ? e.to : e.from, [], e.why || name(e.from) + " became " + name(e.to));
+  });
+
+  $.each(edges(function (e) { return PEOPLE.indexOf(e.type) > -1 && e.to === seedId; }), function (_, seedEdge) {
+    var person = seedEdge.from;
+    $.each(edges(function (e) { return PEOPLE.indexOf(e.type) > -1 && e.from === person && e.to !== seedId; }), function (_, e) {
+      var existing = $.grep(rings[1], function (r) { return r.id === e.to; })[0];
+      if (existing && existing.via.length) {
+        existing.via.push(person);                         // two members share it
+        existing.why = peopleWhy(existing.via);
+        return;
+      }
+      add(1, e.to, [person], e.why || seedEdge.why || peopleWhy([person]));
+    });
+  });
+
+  // RING 2: label & era (labels and places first, then their other artists, then shared crew)
+  var hubs = [];
+  $.each(edges(function (e) { return e.type === "released_on" && seedAlbums.indexOf(e.from) > -1; }), function (_, e) {
+    hubs.push({ id: e.to, why: seed.name + " released records on " + name(e.to), mates: "Label mates on " + name(e.to) });
+  });
+  $.each(edges(function (e) { return e.type === "signed_to" && e.from === seedId; }), function (_, e) {
+    hubs.push({ id: e.to, why: "Signed to " + name(e.to), mates: "Label mates on " + name(e.to) });
+  });
+  $.each(edges(function (e) { return (e.type === "co_owned" || e.type === "played_at") && e.from === seedId; }), function (_, e) {
+    hubs.push({ id: e.to, why: e.why || seed.name + " played " + name(e.to), mates: "Both part of the " + name(e.to) + " story" });
+  });
+
+  $.each(hubs, function (_, hub) { add(2, hub.id, [], hub.why); });
+
+  $.each(hubs, function (_, hub) {
+    $.each(g.edges, function (_, e) {
+      if (e.to !== hub.id) return;
+      var artist = e.type === "released_on" ? NW.byId[e.from].artist : e.from;
+      if (NW.byId[artist] && NW.byId[artist].type === "artist") add(2, artist, [hub.id], hub.mates);
+    });
+  });
+
+  $.each(edges(function (e) { return (e.type === "designed" || e.type === "produced") && seedAlbums.indexOf(e.to) > -1; }), function (_, crewEdge) {
+    var verb = crewEdge.type === "designed" ? " designed covers for both" : " produced records for both";
+    $.each(edges(function (e) { return e.from === crewEdge.from && e.type === crewEdge.type; }), function (_, e) {
+      add(2, NW.byId[e.to].artist, [crewEdge.from], name(crewEdge.from) + verb);
+    });
+  });
+
+  // RING 3: adjacent acts (hand-picked only)
+  $.each(edges(function (e) { return e.type === "adjacent" && (e.from === seedId || e.to === seedId); }), function (_, e) {
+    add(3, e.from === seedId ? e.to : e.from, [], e.why);
+  });
+
+  // cap each ring at its max from graph.json
+  $.each(rings, function (r) { rings[r] = rings[r].slice(0, g.rings[r].max); });
+  return rings;
+}
+
+
+/* ---------- small helpers ---------- */
+
+function findEntry(id) {
+  var all = NW.rings[1].concat(NW.rings[2], NW.rings[3]);
+  return $.grep(all, function (e) { return e.id === id; })[0];
+}
+
+function peopleWhy(via) { return viaNames(via) + " played in both"; }
+
+function viaNames(via) {
+  return $.map(via, function (id) { return NW.byId[id].name; }).join(" & ");
+}
+
+
+function initials(name) {
+  var words = name.replace(/^the /i, "").split(/\s+/);
+  return words.length > 1 ? words[0][0] + words[1][0] : words[0][0];
+}
+
+function meta(n) {
+  var years = n.active ? n.active[0] + "–" + (n.active[1] || "now") : "";
+  return $.grep([n.origin, years], Boolean).join(" · ");
+}
+
+function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
