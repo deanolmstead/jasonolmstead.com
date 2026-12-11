@@ -211,7 +211,8 @@ function showConnection(id) {
       '<div class="card-head-text">' +
         '<h2 class="card-title">' + node.name + '</h2>' +
         (entry.via.length ? '<p class="card-via">' + viaNames(entry.via) + '</p>' : '') +
-        '<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +
+        /*'<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +*/
+        '<p class="card-eyebrow">' + NW.graph.rings[entry.ring].label + '</p>' +
       '</div>' +
     '</div>'
   );
