@@ -4,11 +4,11 @@
          > focus a ring > reveal a connection > artist page
 
    All visual states are attributes on #discovery and #app.
-   This file only sets them and renders markup from data/graph.json.
+   This file only sets them and renders markup from data/graph.js.
    ========================================================== */
 
 var NW = {
-  graph: null,    // data/graph.json
+  graph: null,    // data/graph.js
   byId: {},       // node lookup
   seed: null,     // id of the artist in the center
   rings: null     // { 1: [...], 2: [...], 3: [...] } built from the graph
@@ -47,7 +47,7 @@ function bindEvents() {
   // 1. typing shows suggestions
   $("#search").on("input", function () {
     var q = $(this).val().trim();
-    if (!q) return setStage(NW.seed ? "inner" : "search");
+    if (!q) return resetSearch();       // X or deleting all the text starts over
     renderSuggestions(q);
     setStage("typing");
   });
@@ -155,6 +155,18 @@ function pickArtist(id) {
 
   renderOrbit();
   setStage("inner");
+}
+
+
+/* ---------- reset: back to the empty "Find connections" state ---------- */
+
+function resetSearch() {
+  NW.seed = null;
+  NW.rings = null;
+  $("#discovery").attr("data-seed", "");          // title flips back to "Find connections"
+  $(".seed-name, .seed-possessive").text("");
+  $("#center, #nodes, #links, #card").empty();    // clear the orbit and the card
+  setStage("search");
 }
 
 
@@ -382,7 +394,7 @@ function buildRings(seedId) {
     add(3, e.from === seedId ? e.to : e.from, [], e.why);
   });
 
-  // cap each ring at its max from graph.json
+  // cap each ring at its max from graph.js
   $.each(rings, function (r) { rings[r] = rings[r].slice(0, g.rings[r].max); });
   return rings;
 }
