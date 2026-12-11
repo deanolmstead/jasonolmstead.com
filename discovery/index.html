@@ -8,7 +8,7 @@
   <title>Discovery · New Worlds</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
-  <link rel="stylesheet" href="css/discovery.css?v=2">
+  <link rel="stylesheet" href="css/discovery.css?v=4">
 </head>
 
 <!--
@@ -19,6 +19,7 @@
                 data-seed    "" | artist id    (who's in the center, e.g. new-order)
                 data-ring    "" | 1 | 2 | 3     (focused ring)
   .node, .link  .is-on       (the selected connection)
+  .node         data-side    left | center | right   (where it sits; labels lean inward on the sides)
 
   TEXT FILLS (JS writes the seed artist's name into these, anywhere on the page)
   .seed-name         New Order
@@ -73,7 +74,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="data/graph.js?v=4"></script>
-<script src="js/discovery.js?v=3"></script>
+<script src="data/graph.js?v=5"></script>
+<script src="js/discovery.js?v=4"></script>
 </body>
 </html>

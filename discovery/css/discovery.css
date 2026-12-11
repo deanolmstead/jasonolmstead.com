@@ -368,6 +368,10 @@ textarea::placeholder {
   border-radius: 12px;
 }
 
+/* node labels lean inward near the left and right edges so they stay on screen (data-side set in JS) */
+.node[data-side="left"] .node-name  { transform: translateX(calc(var(--dot) / -2)); }
+.node[data-side="right"] .node-name { transform: translateX(calc(-100% + var(--dot) / 2)); }
+
 /* node visibility by stage */
 /*[data-stage="inner"] .node[data-ring="1"],
 :is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .node {

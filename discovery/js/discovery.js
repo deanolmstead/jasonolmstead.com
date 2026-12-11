@@ -16,7 +16,7 @@ var NW = {
 
 // where each ring's nodes start on the circle, in degrees (offset so rings don't line up)
 /*var RING_START = { 1: -90, 2: -54, 3: -20 };*/
-var RING_START = { 1: -90, 2: -54, 3: -45 };
+var RING_START = { 1: -90, 2: -54, 3: -90 };
 
 
 /* ---------- boot ---------- */
@@ -288,10 +288,12 @@ function renderOrbit() {
     $.each(list, function (i, entry) {
       var n = NW.byId[entry.id];
       var angle = RING_START[ring] + i * step;
+      var x = Math.cos(angle * Math.PI / 180);                          // -1 far left ... 1 far right
+      var side = x > 0.5 ? "right" : x < -0.5 ? "left" : "center";     // labels lean inward near the edges
       var vars = 'style="--angle:' + angle + 'deg; --i:' + i + '"';
       var attrs = 'data-id="' + n.id + '" data-ring="' + ring + '" ' + vars;
 
-      nodes += '<button class="node" ' + attrs + ' data-type="' + n.type + '" data-status="' + (n.status || "") + '">' +
+      nodes += '<button class="node" ' + attrs + ' data-side="' + side + '" data-type="' + n.type + '" data-status="' + (n.status || "") + '">' +
                  avatar(n) +
                  '<span class="node-name">' + n.name + '</span>' +
                '</button>';
@@ -360,16 +362,13 @@ function buildRings(seedId) {
     });
   });
 
-  // RING 2: label & era (labels and places first, then their other artists, then shared crew)
+  // RING 2: label & era (labels first, then their other artists, then shared crew)
   var hubs = [];
   $.each(edges(function (e) { return e.type === "released_on" && seedAlbums.indexOf(e.from) > -1; }), function (_, e) {
     hubs.push({ id: e.to, why: seed.name + " released records on " + name(e.to), mates: "Label mates on " + name(e.to) });
   });
   $.each(edges(function (e) { return e.type === "signed_to" && e.from === seedId; }), function (_, e) {
     hubs.push({ id: e.to, why: "Signed to " + name(e.to), mates: "Label mates on " + name(e.to) });
-  });
-  $.each(edges(function (e) { return (e.type === "co_owned" || e.type === "played_at") && e.from === seedId; }), function (_, e) {
-    hubs.push({ id: e.to, why: e.why || seed.name + " played " + name(e.to), mates: "Both part of the " + name(e.to) + " story" });
   });
 
   $.each(hubs, function (_, hub) { add(2, hub.id, [], hub.why); });
@@ -389,9 +388,12 @@ function buildRings(seedId) {
     });
   });
 
-  // RING 3: adjacent acts (hand-picked only)
+  // RING 3: scenes & sounds (hand-picked kindred acts, then the clubs and places the artist was part of)
   $.each(edges(function (e) { return e.type === "adjacent" && (e.from === seedId || e.to === seedId); }), function (_, e) {
     add(3, e.from === seedId ? e.to : e.from, [], e.why);
+  });
+  $.each(edges(function (e) { return (e.type === "co_owned" || e.type === "played_at") && e.from === seedId; }), function (_, e) {
+    add(3, e.to, [], e.why || seed.name + " played " + name(e.to));
   });
 
   // cap each ring at its max from graph.js
