@@ -46,12 +46,14 @@ body::before {
 [data-view="artist"] #discovery { display: none; }
 [data-view="artist"] #artist { display: block; }
 
+/* keep anything that pokes past the screen edge from widening the page */
+#app { overflow-x: clip; }
 
 /* ---------- top + search ---------- */
 
 /*.top { padding: calc(24px + env(safe-area-inset-top)) 20px 8px; }*/
 .top {
-    padding: calc(70px + env(safe-area-inset-top)) 30px 0;
+    padding: calc(40px + env(safe-area-inset-top)) 30px 0;
 }
 
 .top h1 { font-size: 24px; font-weight: 600; margin-bottom: 14px; }
@@ -59,6 +61,11 @@ body::before {
 /* title swaps once an artist is picked (data-seed) */
 [data-seed=""] .when-seeded,
 #discovery:not([data-seed=""]) .when-empty { display: none; }
+/* Title: empty until an artist is picked (data-seed is set by pickArtist) */
+#discovery[data-seed] .title-empty,
+#discovery:not([data-seed]) .title-seeded {
+    display: none;
+}
 .top h2 { font-size: 20px; font-weight: 600; margin-bottom: 40px; }
 
 .search { 
@@ -408,7 +415,7 @@ textarea::placeholder {
 
 /* ---------- connection card ---------- */
 
-#card {
+/*#card {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   max-width: 480px; margin: 0 auto;
   padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
@@ -417,11 +424,40 @@ textarea::placeholder {
   border-radius: 24px 24px 0 0;
   transform: translateY(110%);
   transition: transform .45s var(--ease);
+}*/
+/*#card {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0; 
+    z-index: 30;
+    max-width: 360px;
+    margin: 0 4%;
+    padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+    border-radius: 100px;
+    transform: translateY(110%);
+    transition: transform .45s var(--ease);
+    background: rgba(0, 0, 0, .4);
+}*/
+#card {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 20px;
+    z-index: 30;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 16px 18px;
+    border-radius: 14px;
+    transform: translateY(110%);
+    transform: translateY(calc(100% + 40px));
+    transition: transform .45s var(--ease);
+    background: rgba(0, 0, 0, .3);
 }
 [data-stage="connection"] #card { transform: none; }
 
 .card-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
-.card-title { font-size: 24px; font-weight: 600; margin: 4px 0 12px; }
+.card-title { font-size: 24px; font-weight: 600; margin: 0 0 2px 0; }
 .card-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; font-size: 14px; }
 .card-path li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
 .card-path li.is-via { border: 1px solid var(--brand-a); }
@@ -434,7 +470,7 @@ textarea::placeholder {
 .card-head { display: flex; align-items: center; gap: 16px; }
 .card-head .avatar { --dot: 64px; }
 .card-head-text { min-width: 0; }
-.card-via { color: var(--white-50); font-size: 16px; }
+.card-via { font-size: 15px; margin-bottom: 8px; }
 
 /* ---------- buttons ---------- */
 

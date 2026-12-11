@@ -188,19 +188,30 @@ function showConnection(id) {
 
   var canOpen = node.type === "artist";
 
-  $("#card").html(
+  /*$("#card").html(
     '<div class="card-head">' + avatar(node) +
     '<div class="card-head-text">' +
     '<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +
     '<h2 class="card-title">' + node.name + '</h2>' +
     (entry.via.length ? '<p class="card-via">' + viaNames(entry.via) + '</p>' : '') +
-  '</div>' +
-'</div>' +
+    '</div>' +
+    '</div>' +
     '<ol class="card-path">' + path + '</ol>' +
     '<p class="card-why">' + entry.why + '</p>' +
     '<div class="card-actions">' +
       '<button class="btn" data-action="back">Back</button>' +
       (canOpen ? '<button class="btn btn-primary" data-action="artist" data-id="' + id + '">Go to ' + node.name + '</button>' : '') +
+    '</div>'
+  );*/
+  /* Removed extra text from cards*/
+  $("#card").html(
+    '<div class="card-head">' +
+      avatar(node) +
+      '<div class="card-head-text">' +
+        '<h2 class="card-title">' + node.name + '</h2>' +
+        (entry.via.length ? '<p class="card-via">' + viaNames(entry.via) + '</p>' : '') +
+        '<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +
+      '</div>' +
     '</div>'
   );
 
@@ -305,22 +316,30 @@ function buildRings(seedId) {
   }
   function edges(test) { return $.grep(g.edges, test); }
   function name(id) { return NW.byId[id].name; }
+  function sharedMembers(a, b) {    // people who were members of both artists
+    var inA = $.map(edges(function (e) { return e.type === "member_of" && e.to === a; }), function (e) { return e.from; });
+    return $.map(edges(function (e) { return e.type === "member_of" && e.to === b && inA.indexOf(e.from) > -1; }), function (e) { return e.from; });
+  }
 
   var PEOPLE = ["member_of", "contributed_to"];
   var seedAlbums = $.map($.grep(g.nodes, function (n) { return n.type === "album" && n.artist === seedId; }), function (n) { return n.id; });
 
   // RING 1: members & side projects
   $.each(edges(function (e) { return e.type === "became" && (e.from === seedId || e.to === seedId); }), function (_, e) {
-    add(1, e.from === seedId ? e.to : e.from, [], e.why || name(e.from) + " became " + name(e.to));
+    var other = e.from === seedId ? e.to : e.from;
+    add(1, other, sharedMembers(seedId, other), e.why || name(e.from) + " became " + name(e.to));
+    rings[1][rings[1].length - 1].locked = true;     // its via + why are final, the member loop below leaves it alone
   });
 
   $.each(edges(function (e) { return PEOPLE.indexOf(e.type) > -1 && e.to === seedId; }), function (_, seedEdge) {
     var person = seedEdge.from;
     $.each(edges(function (e) { return PEOPLE.indexOf(e.type) > -1 && e.from === person && e.to !== seedId; }), function (_, e) {
       var existing = $.grep(rings[1], function (r) { return r.id === e.to; })[0];
-      if (existing && existing.via.length) {
-        existing.via.push(person);                         // two members share it
-        existing.why = peopleWhy(existing.via);
+      if (existing) {
+        if (!existing.locked && existing.via.indexOf(person) < 0) {
+          existing.via.push(person);                       // two members share it
+          existing.why = peopleWhy(existing.via);
+        }
         return;
       }
       add(1, e.to, [person], e.why || seedEdge.why || peopleWhy([person]));
@@ -376,8 +395,10 @@ function findEntry(id) {
 
 function peopleWhy(via) { return viaNames(via) + " played in both"; }
 
+// names read naturally: "A", "A & B", "A, B & C"
 function viaNames(via) {
-  return $.map(via, function (id) { return NW.byId[id].name; }).join(" & ");
+  var names = $.map(via, function (id) { return NW.byId[id].name; });
+  return names.length > 2 ? names.slice(0, -1).join(", ") + " & " + names[names.length - 1] : names.join(" & ");
 }
 
 
