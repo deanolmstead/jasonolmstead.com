@@ -332,6 +332,7 @@ textarea::placeholder {
   opacity: 0;
   pointer-events: none;
   transition: opacity .4s calc(var(--i) * 60ms), --grow .5s var(--ease);
+  z-index: 10;
 }
 .node[data-ring="1"], .link[data-ring="1"] { --radius: var(--r1); --dot: 32px; }
 .node[data-ring="2"], .link[data-ring="2"] { --radius: var(--r2); --dot: 30px; }
