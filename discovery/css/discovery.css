@@ -59,14 +59,9 @@ body::before {
 .top h1 { font-size: 24px; font-weight: 600; margin-bottom: 14px; }
 
 /* title swaps once an artist is picked (data-seed) */
-[data-seed=""] .when-seeded,
-#discovery:not([data-seed=""]) .when-empty { display: none; }
-/* Title: empty until an artist is picked (data-seed is set by pickArtist) */
-#discovery[data-seed] .title-empty,
-#discovery:not([data-seed]) .title-seeded {
-    display: none;
-}
-.top h2 { font-size: 20px; font-weight: 600; margin-bottom: 40px; }
+[data-seed=""] .title-seeded,
+#discovery:not([data-seed=""]) .title-empty { display: none; }
+.top h2 { font-size: 20px; font-weight: 600; margin-bottom: 30px; }
 
 .search { 
   text-align: center;
@@ -436,7 +431,7 @@ textarea::placeholder {
   color: var(--white);
   font-size: 24px;
   font-weight: 600;
-  margin: 30px 14%;
+  margin: 0px 14%;
 }
 [data-stage="search"] .hint[data-for="search"],
 [data-stage="inner"]  .hint[data-for="inner"],
