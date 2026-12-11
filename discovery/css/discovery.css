@@ -93,7 +93,6 @@ body::before {
 
 /* search button, sits inside the right end of the field */
 .search-field { position: relative; }
-#search { padding-right: 48px; }
 .search-go {
   position: absolute; right: 4px; top: 50%;
   display: grid; place-items: center;

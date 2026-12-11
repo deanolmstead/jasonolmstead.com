@@ -15,7 +15,8 @@ var NW = {
 };
 
 // where each ring's nodes start on the circle, in degrees (offset so rings don't line up)
-var RING_START = { 1: -90, 2: -54, 3: -20 };
+/*var RING_START = { 1: -90, 2: -54, 3: -20 };*/
+var RING_START = { 1: -90, 2: -54, 3: -45 };
 
 
 /* ---------- boot ---------- */
