@@ -8,7 +8,6 @@
   --bg: #0b0d17;
   --ink: #eef0ff;
   --white: #fff;
-  --white-50: rgba(255, 255, 255, .5);
   --ink-dim: rgba(238, 240, 255, .55);
   --line: rgba(238, 240, 255, .14);
   --panel: #161a2b;
@@ -24,21 +23,15 @@
   --r3: calc(var(--size) * .47);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 body {
   min-height: 100dvh;
   font-family: "Outfit", system-ui, sans-serif;
   color: var(--ink);
+  background: radial-gradient(circle at 50% 45%, #1d1942 0, var(--bg) 70%) fixed;
   overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -1;
-  background: var(--bg) url(../img/bg_discovery.jpg) center / cover no-repeat;
 }
 
 /* views */
@@ -46,100 +39,41 @@ body::before {
 [data-view="artist"] #discovery { display: none; }
 [data-view="artist"] #artist { display: block; }
 
-/* keep anything that pokes past the screen edge from widening the page */
-#app { overflow-x: clip; }
 
 /* ---------- top + search ---------- */
 
-/*.top { padding: calc(24px + env(safe-area-inset-top)) 20px 8px; }*/
-.top {
-    padding: calc(40px + env(safe-area-inset-top)) 30px 0;
-}
+.top { padding: calc(24px + env(safe-area-inset-top)) 20px 8px; }
+.top h1 { font-size: 28px; font-weight: 600; margin-bottom: 14px; }
 
-.top h1 { font-size: 24px; font-weight: 600; margin-bottom: 14px; }
-
-/* title swaps once an artist is picked (data-seed) */
-[data-seed=""] .when-seeded,
-#discovery:not([data-seed=""]) .when-empty { display: none; }
-/* Title: empty until an artist is picked (data-seed is set by pickArtist) */
-#discovery[data-seed] .title-empty,
-#discovery:not([data-seed]) .title-seeded {
-    display: none;
-}
-.top h2 { font-size: 20px; font-weight: 600; margin-bottom: 40px; }
-
-.search { 
-  text-align: center;
-  position: relative; 
-  z-index: 20;
-}
+.search { position: relative; z-index: 20; }
 
 #search {
   width: 100%;
-  padding: 10px 16px;
-  font: inherit;
-  font-size: 15px;
-  color: var(--white);
-  background: rgba(0, 0, 0, .2);
-  border: 2px solid rgba(255, 255, 255, .2);
+  padding: 14px 18px;
+  font: inherit; font-size: 17px; color: var(--ink);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--line);
   border-radius: 999px;
   outline: none;
 }
-
-#search:focus {
-  border-color: var(--white-50);
-  background: rgba(0, 0, 0, .4);
-}
-
-/* search button, sits inside the right end of the field */
-.search-field { position: relative; }
-.search-go {
-  position: absolute; right: 4px; top: 50%;
-  display: grid; place-items: center;
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  color: var(--white-50);
-  transform: translateY(-50%);
-}
-.search-go svg {
-  width: 18px; height: 18px;
-  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round;
-}
-.search-go:hover, .search-go:focus-visible { color: var(--white); background: rgba(255, 255, 255, .1); }
+#search:focus { border-color: var(--brand-a); }
 
 #suggestions {
   display: none;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 8px);
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px);
   list-style: none;
-  background: rgba(0, 0, 0, .4);
-  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   overflow: hidden;
 }
-
 [data-stage="typing"] #suggestions { display: block; }
 
 .suggestion { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; text-align: left; }
 .suggestion + .suggestion { border-top: 1px solid var(--line); }
 .suggestion small { display: block; color: var(--ink-dim); font-size: 13px; }
-.suggestion mark { background: none; color: var(--white); }
+.suggestion mark { background: none; color: var(--brand-a); }
 
-input::placeholder,
-textarea::placeholder {
-  color: var(--white-50);
-  opacity: 1;
-}
-
-/* native clear (X) button on the search field */
-#search::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  width: 16px; height: 16px;
-  background-color: var(--white-50);   /* the X's color */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  cursor: pointer;
-}
 
 /* ---------- avatar (shared by nodes, center, suggestions, artist page) ----------
    Initials sit underneath; a photo, when it exists, covers them. */
@@ -157,9 +91,6 @@ textarea::placeholder {
 }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.suggestion .avatar {
-    border: solid 2px var(--white-50);
-}
 
 /* ---------- orbit ---------- */
 
@@ -168,46 +99,6 @@ textarea::placeholder {
   width: var(--size); height: var(--size);
   margin: 12px auto 0;
 }
-
-/* ---------- idle motion ----------
-   Each ring drifts back and forth a few degrees (--d1..3) and breathes
-   in and out (--p1..3). Pulses ripple outward: ring 1, then 2, then 3.
-   Animated on #discovery so every ring line, node and link shares one clock. */
-
-@property --d1 { syntax: "<angle>";  inherits: true; initial-value: 0deg; }
-@property --d2 { syntax: "<angle>";  inherits: true; initial-value: 0deg; }
-@property --d3 { syntax: "<angle>";  inherits: true; initial-value: 0deg; }
-@property --p1 { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --p2 { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --p3 { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }
-
-@keyframes drift1 { from { --d1: -5deg; } to { --d1: 5deg; } }
-@keyframes drift2 { from { --d2: 6deg; }  to { --d2: -6deg; } }
-@keyframes drift3 { from { --d3: -7deg; } to { --d3: 7deg; } }
-@keyframes pulse1 { 50% { --p1: 1.025; } }
-@keyframes pulse2 { 50% { --p2: 1.02; } }
-@keyframes pulse3 { 50% { --p3: 1.015; } }
-
-#discovery {
-/*  animation:
-    drift1 14s ease-in-out infinite alternate,
-    drift2 19s ease-in-out infinite alternate,
-    drift3 25s ease-in-out infinite alternate,
-    pulse1 4s ease-in-out infinite,
-    pulse2 4s ease-in-out .35s infinite,
-    pulse3 4s ease-in-out .7s infinite;*/
-}
-
-/* hand each ring its own drift + pulse */
-.ring[data-ring="1"], .node[data-ring="1"], .link[data-ring="1"] { --drift: var(--d1); --pulse: var(--p1); }
-.ring[data-ring="2"], .node[data-ring="2"], .link[data-ring="2"] { --drift: var(--d2); --pulse: var(--p2); }
-.ring[data-ring="3"], .node[data-ring="3"], .link[data-ring="3"] { --drift: var(--d3); --pulse: var(--p3); }
-
-@media (prefers-reduced-motion: reduce) {
-  #discovery { animation: none; }
-}
-
 
 /* Rings: the button is the tap band, ::after is the visible line */
 .ring {
@@ -222,36 +113,19 @@ textarea::placeholder {
 
 .ring::after {
   content: "";
-  position: absolute;
-  left: calc(50% - var(--r)); top: calc(50% - var(--r));
+  position: absolute; left: 50%; top: 50%;
   width: calc(var(--r) * 2); height: calc(var(--r) * 2);
-  border: 3px solid rgba(255, 255, 255, .1);
-  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--line);
   border-radius: 50%;
-  transform: scale(.85);
-  scale: calc(var(--pulse) * var(--grow));        /* idle breathing + focus grow */
-  opacity: .85;
-  transition: opacity .5s var(--ease), transform .6s var(--ease), border-color .3s, --grow .5s var(--ease);
-}
-
-/* ring hint: name on one line, count below */
-.ring-label-name,
-.ring-label-count { display: block; }
-
-.ring-label-name { color: var(--white); font-weight: 600; }
-.ring-label-count {
-    letter-spacing: .2em;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--white-50);
-    margin-top: 4px;
-    text-transform: uppercase;
+  transform: translate(-50%, -50%) scale(.85);
+  opacity: .35;
+  transition: opacity .5s var(--ease), transform .6s var(--ease), border-color .3s;
 }
 
 /* ring visibility by stage */
 [data-stage="inner"] .ring[data-ring="1"]::after,
 :is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .ring::after {
-  opacity: 1; transform: scale(1);
+  opacity: 1; transform: translate(-50%, -50%) scale(1);
 }
 [data-stage="inner"] .ring[data-ring="2"]::after,
 [data-stage="inner"] .ring[data-ring="3"]::after { opacity: 0; }
@@ -262,11 +136,7 @@ textarea::placeholder {
 /* focused ring */
 [data-ring="1"] .ring[data-ring="1"]::after,
 [data-ring="2"] .ring[data-ring="2"]::after,
-[data-ring="3"] .ring[data-ring="3"]::after { 
-  border: 3px solid rgba(255, 255, 255, .6); 
-  background: rgba(255, 255, 255, .1);
-  --grow: 1.06;
-}
+[data-ring="3"] .ring[data-ring="3"]::after { border: 2px solid var(--brand-a); }
 
 
 /* center (the seed artist) */
@@ -278,7 +148,7 @@ textarea::placeholder {
   pointer-events: none;
   transition: transform .5s var(--ease), opacity .4s;
 }
-.center .avatar { background: var(--brand); box-shadow: 0 0 40px rgba(255, 255, 255, .45); }
+.center .avatar { background: var(--brand); box-shadow: 0 0 40px rgba(123, 107, 255, .45); }
 #discovery:not([data-stage="search"]):not([data-stage="typing"]) .center {
   opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto;
 }
@@ -286,10 +156,7 @@ textarea::placeholder {
 /* pulse to say "tap me" */
 [data-stage="inner"] .center .avatar { animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse {
-  /*50% { box-shadow: 0 0 0 10px rgba(123, 107, 255, .18),
-        0 0 40px rgba(123, 107, 255, .45); }*/
-  50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, .18),
-        0 0 40px rgba(255, 255, 255, .45); }        
+  50% { box-shadow: 0 0 0 10px rgba(123, 107, 255, .18), 0 0 40px rgba(123, 107, 255, .45); }
 }
 
 
@@ -299,96 +166,70 @@ textarea::placeholder {
 .node {
   position: absolute; left: 50%; top: 50%; z-index: 4;
   width: 0; height: 0;
-  --turn: calc(var(--angle) + var(--drift));
-  transform: rotate(var(--turn)) translateX(calc(var(--radius) * var(--pulse) * var(--grow))) rotate(calc(var(--turn) * -1));
+  transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(var(--angle) * -1));
   opacity: 0;
   pointer-events: none;
-  transition: opacity .4s calc(var(--i) * 60ms), --grow .5s var(--ease);
+  transition: opacity .4s calc(var(--i) * 60ms);
 }
-.node[data-ring="1"], .link[data-ring="1"] { --radius: var(--r1); --dot: 32px; }
-.node[data-ring="2"], .link[data-ring="2"] { --radius: var(--r2); --dot: 30px; }
-.node[data-ring="3"], .link[data-ring="3"] { --radius: var(--r3); --dot: 28px; }
+.node[data-ring="1"], .link[data-ring="1"] { --radius: var(--r1); --dot: 48px; }
+.node[data-ring="2"], .link[data-ring="2"] { --radius: var(--r2); --dot: 40px; }
+.node[data-ring="3"], .link[data-ring="3"] { --radius: var(--r3); --dot: 36px; }
 
 .node .avatar {
   position: absolute; left: 0; top: 0;
   transform: translate(-50%, -50%) scale(.4);
-  /*border: 2px solid var(--white-50);*/
-  border: solid 2px rgba(255, 255, 255, .7);
+  border: 1px solid var(--line);
   transition: transform .5s var(--ease) calc(var(--i) * 60ms), opacity .3s;
 }
 .node[data-type="label"] .avatar,
 .node[data-type="place"] .avatar { border-radius: 12px; }
 
-/*.node-name {
+.node-name {
   position: absolute; left: 0; top: calc(var(--dot) / 2 + 4px);
   transform: translateX(-50%);
   white-space: nowrap; font-size: 11px;
   opacity: 0; transition: opacity .3s;
-}*/
-
-.node-name {
-  position: absolute;
-  left: 0;
-  top: calc(var(--dot) / 2 + 6px);
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 11px;
-  opacity: 0;
-  transition: opacity .3s;
-  background: rgba(34, 34, 49, 1);
-  padding: 2px 8px 4px 8px;
-  border-radius: 12px;
 }
 
 /* node visibility by stage */
-/*[data-stage="inner"] .node[data-ring="1"],
+[data-stage="inner"] .node[data-ring="1"],
 :is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .node {
   opacity: 1; pointer-events: auto;
 }
 [data-stage="inner"] .node[data-ring="1"] .avatar,
 :is([data-stage="rings"], [data-stage="ring"], [data-stage="connection"]) .node .avatar {
   transform: translate(-50%, -50%) scale(1);
-}*/
+}
 
-/* NODE VISIBILITY: hidden by default, only the focused ring shows its nodes.
-   Tapping a ring sets data-ring, and its nodes fan in one by one (--i stagger). */
-[data-ring="1"] .node[data-ring="1"],
-[data-ring="2"] .node[data-ring="2"],
-[data-ring="3"] .node[data-ring="3"] { opacity: 1; pointer-events: auto; --grow: 1.06; }
-
-[data-ring="1"] .node[data-ring="1"] .avatar,
-[data-ring="2"] .node[data-ring="2"] .avatar,
-[data-ring="3"] .node[data-ring="3"] .avatar { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-
+/* names: ring 1 while it's alone, then only the focused ring */
+[data-stage="inner"] .node[data-ring="1"] .node-name,
 [data-ring="1"] .node[data-ring="1"] .node-name,
 [data-ring="2"] .node[data-ring="2"] .node-name,
 [data-ring="3"] .node[data-ring="3"] .node-name { opacity: 1; }
 
+/* dim the other rings when one is focused */
+[data-ring="1"] .node:not([data-ring="1"]) .avatar,
+[data-ring="2"] .node:not([data-ring="2"]) .avatar,
+[data-ring="3"] .node:not([data-ring="3"]) .avatar { opacity: .25; }
+
 /* connection: only the selected node stays bright */
 [data-stage="connection"] .node:not(.is-on) .avatar { opacity: .15; }
 [data-stage="connection"] .node:not(.is-on) .node-name { opacity: 0; }
-.node.is-on .avatar { border: 2px solid var(--white); box-shadow: 0 0 24px rgba(255, 255, 255, .6); }
+.node.is-on .avatar { border: 2px solid var(--brand-a); box-shadow: 0 0 24px rgba(79, 124, 255, .6); }
 .node.is-on .node-name { opacity: 1; font-weight: 600; }
 
 
 /* links: a line from the center out to the node */
 .link {
-  --turn: calc(var(--angle) + var(--drift));
   position: absolute; left: 50%; top: 50%; z-index: 3;
-  width: calc(var(--radius) * var(--pulse) * var(--grow)); height: 0;
-  transform: rotate(var(--turn));
+  width: var(--radius); height: 0;
+  transform: rotate(var(--angle));
   transform-origin: 0 0;
-  transition: --grow .5s var(--ease);
 }
-[data-ring="1"] .link[data-ring="1"],
-[data-ring="2"] .link[data-ring="2"],
-[data-ring="3"] .link[data-ring="3"] { --grow: 1.06; }
-
 .link-line {
   position: absolute; left: 0; top: -1px;
   width: 100%; height: 2px;
-  background: var(--white);
-  box-shadow: 0 0 8px rgba(255, 255, 255, .6);   /* glow */
+  background: var(--brand);
   transform: scaleX(0); transform-origin: left;
   transition: transform .5s var(--ease);
 }
@@ -397,14 +238,7 @@ textarea::placeholder {
 
 /* ---------- hints ---------- */
 
-.hint { 
-  display: none;
-  text-align: center;
-  color: var(--white);
-  font-size: 24px;
-  font-weight: 600;
-  margin: 30px 14%;
-}
+.hint { display: none; margin-top: 22px; text-align: center; color: var(--ink-dim); font-size: 15px; }
 [data-stage="search"] .hint[data-for="search"],
 [data-stage="inner"]  .hint[data-for="inner"],
 [data-stage="rings"]  .hint[data-for="rings"],
@@ -414,7 +248,7 @@ textarea::placeholder {
 
 /* ---------- connection card ---------- */
 
-/*#card {
+#card {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   max-width: 480px; margin: 0 auto;
   padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
@@ -423,40 +257,11 @@ textarea::placeholder {
   border-radius: 24px 24px 0 0;
   transform: translateY(110%);
   transition: transform .45s var(--ease);
-}*/
-/*#card {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0; 
-    z-index: 30;
-    max-width: 360px;
-    margin: 0 4%;
-    padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
-    border-radius: 100px;
-    transform: translateY(110%);
-    transition: transform .45s var(--ease);
-    background: rgba(0, 0, 0, .4);
-}*/
-#card {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 20px;
-    z-index: 30;
-    max-width: 360px;
-    margin: 0 auto;
-    padding: 16px 18px;
-    border-radius: 14px;
-    transform: translateY(110%);
-    transform: translateY(calc(100% + 40px));
-    transition: transform .45s var(--ease);
-    background: rgba(0, 0, 0, .3);
 }
 [data-stage="connection"] #card { transform: none; }
 
 .card-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
-.card-title { font-size: 24px; font-weight: 600; margin: 0 0 2px 0; }
+.card-title { font-size: 24px; font-weight: 600; margin: 4px 0 12px; }
 .card-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; font-size: 14px; }
 .card-path li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
 .card-path li.is-via { border: 1px solid var(--brand-a); }
@@ -465,11 +270,6 @@ textarea::placeholder {
 .card-why { margin: 14px 0 18px; font-size: 16px; color: var(--ink-dim); }
 .card-actions { display: flex; gap: 10px; }
 
-
-.card-head { display: flex; align-items: center; gap: 16px; }
-.card-head .avatar { --dot: 64px; }
-.card-head-text { min-width: 0; }
-.card-via { font-size: 15px; margin-bottom: 8px; }
 
 /* ---------- buttons ---------- */
 
