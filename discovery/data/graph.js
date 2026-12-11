@@ -10,9 +10,9 @@ window.NW_GRAPH = {
   },
 
   "rings": {
-    "1": { "label": "Members & side projects", "edgeTypes": ["member_of", "contributed_to", "became"], "max": 6 },
-    "2": { "label": "Label & era",             "edgeTypes": ["released_on", "signed_to", "produced", "designed", "founded", "co_owned", "played_at"], "max": 5 },
-    "3": { "label": "Adjacent acts",           "edgeTypes": ["adjacent"], "max": 3 }
+    "1": { "label": "Members & Side Projects", "edgeTypes": ["member_of", "contributed_to", "became"], "max": 6 },
+    "2": { "label": "Labels & Era",             "edgeTypes": ["released_on", "signed_to", "produced", "designed", "founded", "co_owned", "played_at"], "max": 5 },
+    "3": { "label": "Kindred Sounds",           "edgeTypes": ["adjacent"], "max": 3 }
   },
 
   "nodes": [
