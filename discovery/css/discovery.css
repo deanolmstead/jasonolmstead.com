@@ -172,7 +172,7 @@ textarea::placeholder {
 .orbit {
   position: relative;
   width: var(--size); height: var(--size);
-  margin: 30px auto 20px auto;
+  margin: 20px auto 12px auto;
 }
 
 /* ---------- idle motion ----------
