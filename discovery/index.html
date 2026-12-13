@@ -8,7 +8,7 @@
   <title>Music Discovery · Prototype</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
-  <link rel="stylesheet" href="css/discovery.css?v=6">
+  <link rel="stylesheet" href="css/discovery.css?v=7">
 </head>
 
 <!--
@@ -24,6 +24,9 @@
   TEXT FILLS (JS writes the seed artist's name into these, anywhere on the page)
   .seed-name         New Order
   .seed-possessive   New Order’s / The Smiths’
+
+  SHARED STYLES
+  .glass             frosted blur surface (card, search results, mini player, nav)
 -->
 
 <body>
@@ -45,7 +48,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
           </button>
         </div>
-        <ul id="suggestions"></ul>
+        <ul id="suggestions" class="glass"></ul>
       </div>
     </header>
 
@@ -65,7 +68,7 @@
     <p class="hint" data-for="rings">Tap a ring to see artist connections.</p>
     <p class="hint" data-for="ring" id="ring-label"></p>
 
-    <article id="card"></article>
+    <article id="card" class="glass"></article>
   </section>
 
   <!-- ARTIST PAGE -->
@@ -74,7 +77,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="data/graph.js?v=6"></script>
-<script src="js/discovery.js?v=6"></script>
+<script src="data/graph.js?v=7"></script>
+<script src="js/discovery.js?v=7"></script>
 </body>
 </html>

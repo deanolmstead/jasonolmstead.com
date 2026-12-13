@@ -1,7 +1,7 @@
 /* ==========================================================
    New Worlds / Discovery
    States live on #discovery[data-stage] and [data-ring].
-   See the comment block at the top of discovery.html.
+   See the comment block at the top of index.html.
    ========================================================== */
 
 :root {
@@ -16,6 +16,10 @@
   --brand-b: #9b6bff;
   --brand: linear-gradient(135deg, var(--brand-a), var(--brand-b));
   --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* glass: frosted surfaces (card, search results, mini player, nav) */
+  --glass-tint: rgba(0, 0, 0, .35);
+  --glass-blur: blur(16px);
 
   /* orbit geometry */
   --size: min(92vw, 400px);
@@ -48,6 +52,15 @@ body::before {
 
 /* keep anything that pokes past the screen edge from widening the page */
 #app { overflow-x: clip; }
+
+/* ---------- glass ----------
+   Add class="glass" to any surface that should frost what's behind it.
+   Tune every surface at once with --glass-tint and --glass-blur in :root. */
+.glass {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+          backdrop-filter: var(--glass-blur);
+}
 
 /* ---------- top + search ---------- */
 
@@ -120,10 +133,7 @@ body::before {
   right: 0;
   top: calc(100% + 8px);
   list-style: none;
-  background: rgba(0, 0, 0, .35);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-radius: 10px;
+  border-radius: 10px;   /* background + blur come from .glass */
   overflow: hidden;
 }
 
@@ -454,10 +464,7 @@ textarea::placeholder {
     max-width: 360px;
     margin: 0 auto;
     padding: 12px 20px 12px 20px;
-    border-radius: 100px;
-    background: rgba(0, 0, 0, .35);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    border-radius: 100px;   /* background + blur come from .glass */
     bottom: calc(20px + env(safe-area-inset-bottom));
     opacity: 0;
     transform: translateY(24px);

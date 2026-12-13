@@ -33,7 +33,7 @@ $(function () {
   $.each(NW.graph.nodes, function (i, n) { NW.byId[n.id] = n; });
   bindEvents();
 
-  // deep link: discovery.html?artist=new-order
+  // deep link: index.html?artist=new-order (or /musicapp/?artist=new-order)
   var start = new URLSearchParams(location.search).get("artist");
   if (start && NW.byId[start]) pickArtist(start);
 });
