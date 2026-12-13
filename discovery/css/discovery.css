@@ -399,7 +399,10 @@ textarea::placeholder {
 
 /* connection: only the selected node stays bright */
 /*[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .15; }*/
-[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .5; }
+/*[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .5; }*/
+
+/* connection: the others step back by size, not opacity */
+[data-stage="connection"] .node:not(.is-on) .avatar { transform: translate(-50%, -50%) scale(.8); }
 [data-stage="connection"] .node:not(.is-on) .node-name { opacity: 0; }
 .node.is-on .avatar { border: 2px solid var(--white); box-shadow: 0 0 24px rgba(255, 255, 255, .6); }
 .node.is-on .node-name { opacity: 1; font-weight: 600; }
@@ -510,6 +513,7 @@ textarea::placeholder {
     transform: translateY(calc(100% + 40px));
     transition: transform .45s var(--ease);
     background: rgba(0, 0, 0, .3);
+    bottom: calc(20px + env(safe-area-inset-bottom));
 }
 [data-stage="connection"] #card { transform: none; }
 
