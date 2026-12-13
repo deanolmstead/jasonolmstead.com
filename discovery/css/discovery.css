@@ -398,11 +398,36 @@ textarea::placeholder {
 [data-ring="3"] .node[data-ring="3"] .node-name { opacity: 1; }
 
 /* connection: only the selected node stays bright */
-[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .15; }
+/*[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .15; }*/
+[data-stage="connection"] .node:not(.is-on) .avatar { opacity: .5; }
 [data-stage="connection"] .node:not(.is-on) .node-name { opacity: 0; }
 .node.is-on .avatar { border: 2px solid var(--white); box-shadow: 0 0 24px rgba(255, 255, 255, .6); }
 .node.is-on .node-name { opacity: 1; font-weight: 600; }
 
+/* CARD BUTTONS: X in the corner closes, expand arrow opens the artist page */
+.card-close {
+  position: absolute; top: 8px; right: 8px;
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  color: var(--white-50);
+}
+.card-open {
+  display: grid; place-items: center;
+  flex: none;
+  width: 44px; height: 44px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(255, 255, 255, .1);
+}
+.card-close svg, .card-open svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+.card-close:hover { color: var(--white); }
+.card-open:hover  { background: rgba(255, 255, 255, .2); }
+.card-head { padding-right: 24px; }          /* keeps the text clear of the X */
 
 /* links: a line from the center out to the node */
 .link {

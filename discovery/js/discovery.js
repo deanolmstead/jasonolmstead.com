@@ -19,6 +19,13 @@ var NW = {
 var RING_START = { 1: -90, 2: -54, 3: -90 };
 
 
+// small inline icons, drawn with currentColor so CSS sets their color
+var ICON = {
+  close:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>'
+};
+
+
 /* ---------- boot ---------- */
 
 $(function () {
@@ -63,14 +70,15 @@ function bindEvents() {
     pickArtist($(this).data("id"));
   });
 
-  // 3. center: opens the rings, or steps back out of a focused ring
+  // 3. center: first tap opens the rings and then ring 1; later taps step back out of a focused ring
   $("#center").on("click", function () {
+    if ($("#discovery").attr("data-stage") === "inner") return openRings();
     setStage("rings");
   });
 
-  // 4. tap a ring band to focus it (first tap anywhere opens the rings)
+  // 4. tap a ring band to focus it (first tap anywhere opens the rings, same as the center)
   $(".ring").on("click", function () {
-    if ($("#discovery").attr("data-stage") === "inner") return setStage("rings");
+    if ($("#discovery").attr("data-stage") === "inner") return openRings();
     focusRing($(this).data("ring"));
   });
 
@@ -170,6 +178,20 @@ function resetSearch() {
 }
 
 
+/* ---------- 3. open the rings ----------
+   All three rings draw in, then the closest ring (1) shows its connections.
+   RING1_DELAY matches the rings' draw-in so the faces arrive right after. */
+
+var RING1_DELAY = 450;
+
+function openRings() {
+  setStage("rings");
+  setTimeout(function () {
+    if ($("#discovery").attr("data-stage") === "rings") focusRing(1);   // skip if they've moved on (searched, tapped a ring)
+  }, RING1_DELAY);
+}
+
+
 /* ---------- 4. focus a ring ---------- */
 
 function focusRing(ring) {
@@ -216,8 +238,10 @@ function showConnection(id) {
       (canOpen ? '<button class="btn btn-primary" data-action="artist" data-id="' + id + '">Go to ' + node.name + '</button>' : '') +
     '</div>'
   );*/
-  /* Removed extra text from cards*/
+  /* Removed extra text from cards.
+     X closes back to the ring; the expand arrow opens the artist page (artists only, not labels or places) */
   $("#card").html(
+    '<button class="card-close" data-action="back" aria-label="Close">' + ICON.close + '</button>' +
     '<div class="card-head">' +
       avatar(node) +
       '<div class="card-head-text">' +
@@ -226,6 +250,7 @@ function showConnection(id) {
         /*'<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +*/
         '<p class="card-eyebrow">' + NW.graph.rings[entry.ring].label + '</p>' +
       '</div>' +
+      (canOpen ? '<button class="card-open" data-action="artist" data-id="' + id + '" aria-label="Go to ' + node.name + '">' + ICON.expand + '</button>' : '') +
     '</div>'
   );
 
