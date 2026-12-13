@@ -245,10 +245,10 @@ function showConnection(id) {
     '<div class="card-head">' +
       avatar(node) +
       '<div class="card-head-text">' +
+        '<p class="card-eyebrow">' + NW.graph.rings[entry.ring].label + '</p>' +
         '<h2 class="card-title">' + node.name + '</h2>' +
         (entry.via.length ? '<p class="card-via">' + viaNames(entry.via) + '</p>' : '') +
         /*'<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +*/
-        '<p class="card-eyebrow">' + NW.graph.rings[entry.ring].label + '</p>' +
       '</div>' +
       (canOpen ? '<button class="card-open" data-action="artist" data-id="' + id + '" aria-label="Go to ' + node.name + '">' + ICON.expand + '</button>' : '') +
     '</div>'
