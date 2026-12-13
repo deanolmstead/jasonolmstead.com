@@ -247,15 +247,39 @@ function showConnection(id) {
       '<div class="card-head-text">' +
         '<p class="card-eyebrow">' + NW.graph.rings[entry.ring].label + '</p>' +
         '<h2 class="card-title">' + node.name + '</h2>' +
-        (entry.via.length ? '<p class="card-via">' + viaNames(entry.via) + '</p>' : '') +
-        /*'<p class="card-eyebrow">Ring ' + entry.ring + ' · ' + NW.graph.rings[entry.ring].label + '</p>' +*/
+        /* line 3: via names sit in a span so a long line can drift (see fitVia).
+           Always drawn so every card is the same height (see cardLine for the fallbacks). */
+        '<p class="card-via"><span>' + cardLine(entry) + '</span></p>' +
       '</div>' +
       (canOpen ? '<button class="card-open" data-action="artist" data-id="' + id + '" aria-label="Go to ' + node.name + '">' + ICON.expand + '</button>' : '') +
     '</div>'
   );
 
+  fitVia();
   setStage("connection", entry.ring);
 }
+
+/* CARD LINE 3, first one that exists:
+   1. via names ("Bernard Sumner & Phil Cunningham")
+   2. a short "tag" on the edge in graph.js (optional, wins over why)
+   3. the edge's "why" sentence
+   4. a blank space, so the card keeps its height */
+function cardLine(entry) {
+  if (entry.via.length) return viaNames(entry.via);
+  return entry.tag || entry.why || '&nbsp;';
+}
+
+/* LONG VIA LINE: if the names don't fit on one line, add .is-long to .card-via
+   (CSS fades the right edge and drifts the text) and set --shift to how far
+   it needs to slide to show the end. */
+function fitVia() {
+  var p = $("#card .card-via")[0];
+  if (!p) return;
+  var over = p.firstChild.scrollWidth - p.clientWidth;
+  $(p).toggleClass("is-long", over > 0);
+  p.style.setProperty("--shift", (over > 0 ? -over : 0) + "px");
+}
+$(window).on("resize", fitVia);
 
 
 /* ---------- 6. artist page ---------- */
@@ -340,7 +364,7 @@ function avatar(n) {
 
 /* ==========================================================
    GRAPH: build the three rings around a seed artist
-   Each entry: { id, ring, via: [node ids], why: "sentence" }
+   Each entry: { id, ring, via: [node ids], why: "sentence", tag: "short line" (optional) }
    A node appears once, in the closest ring it qualifies for.
    ========================================================== */
 
@@ -350,10 +374,10 @@ function buildRings(seedId) {
   var used = {}; used[seedId] = true;
   var rings = { 1: [], 2: [], 3: [] };
 
-  function add(ring, id, via, why) {
+  function add(ring, id, via, why, tag) {
     if (used[id] || !NW.byId[id]) return;
     used[id] = true;
-    rings[ring].push({ id: id, ring: ring, via: via, why: why });
+    rings[ring].push({ id: id, ring: ring, via: via, why: why, tag: tag });
   }
   function edges(test) { return $.grep(g.edges, test); }
   function name(id) { return NW.byId[id].name; }
@@ -389,14 +413,18 @@ function buildRings(seedId) {
 
   // RING 2: label & era (labels first, then their other artists, then shared crew)
   var hubs = [];
+  function labelTag(label) {   // a "tag" on the seed's signed_to edge for this label (graph.js), if there is one
+    var s = edges(function (e) { return e.type === "signed_to" && e.from === seedId && e.to === label; })[0];
+    return s && s.tag;
+  }
   $.each(edges(function (e) { return e.type === "released_on" && seedAlbums.indexOf(e.from) > -1; }), function (_, e) {
-    hubs.push({ id: e.to, why: seed.name + " released records on " + name(e.to), mates: "Label mates on " + name(e.to) });
+    hubs.push({ id: e.to, why: seed.name + " released records on " + name(e.to), tag: labelTag(e.to), mates: "Label mates on " + name(e.to) });
   });
   $.each(edges(function (e) { return e.type === "signed_to" && e.from === seedId; }), function (_, e) {
-    hubs.push({ id: e.to, why: "Signed to " + name(e.to), mates: "Label mates on " + name(e.to) });
+    hubs.push({ id: e.to, why: "Signed to " + name(e.to), tag: e.tag, mates: "Label mates on " + name(e.to) });
   });
 
-  $.each(hubs, function (_, hub) { add(2, hub.id, [], hub.why); });
+  $.each(hubs, function (_, hub) { add(2, hub.id, [], hub.why, hub.tag); });
 
   $.each(hubs, function (_, hub) {
     $.each(g.edges, function (_, e) {
@@ -415,10 +443,10 @@ function buildRings(seedId) {
 
   // RING 3: scenes & sounds (hand-picked kindred acts, then the clubs and places the artist was part of)
   $.each(edges(function (e) { return e.type === "adjacent" && (e.from === seedId || e.to === seedId); }), function (_, e) {
-    add(3, e.from === seedId ? e.to : e.from, [], e.why);
+    add(3, e.from === seedId ? e.to : e.from, [], e.why, e.tag);
   });
   $.each(edges(function (e) { return (e.type === "co_owned" || e.type === "played_at") && e.from === seedId; }), function (_, e) {
-    add(3, e.to, [], e.why || seed.name + " played " + name(e.to));
+    add(3, e.to, [], e.why || seed.name + " played " + name(e.to), e.tag);
   });
 
   // cap each ring at its max from graph.js

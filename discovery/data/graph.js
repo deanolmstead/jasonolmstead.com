@@ -10,7 +10,7 @@ window.NW_GRAPH = {
   },
 
   "rings": {
-    "1": { "label": "Members & Side Projects", "edgeTypes": ["member_of", "contributed_to", "became"], "max": 6 },
+    "1": { "label": "Members & Projects", "edgeTypes": ["member_of", "contributed_to", "became"], "max": 6 },
     "2": { "label": "Labels & Era",             "edgeTypes": ["released_on", "signed_to", "produced", "designed", "founded"], "max": 5 },
     "3": { "label": "Scenes & Sounds",           "edgeTypes": ["adjacent", "co_owned", "played_at"], "max": 3 }
   },
@@ -125,6 +125,8 @@ window.NW_GRAPH = {
     { "from": "the-queen-is-dead",     "to": "rough-trade",      "type": "released_on" },
     { "from": "loveless",              "to": "creation-records", "type": "released_on" },
 
+    { "from": "new-order",          "to": "factory-records", "type": "signed_to",
+      "tag": "New Order's label from 1981 to 1992" },
     { "from": "happy-mondays",      "to": "factory-records", "type": "signed_to" },
     { "from": "the-durutti-column", "to": "factory-records", "type": "signed_to" },
     { "from": "a-certain-ratio",    "to": "factory-records", "type": "signed_to" },
@@ -132,7 +134,7 @@ window.NW_GRAPH = {
     { "from": "tony-wilson",    "to": "factory-records",       "type": "founded",  "year": 1978 },
     { "from": "tony-wilson",    "to": "the-hacienda",          "type": "founded",  "year": 1982 },
     { "from": "new-order",      "to": "the-hacienda",          "type": "co_owned",
-      "why": "New Order's money helped build the Haçienda" },
+      "why": "New Order helped finance the Haçienda" },
     { "from": "happy-mondays",  "to": "the-hacienda",          "type": "played_at" },
 
     { "from": "peter-saville",  "to": "power-corruption-lies", "type": "designed" },
@@ -142,6 +144,6 @@ window.NW_GRAPH = {
     { "from": "new-order", "to": "my-bloody-valentine", "type": "adjacent",
       "why": "Guitars meet the dance floor" },
     { "from": "new-order", "to": "pet-shop-boys", "type": "adjacent",
-      "why": "Synth-pop with a broken heart under it" }
+      "why": "Broken hearted synth-pop" }
   ]
 };

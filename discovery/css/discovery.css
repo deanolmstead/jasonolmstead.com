@@ -369,9 +369,10 @@ textarea::placeholder {
   border-radius: 12px;
 }
 
-/* node labels lean inward near the left and right edges so they stay on screen (data-side set in JS) */
-.node[data-side="left"] .node-name  { transform: translateX(calc(var(--dot) / -2)); }
-.node[data-side="right"] .node-name { transform: translateX(calc(-100% + var(--dot) / 2)); }
+/* outer ring only: labels lean inward near the left and right edges so they stay on screen
+   (data-side set in JS). Rings 1 and 2 keep centered labels. */
+.node[data-ring="3"][data-side="left"] .node-name  { transform: translateX(calc(var(--dot) / -2)); }
+.node[data-ring="3"][data-side="right"] .node-name { transform: translateX(calc(-100% + var(--dot) / 2)); }
 
 /* node visibility by stage */
 /*[data-stage="inner"] .node[data-ring="1"],
@@ -458,15 +459,18 @@ textarea::placeholder {
     z-index: 30;
     max-width: 360px;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 12px 20px 12px 20px;
     border-radius: 100px;
-    transform: translateY(110%);
-    transform: translateY(calc(100% + 40px));
-    transition: transform .45s var(--ease);
     background: rgba(0, 0, 0, .2);
     bottom: calc(20px + env(safe-area-inset-bottom));
+    /* hidden: invisible and nudged down, so nothing peeks out */
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition: transform .45s var(--ease), opacity .3s;
 }
-[data-stage="connection"] #card { transform: none; }
+/* shown: fades in and settles into place */
+[data-stage="connection"] #card { opacity: 1; transform: none; pointer-events: auto; }
 
 .card-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
 .card-title { font-size: 20px; font-weight: 500; line-height: 1; margin-bottom: 4px; }
@@ -477,12 +481,31 @@ textarea::placeholder {
 .card-path li + li::before { content: "→"; position: absolute; left: -17px; color: var(--ink-dim); }
 .card-why { margin: 14px 0 18px; font-size: 16px; color: var(--ink-dim); }
 .card-actions { display: flex; gap: 10px; }
-.card-head-text { min-width: 0; }
-.card-via { font-size: 14px; margin-bottom: 2px; }
+/*.card-head-text { flex: 1; min-width: 0; width: 192px; max-width: 192px; }*/
+.card-head-text { flex: 1 1 0%; min-width: 0; }
+.card-via { font-size: 14px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; }
+.card-via span { display: inline-block; padding-right: 28px; }   /* padding lets the last name clear the fade */
+
+/* LONG VIA LINE (.is-long set in JS): right edge fades out, and every so often
+   the text drifts left to show the rest, pauses, then drifts back */
+.card-via.is-long {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+.card-via.is-long span { animation: via-drift 10s ease-in-out 1.5s infinite; }
+@keyframes via-drift {
+  0%, 20%   { transform: translateX(0); }
+  40%, 65%  { transform: translateX(var(--shift)); }
+  85%, 100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-via.is-long span { animation: none; }
+}
 
 .card-head { display: flex; align-items: center; gap: 16px; }
 .card-head .avatar {
   --dot: 60px;
+  margin-left: -4px;
   border: solid 2px var(--white);
 }
 
@@ -505,7 +528,7 @@ textarea::placeholder {
   width: 38px;
   height: 38px;
   margin-left: 0;
-  margin-right: -26px;
+  margin-right: 0;
   border-radius: 50%;
   color: var(--white);
   background: rgba(255, 255, 255, .1);
@@ -528,7 +551,6 @@ textarea::placeholder {
 .card-close { display:none; }
 .card-close:hover { color: var(--white); }
 .card-open:hover  { background: rgba(255, 255, 255, .2); }
-.card-head { padding-right: 24px; }          /* keeps the text clear of the X */
 
 
 /* ---------- buttons ---------- */
@@ -565,7 +587,7 @@ textarea::placeholder {
 
 /* iPhone browsers (Safari + Chrome): lift the card above the floating toolbar */
 @supports (-webkit-touch-callout: none) {
-  #card { bottom: calc(100px + env(safe-area-inset-bottom)); }
+  #card { bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
 
 /* home-screen app: no browser toolbar, so just clear the home bar */
