@@ -358,7 +358,8 @@ function renderOrbit() {
 // circle with initials; a photo covers it when the file exists
 function avatar(n) {
   var img = (n.photo || n.art) ? '<img src="' + (n.photo || n.art) + '" alt="" onerror="this.remove()">' : '';
-  return '<span class="avatar">' + initials(n.name) + img + '</span>';
+  // data-type (artist, label, place...) lets CSS shape avatars anywhere they appear, like the card
+  return '<span class="avatar" data-type="' + n.type + '">' + initials(n.name) + img + '</span>';
 }
 
 
