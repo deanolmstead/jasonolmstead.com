@@ -473,8 +473,7 @@ textarea::placeholder {
 }
 /* in the pill-shaped card, a softer corner follows the curve of the left edge */
 #card .avatar:not([data-type="artist"]) { border-radius: 18px; }
-#card:has(.avatar:not([data-type="artist"])) { border-radius: 60px 100px 100px 60px; }
-/* shown: fades in and settles into place */
+#card:has(.avatar:not([data-type="artist"])) { border-radius: 70px 100px 100px 67
 [data-stage="connection"] #card { opacity: 1; transform: none; pointer-events: auto; }
 
 .card-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
