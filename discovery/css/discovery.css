@@ -55,11 +55,20 @@ body::before {
 
 /* ---------- glass ----------
    Add class="glass" to any surface that should frost what's behind it.
-   Tune every surface at once with --glass-tint and --glass-blur in :root. */
-.glass {
+   Tune every surface at once with --glass-tint and --glass-blur in :root.
+   The tint + blur live on a layer behind the content (::before), not on the element itself:
+   Safari can stop drawing an element that has a blur AND fades in with opacity, like the card. */
+.glass { isolation: isolate; }      /* keeps the ::before layer inside this element */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;            /* follows the card's pill / squircle corners */
   background: var(--glass-tint);
   -webkit-backdrop-filter: var(--glass-blur);
           backdrop-filter: var(--glass-blur);
+  pointer-events: none;
 }
 
 /* ---------- top + search ---------- */
@@ -444,7 +453,7 @@ textarea::placeholder {
   color: var(--white);
   font-size: 24px;
   font-weight: 600;
-  margin: 0px 10%;
+  margin: 0px 14%;
 }
 [data-stage="search"] .hint[data-for="search"],
 [data-stage="inner"]  .hint[data-for="inner"],
@@ -473,11 +482,12 @@ textarea::placeholder {
 }
 /* in the pill-shaped card, a softer corner follows the curve of the left edge */
 #card .avatar:not([data-type="artist"]) { border-radius: 18px; }
-#card:has(.avatar:not([data-type="artist"])) { border-radius: 70px 100px 100px 67
+#card:has(.avatar:not([data-type="artist"])) { border-radius: 60px 100px 100px 60px; }
+/* shown: fades in and settles into place */
 [data-stage="connection"] #card { opacity: 1; transform: none; pointer-events: auto; }
 
-.card-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
-.card-title { font-size: 20px; font-weight: 600; line-height: 1; margin-bottom: 4px; }
+.card-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
+.card-title { font-size: 20px; font-weight: 500; line-height: 1; margin-bottom: 4px; }
 .card-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; font-size: 14px; }
 .card-path li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
 .card-path li.is-via { border: 1px solid var(--brand-a); }
