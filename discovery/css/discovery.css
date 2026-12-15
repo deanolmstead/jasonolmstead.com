@@ -453,7 +453,7 @@ textarea::placeholder {
   color: var(--white);
   font-size: 24px;
   font-weight: 600;
-  margin: 0px 14%;
+  margin: 0px 8%;
 }
 [data-stage="search"] .hint[data-for="search"],
 [data-stage="inner"]  .hint[data-for="inner"],
