@@ -1739,6 +1739,11 @@ footer .icon:after {
     color: var(--white);
 }
 
+footer .logomark {
+    position: relative;
+    margin: 0 26px 0 0;
+}
+
 .copyright {
     color: var(--primary-muted);
     font-size: .6em;
@@ -3229,14 +3234,18 @@ body.theme-dark {
 
     .copyright {
         letter-spacing: .25em;
-    }
-
-    .copyright-title {
-        display: none;
+        flex-direction: column;
     }
 
     .copyright span.bullet {
         display: none;
+    }
+
+    footer .logomark {
+        width: 120px;
+        position: relative;
+        margin: 0 0 16px 0;
+        z-index: 0;
     }
 
     footer.is-inview .button-top {
