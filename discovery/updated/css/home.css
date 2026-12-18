@@ -14,16 +14,28 @@
 
 /* rings art sits at the top of the page and scrolls away with it
    (#home is the scrolling box, so anything absolute inside it moves with the content) */
+/*#home::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100dvh;
+  z-index: -1;
+  background: url(../img/bg_gradient_rings.jpg) center top / cover no-repeat;
+  pointer-events: none;
+}*/
+
 #home::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 100dvh;                   /* one screen tall, then the base gradient takes over */
+  aspect-ratio: 1170 / 1151;          /* the crop's size, so it never stretches */
   z-index: -1;
-  background: url(../img/bg_gradient_rings.jpg) center top / cover no-repeat;
+  background: url(../img/bg_rings.png) center top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent);
   pointer-events: none;
+  opacity: .4;
 }
-
 
 /* ---------- station cards ----------
    Three ringed artist photos break out of the top of the card.

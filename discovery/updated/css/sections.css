@@ -68,6 +68,7 @@
   letter-spacing: .02em;
   text-transform: uppercase;
   color: var(--ink-dim);
+  margin-bottom: -4px;
 }
 .section-title {
   display: inline-flex;
@@ -78,7 +79,12 @@
   line-height: 1.15;
   letter-spacing: -.03em;
 }
-.section-title .icon { width: 18px; height: 18px; stroke-width: 2.8; }
+.section-title .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+  margin-top: 5px;
+}
 
 /* buttons on the right of a section head (play, sort, filter) */
 .section-actions { display: flex; gap: 7px; margin-bottom: 2px; }
