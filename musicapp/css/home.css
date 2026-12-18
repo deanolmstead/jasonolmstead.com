@@ -1,0 +1,197 @@
+/* ==========================================================
+   New Worlds / Home
+   Loads after sections.css, which has the page header, section heads,
+   rows + page dots and .card (shared with Library).
+   States:
+     .station         --station-color     each station's color (from data/home.js)
+     .card            .is-playing         the station or mixtape in the mini player
+   ========================================================== */
+
+
+/* ---------- background ---------- */
+
+/* the base gradient from base.css stays fixed behind everything */
+
+/* rings art sits at the top of the page and scrolls away with it
+   (#home is the scrolling box, so anything absolute inside it moves with the content) */
+/*#home::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100dvh;
+  z-index: -1;
+  background: url(../img/bg_gradient_rings.jpg) center top / cover no-repeat;
+  pointer-events: none;
+}*/
+
+#home::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  aspect-ratio: 1170 / 1151;          /* the crop's size, so it never stretches */
+  z-index: -1;
+  background: url(../img/bg_rings.png) center top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  pointer-events: none;
+  opacity: .4;
+}
+
+/* ---------- station cards ----------
+   Three ringed artist photos break out of the top of the card.
+   The station color is a soft light rising from the bottom edge. */
+
+.station { width: 253px; padding-top: 70px; isolation: isolate; }   /* isolate keeps the ::before background inside the card */
+
+/* card background starts behind the lower half of the photos */
+/*.station::before {
+  content: "";
+  position: absolute;
+  inset: 70px 0 0;
+  z-index: -1;
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--station-color) 45%, transparent), transparent 55%),
+    linear-gradient(180deg, transparent, var(--surface) 40%);
+  box-shadow: inset 0 -3px 0 var(--station-color);
+}*/
+
+/* Updated gradient stops/colors + added mask image */
+.station::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 -2px 0 var(--station-color);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--station-color) 45%, rgba(0, 0, 0, .6)), rgba(0, 0, 0, .2) 85%), linear-gradient(180deg, rgba(0, 0, 0, .05), var(--surface) 30%);
+    inset: 40px 0 0;
+    -webkit-mask-image: linear-gradient(to top, #000 50%, transparent);
+    mask-image: linear-gradient(to top, #000 50%, transparent);
+}
+
+.station-art {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 100px;
+}
+
+/* each photo sits in a faint halo ring */
+/*.station-art .avatar {
+  position: absolute;
+  top: 50px;
+  border: 3px solid rgba(225, 230, 240, .7);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, .04), 0 0 0 13px rgba(255, 255, 255, .06);
+}*/
+
+/* Updated border width and box shadow */
+.station-art .avatar {
+    position: absolute;
+    top: 50px;
+    border: 2px solid rgba(225, 230, 240, .7);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, .02), 0 0 0 10px rgba(255, 255, 255, .04);
+}
+
+.station-art .avatar:nth-child(1) { --dot: 55px; left: calc(50% - 59px); }
+.station-art .avatar:nth-child(3) { --dot: 55px; left: calc(50% + 59px); }
+.station-art .avatar:nth-child(2) { --dot: 76px; left: 50%; z-index: 2; }
+
+/* photos pick up a wash of the station color (remove this block to show them untinted) */
+.station-art .avatar::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--station-color);
+  mix-blend-mode: color;
+  opacity: .45;
+}
+
+.station .round-btn {
+  position: absolute;
+  right: 2px;
+  top: 0px;
+  z-index: 3;
+}
+
+.station-body { padding: 34px 14px 16px; }
+.station-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.station-title .icon { width: 18px; height: 18px; }
+.station-artists {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* ---------- mixtape cards ----------
+   Three covers: the center one square, the sides cropped slices. No color, so they read differently from stations. */
+
+.mixtape {
+  width: 160px;
+  padding: 5px 10px 12px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, transparent, var(--surface) 35%);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .2) 35%); /* Black gradient */
+}
+
+.mixtape-art { display: flex; align-items: center; gap: 5px; height: 66px; }
+.mixtape-art .cover { height: 52px; flex: 1; aspect-ratio: auto; }
+.mixtape-art .cover:nth-child(2) { height: 66px; flex: none; aspect-ratio: 1; }
+
+.mixtape-art .cover:first-of-type {
+    border-radius: var(--radius-art) 0 0 var(--radius-art);
+}
+.mixtape-art .cover:last-of-type {
+    border-radius: 0 var(--radius-art) var(--radius-art) 0;
+}
+
+.mixtape-title {
+  margin: 12px 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.2em;           /* two lines, so every card is the same height */
+}
+.meta {
+  margin: 6px 4px 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.meta span + span::before { content: "\2022"; margin: 0 7px; opacity: .7; }
+
+
+/* ---------- album tiles (heavy rotation) ---------- */
+
+.album-tile { width: 167px; }
+.album-tile .cover { width: 100%; border-radius: 8px; }
+.album-tile-title,
+.album-tile-artist { margin-top: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.album-tile-artist { margin-top: 0; font-weight: 500; color: var(--ink-dim); }
+
+.home-artists { padding-top: 0; }
+
+/* ---------- the card that's playing ---------- */
+
+.card.is-playing .round-btn { background: var(--white); color: #1e2126; }

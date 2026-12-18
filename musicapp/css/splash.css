@@ -1,0 +1,55 @@
+/* ==========================================================
+   New Worlds / Splash
+   Plays once when the app opens (once per launch), then the app fades in.
+   js/splash.js adds the markup + html.intro before the page draws, so nothing flashes.
+   Timing matches the earlier prototype:
+     rings fade in from the center out   0.5s / 0.7s / 0.9s / 1.1s, 1s each
+     splash fades out                    starts 3s, 1s long
+     app fades in                        starts 3.5s, 1s long
+   Tap anywhere to skip. Art: img/splash/ (background + one PNG per ring).
+   ========================================================== */
+
+:root {
+  --splash-out: 3s;      /* when the splash starts fading away */
+  --app-in: 3.5s;        /* when the app starts fading in */
+}
+
+#splash {
+  position: fixed; inset: 0; z-index: 100;
+  background: #2b2f36 url(../img/splash/bg_splash.jpg) center / cover no-repeat;
+  animation: splash-fade-out 1s var(--splash-out) ease-in-out forwards;
+}
+
+/* rings: centered a little above the middle, sized as a share of the screen width (from the 1170px art) */
+.splash-ring {
+  position: absolute;
+  left: 50%; top: 46.5%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: splash-fade-in 1s ease-in-out forwards;
+}
+.splash-ring:nth-child(1) { width: 19.15vw; animation-delay: .5s; z-index: 3; }
+.splash-ring:nth-child(2) { width: 41.8vw;  animation-delay: .7s; z-index: 2; }
+.splash-ring:nth-child(3) { width: 65.04vw; animation-delay: .9s; z-index: 1; }
+.splash-ring:nth-child(4) { width: 88.12vw; animation-delay: 1.1s; }
+
+/* the app waits underneath, then fades in */
+html.intro #app,
+html.intro #player,
+html.intro .nav {
+  opacity: 0;
+  animation: splash-fade-in 1s var(--app-in) ease-in-out forwards;
+}
+
+/* skipped (tap): everything jumps to the end, quickly */
+html.skip #splash { animation: splash-fade-out .3s ease-in-out forwards; }
+html.skip #app, html.skip #player, html.skip .nav { animation-duration: .4s; animation-delay: 0s; }
+
+@keyframes splash-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-fade-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+/* motion turned down on the phone: a short fade, no ring build */
+@media (prefers-reduced-motion: reduce) {
+  .splash-ring { animation-delay: 0s; animation-duration: .01s; }
+  :root { --splash-out: .6s; --app-in: .6s; }
+}

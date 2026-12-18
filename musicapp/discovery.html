@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- home-screen app: name, icon, and the status bar drawn over the page (safe areas are already handled) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="New Worlds">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icons/apple_touch_icon.png">
+  <title>New Worlds · Discovery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+  <!-- shared first (base, then shell), then this view's own CSS so it can override -->
+  <link rel="stylesheet" href="css/base.css?v=1218c">
+  <link rel="stylesheet" href="css/shell.css?v=1218c">
+  <link rel="stylesheet" href="css/splash.css?v=1218c">
+  <link rel="stylesheet" href="css/sections.css?v=1218c">
+  <link rel="stylesheet" href="css/discovery.css?v=1218c">
+</head>
+
+<!--
+  VERSIONS: every css/js/data link ends in ?v=1218c. Before each push, change it on all
+  four pages (find + replace "?v=1218c") so phones load fresh copies of everything.
+
+  STATE HOOKS (set in js/discovery.js, styled in css/discovery.css)
+
+  #app          data-view    discovery | artist
+  #discovery    data-stage   search | typing | inner | rings | ring | connection
+                data-seed    "" | artist id    (who's in the center, e.g. new-order)
+                data-ring    "" | 1 | 2 | 3     (focused ring)
+  .node, .link  .is-on       (the selected connection)
+  .node         data-side    left | center | right   (where it sits; labels lean inward on the sides)
+
+  TEXT FILLS (JS writes the seed artist's name into these, anywhere on the page)
+  .seed-name         New Order
+  .seed-possessive   New Order’s / The Smiths’
+
+  SHARED (css/base.css, css/shell.css, css/sections.css, js/shell.js; see the notes at the top of index.html)
+  .page-top, .page-search   same header + search field as Home and Library
+  .glass             frosted blur surface (card, search results, mini player, nav)
+  #player            data-state   paused | playing
+  .nav-tab           .is-on       current tab (Discovery here)
+-->
+
+<body>
+
+<script src="js/icons.js?v=1218c"></script>   <!-- the icon set (js/icons.js) -->
+<script src="js/splash.js?v=1218c"></script>  <!-- opening animation, once per launch (css/splash.css) -->
+<main id="app" data-view="discovery">
+
+  <!-- DISCOVERY -->
+  <section id="discovery" data-stage="search" data-ring="" data-seed="">
+
+    <!-- same header as Home and Library; the line under the title swaps once an artist is picked (data-seed) -->
+    <header class="page-top">
+      <div class="page-heading">
+        <h1 class="page-title">Music Discovery</h1>
+        <p class="page-sub">
+          <span class="title-seeded"><span class="seed-possessive"></span> connections</span>
+        </p>
+      </div>
+      <button class="page-profile" aria-label="Profile" id="profile"></button>
+    </header>
+
+    <!-- same search field as Library; here the icon is a button (search-go) and suggestions drop below it -->
+    <div class="page-search">
+      <button class="icon-wrap" id="search-go" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      <input id="search" type="search" placeholder="Search an artist" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <ul id="suggestions" class="glass"></ul>
+    </div>
+
+    <!-- Rings stack largest first, so each ring's tap area is the band around its line -->
+    <div class="orbit">
+      <button class="ring" data-ring="3"></button>
+      <button class="ring" data-ring="2"></button>
+      <button class="ring" data-ring="1"></button>
+      <div id="links"></div>
+      <div id="nodes"></div>
+      <button class="center" id="center"></button>
+    </div>
+
+    <!-- One hint per stage; CSS shows the one matching data-stage -->
+    <!-- <p class="hint" data-for="search">Start with an artist you want to explore.</p>
+    <p class="hint" data-for="inner">Tap the center to open connection rings.</p>
+    <p class="hint" data-for="rings">Tap a ring to see artist connections.</p> -->
+    <p class="hint" data-for="search">Find an artist to explore.</p>
+    <p class="hint" data-for="inner">Tap center to expand rings.</p>
+    <!-- <p class="hint" data-for="rings">Tap a ring to see connections.</p> -->    
+    <p class="hint" data-for="ring" id="ring-label"></p>
+
+    <article id="card" class="glass"></article>
+  </section>
+
+</main>
+
+<!-- MINI PLAYER (every page) -->
+<aside id="player" class="glass" data-state="paused">
+  <span class="cover player-art"></span>
+  <div class="player-text">
+    <p class="player-title"></p>
+    <p class="player-artist"></p>
+  </div>
+  <button class="player-btn player-toggle" aria-label="Play or pause">
+    <svg class="icon icon-fill i-play"><use href="#i-play"/></svg>
+    <svg class="icon icon-fill i-pause"><use href="#i-pause"/></svg>
+  </button>
+  <button class="player-btn player-next" aria-label="Next song"><svg class="icon icon-fill"><use href="#i-next"/></svg></button>
+  <div class="player-progress"></div>
+</aside>
+
+<!-- BOTTOM NAV (every page): Home is index.html, Library is library.html, Discovery is this page -->
+<nav class="nav">
+  <div class="nav-tabs glass">
+    <a class="nav-tab" href="index.html" data-tab="home"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+    <a class="nav-tab" href="library.html" data-tab="library"><svg class="icon"><use href="#i-library"/></svg>Library</a>
+    <a class="nav-tab" href="discovery.html" data-tab="discovery"><svg class="icon"><use href="#i-discovery"/></svg>Discovery</a>
+  </div>
+  <a class="nav-search round-btn glass" href="discovery.html" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="data/graph.js?v=1218c"></script>
+<script src="data/home.js?v=1218c"></script>     <!-- for now: what the mini player shows -->
+<script src="js/shell.js?v=1218c"></script>
+<script src="js/discovery.js?v=1218c"></script>
+</body>
+</html>

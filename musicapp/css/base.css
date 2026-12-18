@@ -1,0 +1,155 @@
+/* ==========================================================
+   New Worlds / Base
+   Shared by every view: tokens, reset, type, glass, avatar.
+   Load this first, then shell.css, then the view's own CSS.
+   Values are measured from the Home comp (1170px export = 3x).
+   ========================================================== */
+
+:root {
+  /* color */
+  --bg-top: #1f2226;
+  --bg-mid: #373e45;
+  --bg-bottom: #2a2e33;
+  --white: #fff;
+  --ink: #fff;
+  --ink-dim: rgba(255, 255, 255, .62);
+  --ink-faint: rgba(255, 255, 255, .4);
+  --line: rgba(255, 255, 255, .12);
+  --surface: rgba(255, 255, 255, .07);       /* cards */
+  --surface-hi: rgba(255, 255, 255, .14);    /* buttons on cards, active tab */
+  --brand-a: #4f7cff;
+  --brand-b: #9b6bff;
+
+  /* glass: frosted surfaces (mini player, nav, Discovery card) */
+  --glass-tint: rgba(20, 22, 26, .55);
+  --glass-blur: blur(18px);
+
+  /* layout */
+  --gutter: 22px;            /* page side margin */
+  --gap: 10px;               /* space between cards in a row */
+  --radius-card: 12px;
+  --radius-art: 4px;         /* album covers */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* type */
+  --font: "Outfit", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+img { display: block; }
+ul, ol { list-style: none; }
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg-top);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* page background: dark top, lighter slate through the middle.
+   Fixed, so the screen is always covered. Page art (like the rings) goes on each
+   view's own ::before in its CSS file, so it scrolls away with the content. */
+/*body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+}*/
+
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  background: var(--bg-top) url(../img/bg_texture.jpg) center / cover no-repeat;
+}
+
+/* keep anything that pokes past the screen edge from widening the page */
+#app { overflow-x: clip; }
+
+
+/* ---------- icons ----------
+   Every icon is a <symbol> in the sprite at the top of the HTML.
+   Use: <svg class="icon"><use href="#i-play"/></svg>
+   Stroke icons follow currentColor; fill icons get .icon-fill. */
+
+.icon {
+  width: 24px; height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-fill { fill: currentColor; stroke: none; }
+
+
+/* ---------- glass ----------
+   Add class="glass" to any surface that should frost what's behind it.
+   The tint + blur sit on a layer behind the content (::before) because Safari
+   can stop drawing an element that has a blur AND fades in with opacity. */
+
+.glass { isolation: isolate; }
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+          backdrop-filter: var(--glass-blur);
+  pointer-events: none;
+}
+
+
+/* ---------- avatar ----------
+   Initials sit underneath; a photo, when it exists, covers them.
+   Artists are circles, everything else (labels, places, albums) is a squircle. */
+
+.avatar {
+  position: relative;
+  display: grid; place-items: center;
+  width: var(--dot, 40px); height: var(--dot, 40px);
+  flex: none;
+  border-radius: 50%;
+  background: var(--tint, #3a4049);
+  font-weight: 600; font-size: calc(var(--dot, 40px) * .32);
+  overflow: hidden;
+}
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar:not([data-type="artist"]) { border-radius: 8px; }
+
+
+/* ---------- album cover ----------
+   Square art; the color shows until the image loads (or if it's missing). */
+
+.cover {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: var(--radius-art);
+  background: var(--tint, #3a4049);
+  overflow: hidden;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ---------- round icon button (play, search...) ---------- */
+
+.round-btn {
+  display: grid; place-items: center;
+  width: var(--btn, 34px); height: var(--btn, 34px);
+  flex: none;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(30, 33, 38, .75);
+}
+.round-btn .icon { width: 45%; height: 45%; }
+.round-btn:active { transform: scale(.94); }

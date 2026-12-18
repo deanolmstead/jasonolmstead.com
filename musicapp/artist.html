@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2226">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- home-screen app: name, icon, and the status bar drawn over the page (safe areas are already handled) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="New Worlds">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icons/apple_touch_icon.png">
+  <title>New Worlds · Artist</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+  <link rel="stylesheet" href="css/base.css?v=1218c">
+  <link rel="stylesheet" href="css/shell.css?v=1218c">
+  <link rel="stylesheet" href="css/splash.css?v=1218c">
+  <link rel="stylesheet" href="css/sections.css?v=1218c">
+  <link rel="stylesheet" href="css/artist.css?v=1218c">
+</head>
+
+<!--
+  VERSIONS: every css/js/data link ends in ?v=1218c. Before each push, change it on all
+  four pages (find + replace "?v=1218c") so phones load fresh copies of everything.
+
+  FILES
+  Same shared files as index.html (base, shell, sections, icons), plus:
+  css/artist.css     this view
+  data/artists.js    one entry per artist: photo, colors, bio, albums
+  data/graph.js      fallback for artists not in artists.js (name + photo)
+  js/artist.js       fills the page from ?artist=id, runs follow, more, sort and play
+
+  OPEN IT WITH  artist.html?artist=new-order   (or tortoise, or any artist id in graph.js)
+
+  STATE HOOKS (set in JS, styled in CSS)
+  #artist       data-following   true | false   (Follow / Following pill)
+                data-bio         short | open   (MORE expands the bio)
+                data-sort        recent | az    (the sort button)
+  :root         --artist-accent  the play button color      (from data/artists.js)
+                --artist-tint    the page color             (from data/artists.js)
+  #app          data-tab         which nav tab stays lit while you're on this page
+-->
+
+<body>
+<script src="js/icons.js?v=1218c"></script>   <!-- the icon set (js/icons.js) -->
+<script src="js/splash.js?v=1218c"></script>  <!-- opening animation, once per launch (css/splash.css) -->
+
+<main id="app" data-view="artist" data-tab="library">
+
+  <!-- ARTIST -->
+  <section id="artist" class="view" data-following="false" data-bio="short" data-sort="recent">
+
+    <!-- big photo at the top; fades into the page tint and scrolls away -->
+    <div class="artist-photo"><img id="artist-hero" alt=""></div>
+
+    <button class="artist-back round-btn glass" aria-label="Back" id="artist-back"><svg class="icon"><use href="#i-back"/></svg></button>
+
+    <header class="artist-head">
+      <h1 class="artist-name" id="artist-name"></h1>
+      <button class="artist-shuffle" aria-label="Shuffle" id="artist-shuffle"><svg class="icon"><use href="#i-shuffle"/></svg></button>
+      <button class="artist-play round-btn" aria-label="Play" id="artist-play"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+    </header>
+
+    <p class="artist-bio">
+      <span id="artist-bio"></span>
+      <span class="artist-bio-more" id="artist-more-text"></span>
+      <button class="artist-more" id="artist-more"><span class="more-closed">More</span><span class="more-open">Less</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+    </p>
+
+    <!-- one pill per action; the Follow pill swaps its icon + label with #artist[data-following] -->
+    <div class="pills">
+      <button class="pill pill-follow" id="artist-follow">
+        <svg class="icon i-follow"><use href="#i-plus"/></svg><span class="pill-off">Follow</span>
+        <svg class="icon i-following"><use href="#i-check"/></svg><span class="pill-on">Following</span>
+      </button>
+      <a class="pill" id="artist-discovery" href="discovery.html"><svg class="icon"><use href="#i-discovery"/></svg>Discovery</a>
+      <button class="pill"><svg class="icon"><use href="#i-broadcast"/></svg>Stations</button>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2 class="section-title">Albums</h2>
+        </div>
+        <button class="round-btn is-light" style="--btn: 33px" aria-label="Sort" id="artist-sort"><svg class="icon"><use href="#i-filter"/></svg></button>
+      </div>
+      <div class="album-grid" id="artist-albums"></div>
+    </section>
+  </section>
+
+</main>
+
+<!-- MINI PLAYER (every page) -->
+<aside id="player" class="glass" data-state="paused">
+  <span class="cover player-art"></span>
+  <div class="player-text">
+    <p class="player-title"></p>
+    <p class="player-artist"></p>
+  </div>
+  <button class="player-btn player-toggle" aria-label="Play or pause">
+    <svg class="icon icon-fill i-play"><use href="#i-play"/></svg>
+    <svg class="icon icon-fill i-pause"><use href="#i-pause"/></svg>
+  </button>
+  <button class="player-btn player-next" aria-label="Next song"><svg class="icon icon-fill"><use href="#i-next"/></svg></button>
+  <div class="player-progress"></div>
+</aside>
+
+<!-- BOTTOM NAV (every page): Home is index.html, Library is library.html, Discovery is discovery.html -->
+<nav class="nav">
+  <div class="nav-tabs glass">
+    <a class="nav-tab" href="index.html" data-tab="home"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+    <a class="nav-tab" href="library.html" data-tab="library"><svg class="icon"><use href="#i-library"/></svg>Library</a>
+    <a class="nav-tab" href="discovery.html" data-tab="discovery"><svg class="icon"><use href="#i-discovery"/></svg>Discovery</a>
+  </div>
+  <a class="nav-search round-btn glass" href="discovery.html" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="data/home.js?v=1218c"></script>
+<script src="data/graph.js?v=1218c"></script>
+<script src="data/artists.js?v=1218c"></script>
+<script src="js/shell.js?v=1218c"></script>
+<script src="js/artist.js?v=1218c"></script>
+</body>
+</html>

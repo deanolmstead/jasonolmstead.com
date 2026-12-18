@@ -1,193 +1,149 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Music Discovery App - Prototype</title>
-
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2b2f36">
-<meta name="robots" content="noindex">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Music Discovery">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2226">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- home-screen app: name, icon, and the status bar drawn over the page (safe areas are already handled) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="New Worlds">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icons/apple_touch_icon.png">
+  <title>New Worlds · Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+  <link rel="stylesheet" href="css/base.css?v=1218c">
+  <link rel="stylesheet" href="css/shell.css?v=1218c">
+  <link rel="stylesheet" href="css/splash.css?v=1218c">
+  <link rel="stylesheet" href="css/sections.css?v=1218c">
+  <link rel="stylesheet" href="css/home.css?v=1218c">
 </head>
+
+<!--
+  VERSIONS: every css/js/data link ends in ?v=1218c. Before each push, change it on all
+  four pages (find + replace "?v=1218c") so phones load fresh copies of everything.
+
+  FILES
+  css/base.css      tokens, reset, icons, .glass, .avatar, .cover, .round-btn (every page)
+  css/shell.css     bottom nav + mini player (every page)
+  css/sections.css  page header, section heads, rows + dots, chips, list rows (Home + Library)
+  css/home.css      this view: station, mixtape and album cards
+  data/home.js      what's on Home: stations, mixtapes, albums, now playing (edit copy here)
+  js/shell.js       nav + mini player behavior, plus shared helpers (avatar, cover, row dots)
+  js/home.js        builds the rows from data/home.js, keeps the page dots in sync
+
+  STATE HOOKS (set in JS, styled in CSS)
+  #app          data-view    home | library | discovery | artist
+  .nav-tab      .is-on       current tab (shows its icon)
+  #player       data-state   paused | playing
+                --progress   how far into the song (0% to 100%)
+  .row-dots span .is-on      the dot for the card in view
+  .card         .is-playing  the station or mixtape loaded in the player
+
+  ICONS
+  js/icons.js holds every icon (loaded right after <body>). Swap a <symbol>'s paths for your own
+  and every page updates. Use one with: <svg class="icon"><use href="#i-play"/></svg>
+-->
+
 <body>
-  <main class="app no-scrollbar">
 
-    <!-- SPLASH -->
-    <img src="img/bg_splash.jpg" class="bg-fixed" alt="">
-    <section class="splash" aria-hidden="true">
-        <img src="img/01_ring_0_splash.png" class="ring ring-0" alt="">
-        <img src="img/01_ring_1_splash.png" class="ring ring-1" alt="">
-        <img src="img/01_ring_2_splash.png" class="ring ring-2" alt="">
-        <img src="img/01_ring_3_splash.png" class="ring ring-3" alt="">
-    </section>
+<script src="js/icons.js?v=1218c"></script>   <!-- the icon set (js/icons.js) -->
+<script src="js/splash.js?v=1218c"></script>  <!-- opening animation, once per launch (css/splash.css) -->
+
+<main id="app" data-view="home">
+
+  <!-- HOME -->
+  <section id="home" class="view">
     
-    <!-- HOME -->
-    <section data-screen="home" class="view home intro" hidden>
-      <img src="img/bg_default.jpg" class="bg-fixed" alt="">
-
-      <!-- TO DISCOVERY -->
-      <div class="slice">
-        <img src="img/section_discovery_rings.png" class="section-discovery-rings" alt="">
-        <img src="img/section_home_top.png" alt="">
-        <a class="hot" data-go="discovery" style="top: 88%;width: 40%;height: 12%;left: 30%;"></a>
+    <header class="page-top">
+      <div class="page-heading">
+        <h1 class="page-title">Good evening, <span class="user-name"></span></h1>
+        <!-- <p class="page-sub home-lead"></p> -->
       </div>
-      <!-- CAROUSEL: data-carousel makes this slice swipe left/right. The image must be exported wider than the
-           screen (extra cards off to the right). Optional: data-card="N" snaps to every N pt (card width + gap). -->
+      <button class="page-profile" aria-label="Profile" id="profile"></button>
+    </header>
+
+    <!-- Each section: eyebrow + title, page dots (or a play button), then a snapping row of cards -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Connected</p>
+          <a class="section-title" href="#">deep cuts <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="row-dots" data-for="stations"></div>
+      </div>
+      <div class="row" id="stations"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Your recent</p>
+          <a class="section-title" href="#">mixtapes <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="row-dots" data-for="mixtapes"></div>
+      </div>
+      <div class="row" id="mixtapes"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Albums on</p>
+          <a class="section-title" href="#">heavy rotation <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <button class="round-btn" style="--btn: 33px" aria-label="Play heavy rotation" data-play="albums"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+      </div>
+      <div class="row" id="albums"></div>
+    </section>
+
+    <!-- ARTISTS YOU'VE been spinning: round-photo rows, each opens the artist's page -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Artists you&#8217;ve</p>
+          <a class="section-title" href="library.html">been spinning <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+      </div>
+      <div class="list home-artists" id="home-artists"></div>
+    </section> 
       
-      <!-- DEEP CUTS -->
-      <div class="slice section-header">
-        <div class="section-title">        
-          <h3>Connected</h3>
-          <h1>Deep Cuts</h1>
-        </div>
-        <div class="section-actions">
-          <div class="pips">
-            <i class="on"></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-        </div>
-      </div>
-      <div class="slice scroll-stations" data-carousel>
-        <img src="img/section_stations.png" alt="">
-      </div>
-      <div class="slice section-header">
-        <div class="section-title">        
-          <h3>Same Roots</h3>
-          <h1>New Horizons</h1>
-        </div>
-        <div class="section-actions">
-        </div>
-      </div>        
-      <div class="slice">
-        <img src="img/section_samelabel.png" alt="">
-        <a class="hot" data-go="mbv" style="top: 0%;width: 100%;height: 100%;left: 0;"></a>
-      </div>
+  </section> 
 
-      <!-- THREAD -->
-      <div class="slice section-header">
-        <div class="section-title">        
-          <h3>Pulling</h3>
-          <h1>The Thread</h1>
-        </div>
-        <div class="section-actions">
-          <div class="pips">
-            <i class="on"></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-        </div>
-      </div>            
-      <div class="slice" data-carousel>
-        <img src="img/section_thread.png" alt="">
-      </div>
+</main>
 
-      <!-- RECENTLY PLAYED -->       
-      <div class="slice section-header">
-          <div class="section-title">
-            <h3>What You've</h3>
-            <h1>Been Spinning</h1>
-          </div>
-          <div class="section-actions">
-            <img src="icons/icon_play.png" class="icon" alt="">         
-          </div>
-      </div>   
-      <div class="slice scroll-spinning" data-carousel>
-        <img src="img/section_spinning.png" alt="">
-      </div>
-    </section>
+<!-- MINI PLAYER (every page) -->
+<aside id="player" class="glass" data-state="paused">
+  <span class="cover player-art"></span>
+  <div class="player-text">
+    <p class="player-title"></p>
+    <p class="player-artist"></p>
+  </div>
+  <button class="player-btn player-toggle" aria-label="Play or pause">
+    <svg class="icon icon-fill i-play"><use href="#i-play"/></svg>
+    <svg class="icon icon-fill i-pause"><use href="#i-pause"/></svg>
+  </button>
+  <button class="player-btn player-next" aria-label="Next song"><svg class="icon icon-fill"><use href="#i-next"/></svg></button>
+  <div class="player-progress"></div>
+</aside>
 
-    <!-- LIBRARY -->
-    <section data-screen="library" class="view library" hidden>
-      <img src="img/bg_default.jpg" class="bg-fixed" alt="">
-      <div class="slice">
-        <img src="img/section_library_top.png" alt="">        
-      </div>      
-      <div class="slice section-header">
-        <div class="section-title">
-          <h3>What's On</h3>
-          <h1>Heavy Rotation</h1>
-        </div>
-        <div class="section-actions">
-          <div class="pips">
-            <i class="on"></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-        </div>        
-      </div>      
-      <div class="slice scroll-stations" data-carousel>
-        <img src="img/section_stations.png" alt="">
-      </div>      
-      <div class="slice section-header">
-        <div class="section-title">        
-          <h3>What You've</h3>
-          <h1>Been Spinning</h1>
-        </div>
-        <div class="section-actions">
-          <img src="icons/icon_sort.png" class="icon" alt="">
-          <img src="icons/icon_filter.png" class="icon" alt="">         
-        </div>        
-      </div>
-      <div class="slice">
-        <img src="img/section_library_spinning.png" alt="">
-      </div>      
-    </section>
+<!-- BOTTOM NAV (every page): Home is index.html, Library is library.html, Discovery is discovery.html -->
+<nav class="nav">
+  <div class="nav-tabs glass">
+    <a class="nav-tab is-on" href="index.html" data-tab="home"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+    <a class="nav-tab" href="library.html" data-tab="library"><svg class="icon"><use href="#i-library"/></svg>Library</a>
+    <a class="nav-tab" href="discovery.html" data-tab="discovery"><svg class="icon"><use href="#i-discovery"/></svg>Discovery</a>
+  </div>
+  <a class="nav-search round-btn glass" href="discovery.html" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></a>
+</nav>
 
-    <!-- DISCOVERY -->
-    <section data-screen="discovery" class="view discovery" hidden>
-      <img src="img/bg_discovery.jpg" class="bg-fixed" alt="">
-      <div class="slice">
-        <img src="img/section_discovery_top.png" alt="">        
-      </div>
-      <div class="slice">
-        <img src="img/rings_discovery_empty.png" class="rings-all" alt="">        
-      </div>
-    </section>
-
-    <!-- MBV -->
-    <section data-screen="mbv" class="view mbv" hidden>
-      <img src="img/bg_mbv.jpg" class="bg-fixed" alt="">
-      <a class="hot" data-back="home" style="top: 60px;width: 10%;height: 40px;left: 4%;"></a>
-    </section>
-
-  </main>
-
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="nav-pill">
-      <a data-tab="home">
-        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5 12 3l9 8.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span>Home</span>
-      </a>
-      <a data-tab="library">
-        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.2 5.6l3.9.9-3.3 13.9-3.9-.9z"/></svg>
-        <span>Library</span>
-      </a>
-      <a data-tab="discovery">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg>
-        <span>Discovery</span>
-      </a>
-    </div>
-    <a class="nav-search" aria-label="Search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-    </a>
-  </nav>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/nw-utils.js"></script>
-  <script src="js/hot-measure.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="data/home.js?v=1218c"></script>
+<script src="data/library.js?v=1218c"></script>   <!-- for the artists list -->
+<script src="js/shell.js?v=1218c"></script>
+<script src="js/home.js?v=1218c"></script>
 </body>
 </html>
