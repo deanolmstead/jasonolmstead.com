@@ -106,6 +106,10 @@
   opacity: .45;
 }
 
+.station-art .avatar img {
+  filter: grayscale(1);
+}
+
 .station .round-btn {
   position: absolute;
   right: 2px;
@@ -179,7 +183,7 @@
   text-transform: uppercase;
   color: var(--ink-dim);
 }
-.meta span + span::before { content: "\2022"; margin: 0 7px; opacity: .7; }
+.meta span + span::before { content: "\2022"; margin: 0 7px; opacity: .5; }
 
 
 /* ---------- album tiles (heavy rotation) ---------- */

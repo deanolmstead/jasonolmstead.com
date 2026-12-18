@@ -39,13 +39,13 @@ window.NW_HOME = {
       ],
       artists: ["Tortoise", "The Sea and Cake", "Isotope 217", "Trans Am", "Stereolab"] },
 
-    { id: "shoegaze", name: "Shoegaze Essentials", color: "#b8338c",
+    { id: "60sguitar", name: "60's Psych Guitar", color: "#6c2a9b",
       faces: [
-        { name: "Slowdive",            photo: "img/artists/slowdive.jpg" },
-        { name: "My Bloody Valentine", photo: "img/artists/my_bloody_valentine.jpg" },
-        { name: "Lush",       photo: "img/artists/lush.jpg" }
+        { name: "Pink Floyd",       photo: "img/artists/pink_floyd.jpg" },
+        { name: "Jimi Hendrix", photo: "img/artists/jimi_hendrix.jpg" },        
+        { name: "The Kinks",            photo: "img/artists/the_kinks.jpg" }
       ],
-      artists: ["My Bloody Valentine", "Slowdive", "Lush", "Cocteau Twins", "Ride"] }
+      artists: ["Jimi Hendrix", "Pink Floyd", "The Kinks", "The Beatles", "The Yardbirds"] }
 
   ],
 
@@ -59,14 +59,13 @@ window.NW_HOME = {
         { art: "img/albums/preoccupations.jpg",         color: "#3e7abe" }
       ] },
 
-    { id: "walls-of-fuzz", name: "Walls of Fuzz + Other Weirdness", songs: 39, length: "3h 42m",
+    { id: "walls-of-fuzz", name: "Fuzzed Out + Other Weirdness", songs: 39, length: "3h 42m",
       covers: [
         { art: "img/albums/fantasy_country.jpg", color: "#6fb7a4" },
         { art: "img/albums/mbv.jpg",          color: "#d8337f" },
         { art: "img/albums/see_through_you.jpg",   color: "#c2306e" }
       ] },
 
-    // PLACEHOLDER (cropped off the comp)
     { id: "sunday-morning", name: "Sunday Morning Jams", songs: 13, length: "52m",
       covers: [
         { art: "img/albums/until_the_hunter.jpg",  color: "#4f8f80" },
@@ -74,7 +73,7 @@ window.NW_HOME = {
         { art: "img/albums/power_corruption_lies.jpg", color: "#6d6450" }
       ] },
 
-    { id: "fire-light", name: "Fire Light Slow Dance", songs: 21, length: "1h 47m",
+    { id: "fire-light", name: "Low Light Slowdown", songs: 21, length: "1h 47m",
       covers: [
         { art: "img/albums/greater_wings.jpg", color: "#111" },
         { art: "img/albums/way_out_weather.jpg",          color: "#9fd6e2" },
