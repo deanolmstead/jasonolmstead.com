@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2226">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>New Worlds · Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+  <link rel="stylesheet" href="css/base.css?v=1">
+  <link rel="stylesheet" href="css/shell.css?v=2">
+  <link rel="stylesheet" href="css/sections.css?v=2">
+  <link rel="stylesheet" href="css/library.css?v=1">
+</head>
+
+<!--
+  FILES
+  Same shared files as home.html (base, shell, sections, icons), plus:
+  css/library.css    this view
+  data/library.js    on repeat songs, artists, albums (mixtapes + stations come from data/home.js)
+  js/library.js      builds the row and the list, runs the chips, search and sort
+
+  STATE HOOKS (set in JS, styled in CSS)
+  #library      data-filter  artists | albums | mixtapes | stations   (the chip that's on)
+                data-sort    recent | az                              (the sort button)
+  .chip         .is-on       the selected chip
+  .list-row     data-type    artist | album | mixtape | station
+  (plus the shared ones listed in home.html: #player, .nav-tab, .row-dots)
+-->
+
+<body>
+<script src="js/icons.js?v=1"></script>   <!-- the icon set (js/icons.js) -->
+
+<main id="app" data-view="library">
+
+  <!-- LIBRARY -->
+  <!-- data-filter sets which list shows first: albums | artists | mixtapes | stations -->
+  <section id="library" class="view" data-filter="albums" data-sort="recent">
+    <!-- <div class="page-rings" aria-hidden="true"></div> -->
+
+    <header class="page-top">
+      <div class="page-heading">
+        <h1 class="page-title">Your Library</h1>
+      </div>
+      <button class="page-profile" aria-label="Profile" id="profile"></button>
+    </header>
+
+    <label class="page-search">
+      <span class="icon-wrap"><svg class="icon"><use href="#i-search"/></svg></span>
+      <input id="lib-search" type="search" placeholder="Search your collection" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </label>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Songs you&#8217;ve had</p>
+          <h2 class="section-title">on repeat</h2>
+        </div>
+        <button class="round-btn" style="--btn: 33px" aria-label="Play on repeat" data-play="repeat"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+      </div>
+      <div class="row" id="on-repeat" style="--gap: 17px"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">What you&#8217;ve</p>
+          <h2 class="section-title">been spinning</h2>
+        </div>
+        <div class="section-actions">
+          <button class="round-btn is-light" style="--btn: 33px" aria-label="Filters"><svg class="icon"><use href="#i-sliders"/></svg></button>
+          <button class="round-btn is-light" style="--btn: 33px" aria-label="Sort" id="lib-sort"><svg class="icon"><use href="#i-filter"/></svg></button>
+        </div>
+      </div>
+
+      <!-- data-filter on each chip matches #library[data-filter]. Reorder chips freely;
+           the one matching #library's data-filter starts selected. -->
+      <div class="chips">
+        <button class="chip" data-filter="albums">Albums</button>
+        <button class="chip" data-filter="artists">Artists</button>
+        <button class="chip" data-filter="mixtapes">Mixtapes</button>
+        <button class="chip" data-filter="stations">Stations</button>
+      </div>
+
+      <div class="list" id="lib-list"></div>
+    </section>
+  </section>
+
+</main>
+
+<!-- MINI PLAYER (every page) -->
+<aside id="player" class="glass" data-state="paused">
+  <span class="cover player-art"></span>
+  <div class="player-text">
+    <p class="player-title"></p>
+    <p class="player-artist"></p>
+  </div>
+  <button class="player-btn player-toggle" aria-label="Play or pause">
+    <svg class="icon icon-fill i-play"><use href="#i-play"/></svg>
+    <svg class="icon icon-fill i-pause"><use href="#i-pause"/></svg>
+  </button>
+  <button class="player-btn player-next" aria-label="Next song"><svg class="icon icon-fill"><use href="#i-next"/></svg></button>
+  <div class="player-progress"></div>
+</aside>
+
+<!-- BOTTOM NAV (every page): Home is home.html, Library is library.html, Discovery is index.html -->
+<nav class="nav">
+  <div class="nav-tabs glass">
+    <a class="nav-tab" href="home.html" data-tab="home"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+    <a class="nav-tab" href="library.html" data-tab="library"><svg class="icon"><use href="#i-library"/></svg>Library</a>
+    <a class="nav-tab" href="index.html" data-tab="discovery"><svg class="icon"><use href="#i-discovery"/></svg>Discovery</a>
+  </div>
+  <a class="nav-search round-btn glass" href="index.html" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="data/home.js?v=1"></script>
+<script src="data/library.js?v=2"></script>
+<script src="js/shell.js?v=5"></script>
+<script src="js/library.js?v=3"></script>
+</body>
+</html>

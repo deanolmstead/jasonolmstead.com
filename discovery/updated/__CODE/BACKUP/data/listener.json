@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "notes": "One demo listener. 'spins' is a rolling recent window (counts per artist), which is what Home's 'because you've been spinning' logic reads."
+  },
+  "id": "demo",
+  "name": "Jason",
+  "spins": {
+    "window": "last-14-days",
+    "byArtist": {
+      "new-order": 42,
+      "joy-division": 18,
+      "the-smiths": 9
+    }
+  },
+  "library": {
+    "albums": ["power-corruption-lies", "technique", "unknown-pleasures", "the-queen-is-dead"],
+    "artists": ["new-order", "joy-division", "the-smiths"]
+  },
+  "following": ["new-order", "joy-division"],
+  "mixtapes": []
+}

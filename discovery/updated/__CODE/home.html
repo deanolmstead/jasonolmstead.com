@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2226">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>New Worlds · Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+  <link rel="stylesheet" href="css/base.css?v=1">
+  <link rel="stylesheet" href="css/shell.css?v=2">
+  <link rel="stylesheet" href="css/sections.css?v=2">
+  <link rel="stylesheet" href="css/home.css?v=2">
+</head>
+
+<!--
+  FILES
+  css/base.css      tokens, reset, icons, .glass, .avatar, .cover, .round-btn (every page)
+  css/shell.css     bottom nav + mini player (every page)
+  css/sections.css  page header, section heads, rows + dots, chips, list rows (Home + Library)
+  css/home.css      this view: station, mixtape and album cards
+  data/home.js      what's on Home: stations, mixtapes, albums, now playing (edit copy here)
+  js/shell.js       nav + mini player behavior, plus shared helpers (avatar, cover, row dots)
+  js/home.js        builds the rows from data/home.js, keeps the page dots in sync
+
+  STATE HOOKS (set in JS, styled in CSS)
+  #app          data-view    home | library | discovery | artist
+  .nav-tab      .is-on       current tab (shows its icon)
+  #player       data-state   paused | playing
+                --progress   how far into the song (0% to 100%)
+  .row-dots span .is-on      the dot for the card in view
+  .card         .is-playing  the station or mixtape loaded in the player
+
+  ICONS
+  js/icons.js holds every icon (loaded right after <body>). Swap a <symbol>'s paths for your own
+  and every page updates. Use one with: <svg class="icon"><use href="#i-play"/></svg>
+-->
+
+<body>
+
+<script src="js/icons.js?v=1"></script>   <!-- the icon set (js/icons.js) -->
+
+<main id="app" data-view="home">
+
+  <!-- HOME -->
+  <section id="home" class="view">
+    <!-- <div class="page-rings" aria-hidden="true"></div> -->
+
+    <header class="page-top">
+      <div class="page-heading">
+        <h1 class="page-title">Welcome back, <span class="user-name"></span></h1>
+        <!-- <p class="page-sub home-lead"></p> -->
+      </div>
+      <button class="page-profile" aria-label="Profile" id="profile"></button>
+    </header>
+
+    <!-- Each section: eyebrow + title, page dots (or a play button), then a snapping row of cards -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Connected</p>
+          <a class="section-title" href="#">deep cuts <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="row-dots" data-for="stations"></div>
+      </div>
+      <div class="row" id="stations"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Your recent</p>
+          <a class="section-title" href="#">mixtapes <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="row-dots" data-for="mixtapes"></div>
+      </div>
+      <div class="row" id="mixtapes"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="eyebrow">Albums on</p>
+          <a class="section-title" href="#">heavy rotation <svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <button class="round-btn" style="--btn: 33px" aria-label="Play heavy rotation" data-play="albums"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+      </div>
+      <div class="row" id="albums"></div>
+    </section>
+  </section>
+
+</main>
+
+<!-- MINI PLAYER (every page) -->
+<aside id="player" class="glass" data-state="paused">
+  <span class="cover player-art"></span>
+  <div class="player-text">
+    <p class="player-title"></p>
+    <p class="player-artist"></p>
+  </div>
+  <button class="player-btn player-toggle" aria-label="Play or pause">
+    <svg class="icon icon-fill i-play"><use href="#i-play"/></svg>
+    <svg class="icon icon-fill i-pause"><use href="#i-pause"/></svg>
+  </button>
+  <button class="player-btn player-next" aria-label="Next song"><svg class="icon icon-fill"><use href="#i-next"/></svg></button>
+  <div class="player-progress"></div>
+</aside>
+
+<!-- BOTTOM NAV (every page): Home is home.html, Library is library.html, Discovery is index.html -->
+<nav class="nav">
+  <div class="nav-tabs glass">
+    <a class="nav-tab is-on" href="home.html" data-tab="home"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+    <a class="nav-tab" href="library.html" data-tab="library"><svg class="icon"><use href="#i-library"/></svg>Library</a>
+    <a class="nav-tab" href="index.html" data-tab="discovery"><svg class="icon"><use href="#i-discovery"/></svg>Discovery</a>
+  </div>
+  <a class="nav-search round-btn glass" href="index.html" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="data/home.js?v=1"></script>
+<script src="js/shell.js?v=5"></script>
+<script src="js/home.js?v=4"></script>
+</body>
+</html>

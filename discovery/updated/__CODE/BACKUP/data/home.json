@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "notes": "Home sections in display order. Each section names a rule; the JS runs the rule against graph.json + listener.json. Headers marked draft are placeholders."
+  },
+  "sections": [
+    { "id": "mixtapes", "header": "Your mixtapes, lately", "draft": true,
+      "rule": "listener-mixtapes", "limit": 4 },
+
+    { "id": "spinning", "header": "Back in heavy rotation", "draft": true,
+      "rule": "top-spun-albums", "limit": 4 },
+
+    { "id": "same-roots", "header": "Same roots / new horizons",
+      "rule": "because-spinning",
+      "seed": "top-spun-artist",
+      "rings": [3, 1],
+      "exclude": "library",
+      "show": "featuredAlbum",
+      "reason": "Because you've been spinning {seed}",
+      "limit": 1 },
+
+    { "id": "pulling-the-thread", "header": "Pulling the thread",
+      "rule": "two-hop-path",
+      "seed": "top-spun-artist",
+      "via": ["person"],
+      "exclude": "seed",
+      "reason": "{seed} → {via} → {target}",
+      "limit": 1 },
+
+    { "id": "discovery", "header": "Dive deeper into Discovery", "draft": true,
+      "rule": "discovery-entry",
+      "seed": "top-spun-artist" }
+  ]
+}

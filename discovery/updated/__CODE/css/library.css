@@ -1,0 +1,35 @@
+/* ==========================================================
+   New Worlds / Library
+   Loads after sections.css (header, search, section heads, rows, chips, list rows).
+   States:
+     #library   data-filter   artists | albums | mixtapes | stations
+                data-sort     recent | az
+     .song-tile .is-playing   the song loaded in the mini player
+   ========================================================== */
+
+
+/* ---------- on repeat: big song tiles ---------- */
+
+.song-tile { width: 133px; }
+.song-tile .cover { width: 100%; }
+.song-title,
+.song-artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-title  { margin-top: 8px; font-size: 16px; font-weight: 500; }
+.song-artist { font-size: 15px; color: var(--ink-dim); }
+
+/* the playing song: a thin white ring on its cover */
+.song-tile.is-playing .cover { box-shadow: 0 0 0 2px var(--white); }
+
+
+/* ---------- been spinning list ---------- */
+
+/* stations in the list: the center face sits in a ring of the station color */
+.list-row[data-type="station"] .avatar::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  border: 3px solid var(--station-color);
+}
+
+/* sort button shows when A to Z is on */
+#library[data-sort="az"] #lib-sort { background: var(--white); color: #1e2126; }

@@ -1,0 +1,146 @@
+/* ==========================================================
+   New Worlds / Shell
+   The parts that live on every screen: bottom nav + mini player.
+   States:
+     #app            data-view    home | library | discovery | artist
+     .nav-tab        .is-on       the current tab (shows its icon)
+     #player         data-state   paused | playing
+                     --progress   0% to 100% (set in JS)
+   ========================================================== */
+
+:root {
+  --nav-h: 53px;
+  --nav-bottom: 12px;          /* gap under the nav */
+  --player-h: 80px;
+  --player-gap: 13px;          /* gap between player and nav */
+}
+
+/* room at the bottom of every view so content can scroll clear of the player + nav */
+.view { padding-bottom: calc(var(--nav-h) + var(--nav-bottom) + var(--player-h) + var(--player-gap) + 24px + env(safe-area-inset-bottom)); }
+
+/* each view scrolls on its own, so its bottom edge can fade out above the player */
+:root {
+  /* where the player starts, measured from the bottom of the screen */
+  --player-top: calc(var(--nav-bottom) + var(--nav-h) + var(--player-gap) + var(--player-h) + env(safe-area-inset-bottom));
+  --fade: 60px;   /* how tall the fade is */
+}
+
+.view {
+  height: 100dvh;
+  overflow-y: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--player-top) - var(--fade)), transparent calc(100% - var(--player-top)));
+          mask-image: linear-gradient(180deg, #000 calc(100% - var(--player-top) - var(--fade)), transparent calc(100% - var(--player-top)));
+}
+
+/* ---------- bottom nav ---------- */
+
+.nav {
+  position: fixed;
+  left: 16px; right: 16px;
+  bottom: calc(var(--nav-bottom) + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  height: var(--nav-h);
+}
+
+.nav-tabs {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-radius: 999px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 37px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .25s var(--ease);
+}
+.nav-tab .icon { display: none; width: 20px; height: 20px; }
+
+/* current tab: pill + icon */
+.nav-tab.is-on { background: var(--surface-hi); }
+.nav-tab.is-on .icon { display: block; }
+
+.nav-search {
+  position: relative;
+  --btn: var(--nav-h);
+  border-radius: 50%;
+}
+.nav-search .icon { width: 24px; height: 24px; }
+
+
+/* ---------- mini player ---------- */
+
+#player {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--nav-bottom) + var(--nav-h) + var(--player-gap) + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--player-h);
+  padding: 0 14px 14px 12px;
+  border-radius: var(--radius-card);
+}
+
+.player-art { width: 43px; }
+
+.player-text { flex: 1; min-width: 0; }
+.player-title,
+.player-artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-title  { font-size: 18px; font-weight: 600; line-height: 1.2; }
+.player-artist { font-size: 15px; font-weight: 500; color: var(--ink-dim); }
+
+.player-btn { display: grid; place-items: center; width: 42px; height: 42px; }
+.player-btn .icon { width: 24px; height: 24px; }
+.player-next .icon { width: 32px; height: 32px; }
+
+/* play / pause swap */
+#player .i-pause,
+#player[data-state="playing"] .i-play { display: none; }
+#player[data-state="playing"] .i-pause { display: block; }
+
+/* progress bar along the bottom edge */
+.player-progress {
+  position: absolute;
+  left: 10px; right: 10px; bottom: 11px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .2);
+  overflow: hidden;
+}
+.player-progress::after {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--progress, 0%);
+  border-radius: inherit;
+  background: var(--white);
+}
+
+
+/* ---------- iPhone browsers ----------
+   Safari + Chrome toolbars sit over the bottom of the page, so lift the shell above them.
+   The home-screen app has no toolbar, so it keeps the normal spacing. */
+
+@supports (-webkit-touch-callout: none) {
+  :root { --nav-bottom: 60px; }
+}
+@media (display-mode: standalone) {
+  :root { --nav-bottom: 12px; }
+}
+
+/* the search circle is glass, not the solid round-btn fill */
+.nav-search { background: none; }

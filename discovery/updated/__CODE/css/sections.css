@@ -1,0 +1,218 @@
+/* ==========================================================
+   New Worlds / Sections
+   The building blocks Home and Library share:
+   page header, section heads, snapping rows + page dots,
+   filter chips, list rows and the in-page search field.
+   States:
+     .row-dots span   .is-on    the dot for the card in view (set in JS)
+     .chip            .is-on    the selected filter
+   ========================================================== */
+
+
+/* ---------- page header ---------- */
+
+.view { position: relative; }
+
+/* faint concentric rings behind the header, an echo of Discovery */
+.page-rings,
+.page-rings::before,
+.page-rings::after {
+  position: absolute;
+  left: 50%; top: calc(77px + env(safe-area-inset-top));
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .04);
+  background: rgba(255, 255, 255, .015);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.page-rings { width: 160px; height: 160px; z-index: -1; }
+.page-rings::before,
+.page-rings::after { content: ""; left: 50%; top: 50%; }
+.page-rings::before { width: 70px; height: 70px; }
+.page-rings::after  { width: 340px; height: 340px; }
+
+.page-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: calc(24px + env(safe-area-inset-top)) var(--gutter) 0;
+  box-sizing: content-box;
+}
+.page-heading { flex: 1; min-width: 0; }
+.page-title { font-size: 19px; font-weight: 600; line-height: 1.2; }
+.page-sub   { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-dim); }
+
+/* profile photo with a thin ring around it */
+.page-profile { padding: 3px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .3); }
+.page-profile .avatar { --dot: 40px; border: 0; }
+
+
+/* ---------- sections ---------- */
+
+.section { margin-top: 30px; }
+.page-top + .section { margin-top: 34px; }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0 var(--gutter);
+  margin-bottom: 12px;
+}
+.section-head-text { flex: 1; min-width: 0; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.section-title .icon { width: 18px; height: 18px; stroke-width: 2.8; }
+
+/* buttons on the right of a section head (play, sort, filter) */
+.section-actions { display: flex; gap: 7px; margin-bottom: 2px; }
+.section-head > .round-btn { margin-bottom: 2px; }
+
+/* lighter round button, for tools rather than play */
+.round-btn.is-light { background: rgba(255, 255, 255, .15); }
+.round-btn.is-light .icon { stroke-width: 2; }
+
+
+/* page dots: one per card, the current one stretches into a dash */
+.row-dots { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; }
+.row-dots span {
+  width: 4px; height: 4px;
+  border-radius: 4px;
+  background: var(--ink-faint);
+  transition: width .3s var(--ease), background .3s;
+}
+.row-dots span.is-on { width: 14px; background: var(--white); }
+
+
+/* ---------- carousels ----------
+   Horizontal rows that snap card by card. The page gutter stays on both ends.
+   Set --gap on a row to change the space between its cards. */
+
+.row {
+  display: flex;
+  gap: var(--gap);
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.row::-webkit-scrollbar { display: none; }
+.row > * { scroll-snap-align: start; flex: none; }
+
+.card { position: relative; text-align: left; }
+
+
+/* ---------- filter chips ---------- */
+
+.chips {
+  display: flex;
+  gap: 7px;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, .15);
+  transition: background .2s, color .2s;
+}
+.chip.is-on { background: var(--white); color: #1e2126; }
+
+
+/* ---------- list rows ----------
+   Art on the left, two lines of text, a more button on the right.
+   Artists get a round photo, everything else square art. */
+
+.list { padding: 17px var(--gutter) 0; }
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  text-align: left;
+}
+.list-row + .list-row { margin-top: 10px; }
+
+.list-row .cover,
+.list-row .avatar { --dot: 60px; width: 60px; }
+
+.list-text { flex: 1; min-width: 0; }
+.list-title,
+.list-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-title { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.list-sub   { font-size: 16px; font-weight: 400; color: var(--ink-dim); }
+
+.list-more { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px; color: var(--white); }
+.list-more .icon { width: 22px; height: 22px; }
+
+.list-empty { padding: 14px 0; color: var(--ink-dim); font-size: 15px; }
+
+
+/* ---------- in-page search field ---------- */
+
+.page-search { position: relative; display: block; margin: 16px 46px 0; }
+.page-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 16px 0 44px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--white);
+  background: rgba(0, 0, 0, .15);
+  border: 2px solid rgba(255, 255, 255, .15);
+  border-radius: 999px;
+  outline: none;
+  -webkit-appearance: none;
+}
+.page-search input:focus { border-color: rgba(255, 255, 255, .4); background: rgba(0, 0, 0, .3); }
+.page-search input::placeholder { color: var(--ink-dim); opacity: 1; }
+.page-search .icon-wrap {
+  position: absolute;
+  left: 4px; top: 50%;
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .15);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.page-search .icon { width: 17px; height: 17px; stroke-width: 2.6; }
+
+/* when the icon is a real button (Discovery's search-go), it can be tapped */
+.page-search button.icon-wrap { pointer-events: auto; cursor: pointer; }
+
+/* the field's own clear (X) button */
+.page-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  background-color: var(--ink-dim);   /* the X's color */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: pointer;
+}
