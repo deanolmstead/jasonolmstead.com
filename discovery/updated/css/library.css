@@ -8,6 +8,23 @@
    ========================================================== */
 
 
+/* ---------- background ---------- */
+
+/* base color stays fixed behind everything */
+/*body::before { background: var(--bg-top); }*/
+
+/* rings art at the top, scrolls away with the page (swap in a Library image here if it gets its own) */
+#library::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 600px;
+  z-index: -1;
+  background: url(../img/bg_home.jpg) center top / 100% auto no-repeat;
+  pointer-events: none;
+}
+
+
 /* ---------- on repeat: big song tiles ---------- */
 
 .song-tile { width: 133px; }

@@ -1,114 +1,29 @@
 /* ==========================================================
    New Worlds / Home
+   Loads after sections.css, which has the page header, section heads,
+   rows + page dots and .card (shared with Library).
    States:
-     .row-dots span   .is-on              the dot for the card in view (set in JS)
      .station         --station-color     each station's color (from data/home.js)
      .card            .is-playing         the station or mixtape in the mini player
    ========================================================== */
 
 
-/* ---------- header ---------- */
+/* ---------- background ---------- */
 
-#home {
-  position: relative;
-}
+/* base color stays fixed behind everything */
+/*body::before { background: var(--bg-top); }*/
 
-/* faint concentric rings behind the greeting, an echo of Discovery */
-.home-rings,
-.home-rings::before,
-.home-rings::after {
+/* rings art sits at the top of the page and scrolls away with it
+   (#home is the scrolling box, so anything absolute inside it moves with the content) */
+#home::before {
+  content: "";
   position: absolute;
-  left: 50%; top: 77px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, .04);
-  background: rgba(255, 255, 255, .015);
-  transform: translate(-50%, -50%);
+  top: 0; left: 0; right: 0;
+  height: 600px;                    /* about the image's height at phone width */
+  z-index: -1;
+  background: url(../img/bg_home.jpg) center top / 100% auto no-repeat;
   pointer-events: none;
 }
-.home-rings { width: 160px; height: 160px; z-index: -1; }
-.home-rings::before,
-.home-rings::after { content: ""; left: 50%; top: 50%; }
-.home-rings::before { width: 70px; height: 70px; }
-.home-rings::after  { width: 340px; height: 340px; }
-
-.home-top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: calc(24px + env(safe-area-inset-top)) var(--gutter) 0;
-}
-.home-greeting { flex: 1; min-width: 0; }
-.home-greeting h1 { font-size: 19px; font-weight: 600; line-height: 1.2; }
-.home-greeting p  { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-dim); }
-
-/* profile photo with a thin ring around it */
-.home-profile { padding: 3px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .3); }
-.home-profile .avatar { --dot: 40px; }
-
-
-/* ---------- sections ---------- */
-
-.section { margin-top: 30px; }
-.home-top + .section { margin-top: 34px; }
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  padding: 0 var(--gutter);
-  margin-bottom: 12px;
-}
-.section-head-text { flex: 1; min-width: 0; }
-
-.eyebrow {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
-.section-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.03em;
-}
-.section-title .icon { width: 18px; height: 18px; stroke-width: 2.8; }
-
-.section-head .round-btn { margin-bottom: 2px; }
-
-
-/* page dots: one per card, the current one stretches into a dash */
-.row-dots { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; }
-.row-dots span {
-  width: 4px; height: 4px;
-  border-radius: 4px;
-  background: var(--ink-faint);
-  transition: width .3s var(--ease), background .3s;
-}
-.row-dots span.is-on { width: 14px; background: var(--white); }
-
-
-/* ---------- carousels ----------
-   Horizontal rows that snap card by card. The page gutter stays on both ends. */
-
-.row {
-  display: flex;
-  gap: var(--gap);
-  padding: 0 var(--gutter);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 var(--gutter);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.row::-webkit-scrollbar { display: none; }
-.row > * { scroll-snap-align: start; flex: none; }
-
-.card { position: relative; text-align: left; }
 
 
 /* ---------- station cards ----------
