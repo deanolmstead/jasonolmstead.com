@@ -14,7 +14,7 @@ $(function () {
   // colors for the whole page
   document.documentElement.style.setProperty("--artist-accent", artist.accent);
   document.documentElement.style.setProperty("--artist-tint", artist.tint);
-  document.title = artist.name + " · New Worlds";
+  document.title = artist.name + " · Music Discovery";
 
   // photo, name, bio
   if (artist.hero) $("#artist-hero").attr("src", artist.hero).on("error", function () { $(this).remove(); });

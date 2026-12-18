@@ -1,6 +1,6 @@
 {
-  "name": "New Worlds",
-  "short_name": "New Worlds",
+  "name": "Music Discovery",
+  "short_name": "Music Discovery",
   "description": "Music discovery through connections, not algorithms.",
   "start_url": "./",
   "scope": "./",
