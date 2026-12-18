@@ -26,7 +26,7 @@
 
   /* layout */
   --gutter: 22px;            /* page side margin */
-  --gap: 10px;               /* space between cards in a row */
+  --gap: 12px;               /* space between cards in a row */
   --radius-card: 12px;
   --radius-art: 4px;         /* album covers */
   --ease: cubic-bezier(.2, .8, .2, 1);
