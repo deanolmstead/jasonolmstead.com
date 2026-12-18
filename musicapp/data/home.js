@@ -31,14 +31,13 @@ window.NW_HOME = {
       ],
       artists: ["My Bloody Valentine", "Slowdive", "Lush", "Cocteau Twins", "Ride"] },
 
-    // PLACEHOLDER (the comp shows 3 dots, only 2 stations visible)
-    { id: "madchester", name: "Madchester Nights", color: "#8fae2e",
+    { id: "thrilljockey", name: "Best of Thrill Jockey", color: "#609f97",
       faces: [
-        { name: "The Stone Roses", photo: "img/artists/the_stone_roses.jpg" },
-        { name: "Happy Mondays",   photo: "img/artists/happy_mondays.jpg" },
-        { name: "808 State",       photo: "img/artists/808_state.jpg" }
+        { name: "The Sea and Cake", photo: "img/artists/sea_and_cake.jpg" },
+        { name: "Tortoise",   photo: "img/artists/tortoise.jpg" },
+        { name: "Isotope 217",       photo: "img/artists/isotope_217.jpg" }
       ],
-      artists: ["Happy Mondays", "The Stone Roses", "808 State", "Inspiral Carpets", "The Charlatans"] },
+      artists: ["Tortoise", "The Sea and Cake", "Isotope 217", "Trans Am", "Stereolab"] },
 
     { id: "shoegaze", name: "Shoegaze Essentials", color: "#b8338c",
       faces: [
@@ -53,7 +52,7 @@ window.NW_HOME = {
   // YOUR RECENT mixtapes
   // covers: left, center, right. color shows while an image loads or if it's missing.
   mixtapes: [
-    { id: "new-order-vibes", name: "New Order Kinda Vibes", songs: 26, length: "2h 8m",
+    { id: "new-order-vibes", name: "New Order Vibes", songs: 26, length: "2h 8m",
       covers: [
         { art: "img/albums/unknown_pleasures.jpg", color: "#111" },
         { art: "img/albums/movement.jpg",          color: "#9fd6e2" },
@@ -75,11 +74,11 @@ window.NW_HOME = {
         { art: "img/albums/power_corruption_lies.jpg", color: "#6d6450" }
       ] },
 
-    { id: "new-order-vibes", name: "New Order Kinda Vibes", songs: 26, length: "2h 8m",
+    { id: "fire-light", name: "Fire Light Slow Dance", songs: 21, length: "1h 47m",
       covers: [
-        { art: "img/albums/unknown_pleasures.jpg", color: "#111" },
-        { art: "img/albums/movement.jpg",          color: "#9fd6e2" },
-        { art: "img/albums/preoccupations.jpg",         color: "#3e7abe" }
+        { art: "img/albums/greater_wings.jpg", color: "#111" },
+        { art: "img/albums/way_out_weather.jpg",          color: "#9fd6e2" },
+        { art: "img/albums/so_tonight.jpg",         color: "#3e7abe" }
       ] }
 
   ],
