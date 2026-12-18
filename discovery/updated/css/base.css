@@ -47,10 +47,6 @@ body {
   font-family: var(--font);
   color: var(--ink);
   background: var(--bg-top);
-/*  background: url('../img/bg_gradient_rings.jpg');
-  width: 100vw;
-  height: 100vh;
-  background-size: cover; */ 
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -60,7 +56,9 @@ body {
    view's own ::before in its CSS file, so it scrolls away with the content. */
 body::before {
   content: "";
-  position: fixed; inset: 0; z-index: -1;
+/*  position: fixed;*/ 
+  inset: 0;
+  z-index: -1;
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
 }
 
