@@ -9,8 +9,8 @@ window.NW_LIBRARY = {
   // SONGS YOU'VE HAD on repeat
   onRepeat: [
     { title: "Age of Consent", artist: "New Order",           art: "img/albums/power_corruption_lies.jpg", color: "#6d6450" },
-    { title: "Skin & Bones",   artist: "The Sundays",         art: "img/albums/reading_writing_arithmetic.jpg",    color: "#5a5f66" },
     { title: "Swim and Sleep (Like a Shark)",         artist: "Unknown Mortal Orchestra",            art: "img/albums/II.jpg",              color: "#c2306e" },
+    { title: "Skin & Bones",   artist: "The Sundays",         art: "img/albums/reading_writing_arithmetic.jpg",    color: "#5a5f66" },
     { title: "Eyes Closed",    artist: "Melody's Echo Chamber", art: "img/albums/unclouded.jpg",           color: "#cfe3d3" },
     { title: "Soon",           artist: "my bloody valentine", art: "img/albums/loveless.jpg",              color: "#d8337f" } 
   ],
