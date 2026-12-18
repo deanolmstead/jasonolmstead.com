@@ -26,7 +26,7 @@
 #library::before {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: -30px; left: 0; right: 0;
   aspect-ratio: 1170 / 1151;          /* the crop's size, so it never stretches */
   z-index: -1;
   background: url(../img/bg_rings.png) center top / 100% auto no-repeat;
