@@ -135,12 +135,5 @@
    Safari + Chrome toolbars sit over the bottom of the page, so lift the shell above them.
    The home-screen app has no toolbar, so it keeps the normal spacing. */
 
-@supports (-webkit-touch-callout: none) {
-  :root { --nav-bottom: 60px; }
-}
-@media (display-mode: standalone) {
-  :root { --nav-bottom: 12px; }
-}
-
 /* the search circle is glass, not the solid round-btn fill */
 .nav-search { background: none; }
