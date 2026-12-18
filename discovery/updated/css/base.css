@@ -55,16 +55,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* page background: dark top, lighter slate through the middle */
+/* page background: dark top, lighter slate through the middle.
+   Fixed, so the screen is always covered. Page art (like the rings) goes on each
+   view's own ::before in its CSS file, so it scrolls away with the content. */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -1;
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
-}
-
-/* Home background: fixed behind everything, doesn't scroll */
-body::before {
-  background: var(--bg-top) url(../img/bg_gradient_rings.jpg) center top / cover no-repeat;
 }
 
 /* keep anything that pokes past the screen edge from widening the page */

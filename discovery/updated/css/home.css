@@ -10,8 +10,7 @@
 
 /* ---------- background ---------- */
 
-/* base color stays fixed behind everything */
-/*body::before { background: var(--bg-top); }*/
+/* the base gradient from base.css stays fixed behind everything */
 
 /* rings art sits at the top of the page and scrolls away with it
    (#home is the scrolling box, so anything absolute inside it moves with the content) */
@@ -19,9 +18,9 @@
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 600px;                    /* about the image's height at phone width */
+  height: 100dvh;                   /* one screen tall, then the base gradient takes over */
   z-index: -1;
-  background: url(../img/bg_home.jpg) center top / 100% auto no-repeat;
+  background: url(../img/bg_gradient_rings.jpg) center top / cover no-repeat;
   pointer-events: none;
 }
 
