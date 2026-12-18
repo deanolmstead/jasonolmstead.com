@@ -150,13 +150,23 @@
 }
 
 /* each photo sits in a faint halo ring */
-.station-art .avatar {
+/*.station-art .avatar {
   position: absolute;
   top: 50px;
   border: 3px solid rgba(225, 230, 240, .7);
   transform: translate(-50%, -50%);
   box-shadow: 0 0 0 12px rgba(255, 255, 255, .04), 0 0 0 13px rgba(255, 255, 255, .06);
+}*/
+
+/* Updated border width and box shadow */
+.station-art .avatar {
+    position: absolute;
+    top: 50px;
+    border: 2px solid rgba(225, 230, 240, .7);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, .02), 0 0 0 10px rgba(255, 255, 255, .04);
 }
+
 .station-art .avatar:nth-child(1) { --dot: 55px; left: calc(50% - 59px); }
 .station-art .avatar:nth-child(3) { --dot: 55px; left: calc(50% + 59px); }
 .station-art .avatar:nth-child(2) { --dot: 76px; left: 50%; z-index: 2; }
@@ -216,6 +226,13 @@
 .mixtape-art { display: flex; align-items: center; gap: 5px; height: 66px; }
 .mixtape-art .cover { height: 52px; flex: 1; aspect-ratio: auto; }
 .mixtape-art .cover:nth-child(2) { height: 66px; flex: none; aspect-ratio: 1; }
+
+.mixtape-art .cover:first-of-type {
+    border-radius: var(--radius-art) 0 0 var(--radius-art);
+}
+.mixtape-art .cover:last-of-type {
+    border-radius: 0 var(--radius-art) var(--radius-art) 0;
+}
 
 .mixtape-title {
   margin: 12px 4px 0;
