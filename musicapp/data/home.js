@@ -71,14 +71,14 @@ window.NW_HOME = {
         { art: "img/albums/until_the_hunter.jpg",  color: "#4f8f80" },
         { art: "img/albums/dont_shy_away.jpg",         color: "#6b5c9e" },
         { art: "img/albums/power_corruption_lies.jpg", color: "#6d6450" }
-      ] },
+      ] }
 
-    { id: "fire-light", name: "Low Light Slow Night", songs: 21, length: "1h 47m",
+/*    { id: "fire-light", name: "Low Light Slow Night", songs: 21, length: "1h 47m",
       covers: [
         { art: "img/albums/greater_wings.jpg", color: "#111" },
         { art: "img/albums/way_out_weather.jpg",          color: "#9fd6e2" },
         { art: "img/albums/so_tonight.jpg",         color: "#3e7abe" }
-      ] }
+      ] }*/
 
   ],
 
