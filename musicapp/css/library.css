@@ -43,7 +43,7 @@
 .song-title,
 .song-artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .song-title  { margin-top: 8px; font-size: 16px; font-weight: 500; }
-.song-artist { font-size: 15px; color: var(--ink-dim); }
+.song-artist { font-size: 14px; color: var(--ink-dim); }
 
 /* the playing song: a thin white ring on its cover */
 .song-tile.is-playing .cover { box-shadow: 0 0 0 2px var(--white); }

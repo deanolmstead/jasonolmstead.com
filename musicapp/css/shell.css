@@ -88,6 +88,7 @@
   position: fixed;
   left: 8px;
   right: 8px;
+  margin-bottom: -4px;
   bottom: calc(var(--nav-bottom) + var(--nav-h) + var(--player-gap) + env(safe-area-inset-bottom));
   z-index: 40;
   display: flex;

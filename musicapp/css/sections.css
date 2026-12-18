@@ -154,8 +154,8 @@
 .list-text { flex: 1; min-width: 0; }
 .list-title,
 .list-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.list-title { font-size: 16px; font-weight: 600; line-height: 1.25; }
-.list-sub   { font-size: 16px; font-weight: 400; color: var(--ink-dim); }
+.list-title { font-size: 16px; font-weight: 500; line-height: 1.25; }
+.list-sub   { font-size: 14px; font-weight: 400; color: var(--ink-dim); }
 
 .list-more { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px; color: var(--white); }
 .list-more .icon { width: 22px; height: 22px; }
